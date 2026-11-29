@@ -84,7 +84,7 @@ grouped by quantity
 - Added \physunitssetup for setting options in the document
 - Added options for alternative unit symbols (arcmin, minute, hour, day, year,
 au, gram, liter, kcal, Cal, btu, tonTNT, amu, and the imperial area, volume
-and length units, among others), combine-slash for the combination units,
+and length units, among others), combined-slash for the combination units,
 and degree-space
 - Added named spacing macros (\pThinSpace, \pMediumSpace, \pThickSpace,
 \pFullSpace)
@@ -105,7 +105,7 @@ with his permission)
 - Added combination units \watthour and \amperehour (synonyms \Watthour,
 \WattHour, \Wh and \Amperehour, \AmpereHour, \Ah; with Wh and Ah options
 for W·h or Wh, and A·h or Ah) and
-\molar (mol/L or mol L^-1, following combine-slash and the liter option),
+\molar (mol/L or mol L^-1, following combined-slash and the liter option),
 each with an optional prefix
 - Added \bohr and \Bohr, \rydberg and \Rydberg, \hartree and \Hartree
 (with a hartree option for E_h or Ha), \solarluminosity, \magnitude,

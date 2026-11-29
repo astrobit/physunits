@@ -104,7 +104,7 @@
 % \changes{v1.3.0}{2026/11/24}{Added the remaining SI units, lower-case and title-case forms of all units, and a large set of cgs, astronomical, imperial and historical units.}
 % \changes{v1.3.0}{2026/11/24}{Added all SI prefix macros, including ronna, quetta, ronto and quecto.}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{punit}, \cs{punitDeg} and \cs{punitVar} for user-defined units.}
-% \changes{v1.3.0}{2026/11/24}{Added the \texttt{combine-slash} option for the combination units.}
+% \changes{v1.3.0}{2026/11/24}{Added the \texttt{combined-slash} option for the combination units.}
 % \changes{v1.3.0}{2026/11/24}{Raised the required format to LaTeX 2022-11-01 (needed for \cs{DeclareKeys}). upgreek is no longer loaded.}
 % \changes{v1.3.0}{2026/11/24}{Updated email address to txstate.edu.}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{Wh}, \cs{Ah}, \cs{molar}, \cs{bohr}, \cs{solarluminosity}, \cs{magnitude}, \cs{percent}, \cs{permille}, \cs{ppm}, \cs{ppb}, \cs{raddose}, \cs{rydberg}, \cs{hartree}, \cs{dobsonunit}, \cs{enzymeunit}, \cs{basepair}, \cs{nucleotideunit}, \cs{tonneC}, \cs{tonneCOtwo} and \cs{tonneCOtwoeq}, the \texttt{percent}, \texttt{hartree}, \texttt{enzymeunit}, \texttt{basepair}, \texttt{tonneCOtwoeq} and \texttt{astro-units-roman} options, and new Ratios, Atmospheric science, and Climate and carbon sections. The user manual no longer shows the implementation.}
@@ -219,7 +219,7 @@
 % Options are given as \meta{key}\texttt{=}\meta{value} pairs when the package
 % is loaded, for example
 % \begin{verbatim}
-% \usepackage[liter=l, unit-space=medium, combine-slash]{physunits}
+% \usepackage[liter=l, unit-space=medium, combined-slash]{physunits}
 % \end{verbatim}
 % \DescribeMacro{\physunitssetup}
 % They can also be changed in the document with
@@ -322,7 +322,7 @@
 % \end{description}
 % \subsection{Combination units}
 % \begin{description}
-% \item[\texttt{combine-slash}] Boolean, default \texttt{false}. When true, the combination units (Section~\ref{sec:combination}) are written with a slash, e.g.\ km/s, instead of a negative exponent, km\,s$^{-1}$.
+% \item[\texttt{combined-slash}] Boolean, default \texttt{false}. When true, the combination units (Section~\ref{sec:combination}) are written with a slash, e.g.\ km/s, instead of a negative exponent, km\,s$^{-1}$.
 % \item[\texttt{Wh}] Values: \texttt{cdot} ($\mathrm{W}\cdot\mathrm{h}$), \texttt{Wh} ($\mathrm{Wh}$). Default \texttt{cdot}; bare key \texttt{cdot}. Affects \cs{watthour} and its synonyms.
 % \item[\texttt{Ah}] Values: \texttt{cdot} ($\mathrm{A}\cdot\mathrm{h}$), \texttt{Ah} ($\mathrm{Ah}$). Default \texttt{cdot}; bare key \texttt{cdot}. Affects \cs{amperehour} and its synonyms.
 % \end{description}
@@ -484,8 +484,7 @@
 % \cs{hertz}\oarg{prefix}\oarg{exponent}\oarg{separator}: hertz, $\hertz[][][]$. Synonyms: \cs{Hertz}, \cs{Hz}.
 % \end{itemize}
 % \subsection{Length}
-% There is no \cs{in}: it is the set-membership symbol. \cs{nm} is the nanometer; use \cs{nauticalmile} or \cs{nmile} for the nautical mile.
-% \subsubsection{SI units}
+% \subsubsection{SI units}\label{sec:length-si}
 % \begin{itemize}
 % \item \SpecialUsageIndex{\meter}\SpecialUsageIndex{\metre}\SpecialUsageIndex{\m}\index{Length>meter=\cs{meter}|usage}\index{Length>metre=\cs{metre}|usage}\index{Length>m=\cs{m}|usage}
 % \cs{meter}\oarg{prefix}\oarg{exponent}\oarg{separator}: meter, $\meter[][][]$. Synonyms: \cs{metre}, \cs{m}.
@@ -522,6 +521,7 @@
 % \cs{bohr}\oarg{exponent}\oarg{separator}: Bohr radius, $\bohr[][]$. Synonym: \cs{Bohr}.
 % \end{itemize}
 % \subsubsection{Imperial, US customary and historical units}
+% \cs{nm} is the nanometer (Section~\ref{sec:length-si}); use \cs{nauticalmile} or \cs{nmile} for the nautical mile.
 % \begin{itemize}
 % \item \SpecialUsageIndex{\romanmile}\index{Length>romanmile=\cs{romanmile}|usage}
 % \cs{romanmile}\oarg{exponent}\oarg{separator}: Roman mile, $\romanmile[][]$.
@@ -532,7 +532,7 @@
 % \item \SpecialUsageIndex{\foot}\SpecialUsageIndex{\feet}\SpecialUsageIndex{\ft}\index{Length>foot=\cs{foot}|usage}\index{Length>feet=\cs{feet}|usage}\index{Length>ft=\cs{ft}|usage}
 % \cs{foot}\oarg{exponent}\oarg{separator}: foot, $\foot[][]$. Synonyms: \cs{feet}, \cs{ft}.
 % \item \SpecialUsageIndex{\inch}\index{Length>inch=\cs{inch}|usage}
-% \cs{inch}\oarg{exponent}\oarg{separator}: inch (\cs{in} is a math symbol), $\inch[][]$.
+% \cs{inch}\oarg{exponent}\oarg{separator}: inch, $\inch[][]$. There is no \cs{in}, which is the set-membership symbol.
 % \item \SpecialUsageIndex{\twip}\index{Length>twip=\cs{twip}|usage}
 % \cs{twip}\oarg{exponent}\oarg{separator}: twip, $\twip[][]$.
 % \item \SpecialUsageIndex{\thou}\index{Length>thou=\cs{thou}|usage}
@@ -563,13 +563,12 @@
 % \cs{league}\oarg{exponent}\oarg{separator}: league, $\league[][]$.
 % \end{itemize}
 % \subsection{Inverse length}
-% There is no \cs{K} for the kayser, since \cs{K} is the kelvin.
 % \subsubsection{cgs and semi-SI units}
 % \begin{itemize}
 % \item \SpecialUsageIndex{\diopter}\SpecialUsageIndex{\dioptre}\index{Inverse length>diopter=\cs{diopter}|usage}\index{Inverse length>dioptre=\cs{dioptre}|usage}
 % \cs{diopter}\oarg{prefix}\oarg{exponent}\oarg{separator}: diopter, $\diopter[][][]$. Synonym: \cs{dioptre}.
 % \item \SpecialUsageIndex{\kayser}\SpecialUsageIndex{\Kayser}\index{Inverse length>kayser=\cs{kayser}|usage}\index{Inverse length>Kayser=\cs{Kayser}|usage}
-% \cs{kayser}\oarg{exponent}\oarg{separator}: kayser, $\kayser[][]$. Synonym: \cs{Kayser}.
+% \cs{kayser}\oarg{exponent}\oarg{separator}: kayser, $\kayser[][]$. Synonym: \cs{Kayser}. There is no \cs{K} for the kayser, since \cs{K} is the kelvin.
 % \end{itemize}
 % \subsection{Area}
 % \subsubsection{cgs and semi-SI units}
@@ -601,11 +600,10 @@
 % \cs{sqmi}\oarg{separator}: square mile, $\sqmi[]$. Its form is set by the \texttt{sqmi} option.
 % \end{itemize}
 % \subsection{Volume}
-% There are no \cs{l} or \cs{L} macros (both are existing text commands), and no \cs{cup} (a math symbol).
 % \subsubsection{cgs and semi-SI units}
 % \begin{itemize}
 % \item \SpecialUsageIndex{\liter}\SpecialUsageIndex{\litre}\index{Volume>liter=\cs{liter}|usage}\index{Volume>litre=\cs{litre}|usage}
-% \cs{liter}\oarg{prefix}\oarg{exponent}\oarg{separator}: liter; symbol set by the \texttt{liter} option, $\liter[][][]$. Synonym: \cs{litre}.
+% \cs{liter}\oarg{prefix}\oarg{exponent}\oarg{separator}: liter; symbol set by the \texttt{liter} option, $\liter[][][]$. Synonym: \cs{litre}. There are no \cs{l} or \cs{L} macros, because both are existing text commands.
 % \item \SpecialUsageIndex{\stere}\index{Volume>stere=\cs{stere}|usage}
 % \cs{stere}\oarg{prefix}\oarg{exponent}\oarg{separator}: stere, $\stere[][][]$.
 % \end{itemize}
@@ -661,13 +659,12 @@
 % \cs{cumi}\oarg{separator}: cubic mile, $\cumi[]$. Its form is set by the \texttt{cumi} option.
 % \end{itemize}
 % \subsection{Speed and acceleration}
-% Only the capitalized \cs{Gal} is provided for the gal, because ``gal'' is also the gallon.
 % \subsubsection{cgs and semi-SI units}
 % \begin{itemize}
 % \item \SpecialUsageIndex{\knots}\SpecialUsageIndex{\Knots}\SpecialUsageIndex{\kts}\index{Speed and acceleration>knots=\cs{knots}|usage}\index{Speed and acceleration>Knots=\cs{Knots}|usage}\index{Speed and acceleration>kts=\cs{kts}|usage}
 % \cs{knots}\oarg{exponent}\oarg{separator}: knot, $\knots[][]$. Synonyms: \cs{Knots}, \cs{kts}.
 % \item \SpecialUsageIndex{\Gal}\index{Speed and acceleration>Gal=\cs{Gal}|usage}
-% \cs{Gal}\oarg{prefix}\oarg{exponent}\oarg{separator}: gal (acceleration; lower-case \cs{gal} is avoided because of the gallon), $\Gal[][][]$.
+% \cs{Gal}\oarg{prefix}\oarg{exponent}\oarg{separator}: gal (acceleration), $\Gal[][][]$. Only the capitalized \cs{Gal} is provided, because ``gal'' is also the gallon.
 % \item \SpecialUsageIndex{\gacc}\index{Speed and acceleration>gacc=\cs{gacc}|usage}
 % \cs{gacc}\oarg{exponent}\oarg{separator}: standard gravity ($g$), $\gacc[][]$.
 % \item \SpecialUsageIndex{\eotvos}\index{Speed and acceleration>eotvos=\cs{eotvos}|usage}\SpecialUsageIndex{\Eotvos}\index{Speed and acceleration>Eotvos=\cs{Eotvos}|usage}
@@ -752,7 +749,6 @@
 % \cs{sthene}\oarg{prefix}\oarg{exponent}\oarg{separator}: sthene, $\sthene[][][]$. Synonym: \cs{Sthene}.
 % \end{itemize}
 % \subsection{Energy, power, and energy flux}
-% There is no \cs{cal}: it is a legacy \TeX\ font command.
 % \subsubsection{SI units}
 % \begin{itemize}
 % \item \SpecialUsageIndex{\joule}\SpecialUsageIndex{\Joule}\SpecialUsageIndex{\J}\index{Energy, power, and energy flux>joule=\cs{joule}|usage}\index{Energy, power, and energy flux>Joule=\cs{Joule}|usage}\index{Energy, power, and energy flux>J=\cs{J}|usage}
@@ -785,12 +781,12 @@
 % \end{itemize}
 % \subsubsection{Imperial, US customary and historical units}
 % \begin{itemize}
+% \item \SpecialUsageIndex{\calorie}\index{Energy, power, and energy flux>calorie=\cs{calorie}|usage}
+% \cs{calorie}\oarg{prefix}\oarg{exponent}\oarg{separator}: calorie, $\calorie[][][]$. There is no \cs{cal}, which is a legacy \TeX\ font command.
 % \item \SpecialUsageIndex{\kcal}\index{Energy, power, and energy flux>kcal=\cs{kcal}|usage}
 % \cs{kcal}\oarg{exponent}\oarg{separator}: kilocalorie; symbol set by the \texttt{kcal} option, $\kcal[][]$.
 % \item \SpecialUsageIndex{\Calorie}\SpecialUsageIndex{\Cal}\index{Energy, power, and energy flux>Calorie=\cs{Calorie}|usage}\index{Energy, power, and energy flux>Cal=\cs{Cal}|usage}
 % \cs{Calorie}\oarg{exponent}\oarg{separator}: food Calorie; symbol set by the \texttt{Cal} option, $\Calorie[][]$. Synonym: \cs{Cal}.
-% \item \SpecialUsageIndex{\calorie}\index{Energy, power, and energy flux>calorie=\cs{calorie}|usage}
-% \cs{calorie}\oarg{prefix}\oarg{exponent}\oarg{separator}: calorie, $\calorie[][][]$.
 % \item \SpecialUsageIndex{\Btu}\SpecialUsageIndex{\BTU}\index{Energy, power, and energy flux>Btu=\cs{Btu}|usage}\index{Energy, power, and energy flux>BTU=\cs{BTU}|usage}
 % \cs{Btu}\oarg{prefix}\oarg{exponent}\oarg{separator}: British thermal unit; symbol set by the \texttt{btu} option, $\Btu[][][]$. Synonym: \cs{BTU}.
 % \item \SpecialUsageIndex{\therm}\index{Energy, power, and energy flux>therm=\cs{therm}|usage}
@@ -1110,19 +1106,18 @@
 % \cs{kloc}\oarg{exponent}\oarg{separator}: thousand lines of code, $\kloc[][]$. Synonym: \cs{KLOC}.
 % \end{itemize}
 % \subsection{Ratios}
-% These take \oarg{exponent}\oarg{separator}, like the other units without a prefix.
 % \begin{itemize}
 % \item \SpecialUsageIndex{\percent}\index{Ratios>percent=\cs{percent}|usage}
-% \cs{percent}: percent, $\percent$. Its form is set by the \texttt{percent} option.
+% \cs{percent}\oarg{exponent}\oarg{separator}: percent, $\percent[][]$. Its form is set by the \texttt{percent} option.
 % \item \SpecialUsageIndex{\permille}\index{Ratios>permille=\cs{permille}|usage}
-% \cs{permille}: per mille, $\permille$.
+% \cs{permille}\oarg{exponent}\oarg{separator}: per mille, $\permille[][]$.
 % \item \SpecialUsageIndex{\ppm}\index{Ratios>ppm=\cs{ppm}|usage}
-% \cs{ppm}: parts per million, $\ppm$.
+% \cs{ppm}\oarg{exponent}\oarg{separator}: parts per million, $\ppm[][]$.
 % \item \SpecialUsageIndex{\ppb}\index{Ratios>ppb=\cs{ppb}|usage}
-% \cs{ppb}: parts per billion, $\ppb$.
+% \cs{ppb}\oarg{exponent}\oarg{separator}: parts per billion, $\ppb[][]$.
 % \end{itemize}
 % \subsection{Combination units}\label{sec:combination}
-% Each takes an optional \meta{separator}, the space before the unit, as its last argument. \cs{mps}, \cs{mpss}, \cs{Nm}, \cs{watthour}, \cs{amperehour}, \cs{molar}, \cs{bps} and \cs{Bps} also take a \oarg{prefix} first, for the meter, newton, watt, ampere, mole, bit or byte. The per-unit forms follow the \texttt{combine-slash} option; the products (\cs{Nm}, \cs{lbft}, \cs{lbin}, and by default \cs{watthour} and \cs{amperehour}) are written with a centered dot. \cs{Nm} is the newton meter; use \cs{numbermetric} for the metric yarn count.
+% Each takes an optional \meta{separator}, the space before the unit, as its last argument. \cs{mps}, \cs{mpss}, \cs{Nm}, \cs{watthour}, \cs{amperehour}, \cs{molar}, \cs{bps} and \cs{Bps} also take a \oarg{prefix} first, for the meter, newton, watt, ampere, mole, bit or byte. The per-unit forms follow the \texttt{combined-slash} option; the products (\cs{Nm}, \cs{lbft}, \cs{lbin}, and by default \cs{watthour} and \cs{amperehour}) are written with a centered dot. \cs{Nm} is the newton meter; use \cs{numbermetric} for the metric yarn count.
 % \begin{itemize}
 % \item \SpecialUsageIndex{\kmps}\index{Combination units>kmps=\cs{kmps}|usage}
 % \cs{kmps}\oarg{separator}: kilometer per second, $\kmps$.
@@ -1182,7 +1177,7 @@
 % \textsf{graphicx} provides \cs{rotatebox} for the mho fallback.
 % \textsf{unicode-math} provides \cs{upmu} and \cs{mho} with Xe\TeX\ and Lua\TeX.
 % \begin{macro}{\if@combineSlash}
-% The switch for the \texttt{combine-slash} option.
+% The switch for the \texttt{combined-slash} option.
 %    \begin{macrocode}
 \RequirePackage{iftex}
 \RequirePackage{graphicx}
@@ -1203,7 +1198,7 @@
 % an internal symbol macro, and an \texttt{unknown} branch warns about an
 % unrecognized value. \texttt{.initial:n} sets the default when the key is not
 % given, and \texttt{.default:n} is the value used when the key is given
-% without a value. The switches \texttt{combine-slash} and
+% without a value. The switches \texttt{combined-slash} and
 % \texttt{astro-units-roman} set \LaTeX{} conditionals with
 % \verb|.legacy_if_set:n|, because the conditionals are also used outside
 % expl3 code. The options that only work at load time are not marked with
@@ -1814,10 +1809,10 @@
     tonTNT .initial:n = {ton-TNT},
 %    \end{macrocode}
 % \end{macro}
-% \changes{v1.3.0}{2026/11/24}{Added the \texttt{combine-slash} option.}
-% Key \texttt{combine-slash}.
+% \changes{v1.3.0}{2026/11/24}{Added the \texttt{combined-slash} option.}
+% Key \texttt{combined-slash}.
 %    \begin{macrocode}
-    combine-slash .legacy_if_set:n = @combineSlash ,
+    combined-slash .legacy_if_set:n = @combineSlash ,
 %    \end{macrocode}
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{disable-astro-mass-radii} option.}
 % Key \texttt{disable-astro-mass-radii}.
@@ -3869,7 +3864,7 @@
 % \subsection{Combination units}
 % \changes{v1.3.0}{2026/11/24}{All combination units take a separator argument, the space before the unit; the first part of the unit gets it.}
 % \begin{macro}{\kmps}
-% \changes{v1.3.0}{2026/11/24}{\cs{kmps}: reimplemented. Combined form follows the \texttt{combine-slash} option.}
+% \changes{v1.3.0}{2026/11/24}{\cs{kmps}: reimplemented. Combined form follows the \texttt{combined-slash} option.}
 %    \begin{macrocode}
 \NewDocumentCommand{\physunits@u@kmps}{O{\physunits@units@separator}}{%
   \if@combineSlash
@@ -3881,7 +3876,7 @@
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\kmph}
-% \changes{v1.3.0}{2026/11/24}{\cs{kmph}: reimplemented. Combined form follows the \texttt{combine-slash} option.}
+% \changes{v1.3.0}{2026/11/24}{\cs{kmph}: reimplemented. Combined form follows the \texttt{combined-slash} option.}
 %    \begin{macrocode}
 \NewDocumentCommand{\physunits@u@kmph}{O{\physunits@units@separator}}{%
   \if@combineSlash
@@ -3893,7 +3888,7 @@
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\mps}
-% \changes{v1.3.0}{2026/11/24}{\cs{mps}: reimplemented. Combined form follows the \texttt{combine-slash} option.}
+% \changes{v1.3.0}{2026/11/24}{\cs{mps}: reimplemented. Combined form follows the \texttt{combined-slash} option.}
 %    \begin{macrocode}
 \NewDocumentCommand{\physunits@u@mps}{O{}O{\physunits@units@separator}}{%
   \if@combineSlash
@@ -3917,7 +3912,7 @@
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\ftpss}
-% \changes{v1.3.0}{2026/11/24}{\cs{ftpss}: reimplemented. Combined form follows the \texttt{combine-slash} option.}
+% \changes{v1.3.0}{2026/11/24}{\cs{ftpss}: reimplemented. Combined form follows the \texttt{combined-slash} option.}
 %    \begin{macrocode}
 \NewDocumentCommand{\physunits@u@ftpss}{O{\physunits@units@separator}}{%
   \if@combineSlash
@@ -3929,7 +3924,7 @@
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\mpss}
-% \changes{v1.3.0}{2026/11/24}{\cs{mpss}: reimplemented. Combined form follows the \texttt{combine-slash} option.}
+% \changes{v1.3.0}{2026/11/24}{\cs{mpss}: reimplemented. Combined form follows the \texttt{combined-slash} option.}
 %    \begin{macrocode}
 \NewDocumentCommand{\physunits@u@mpss}{O{}O{\physunits@units@separator}}{%
   \if@combineSlash
@@ -3941,7 +3936,7 @@
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\miph}
-% \changes{v1.3.0}{2026/11/24}{\cs{miph}: reimplemented. Combined form follows the \texttt{combine-slash} option.}
+% \changes{v1.3.0}{2026/11/24}{\cs{miph}: reimplemented. Combined form follows the \texttt{combined-slash} option.}
 %    \begin{macrocode}
 \NewDocumentCommand{\physunits@u@miph}{O{\physunits@units@separator}}{%
   \if@combineSlash
@@ -3953,7 +3948,7 @@
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\rpm}
-% \changes{v1.3.0}{2026/11/24}{\cs{rpm}: reimplemented. Combined form follows the \texttt{combine-slash} option.}
+% \changes{v1.3.0}{2026/11/24}{\cs{rpm}: reimplemented. Combined form follows the \texttt{combined-slash} option.}
 %    \begin{macrocode}
 \NewDocumentCommand{\physunits@u@rpm}{O{\physunits@units@separator}}{%
   \if@combineSlash
