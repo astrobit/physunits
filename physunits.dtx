@@ -19,7 +19,7 @@
 %<*driver>
 \ProvidesFile{physunits.dtx}
 %</driver>
-%<package>\NeedsTeXFormat{LaTeX2e}[2022/11/01]
+%<package>\NeedsTeXFormat{LaTeX2e}[2020/10/01]
 %<package>\ProvidesPackage{physunits}
 %<*package>
     [2026/11/24 v1.3.0 Physical units package]
@@ -74,7 +74,7 @@
 %</driver>
 % \fi
 %
-% \CheckSum{2659}
+% \CheckSum{2668}
 %
 % \CharacterTable
 %  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
@@ -105,7 +105,7 @@
 % \changes{v1.3.0}{2026/11/24}{Added all SI prefix macros, including ronna, quetta, ronto and quecto.}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{punit}, \cs{punitDeg} and \cs{punitVar} for user-defined units.}
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{combined-slash} option for the combination units.}
-% \changes{v1.3.0}{2026/11/24}{Raised the required format to LaTeX 2022-11-01 (needed for \cs{DeclareKeys}). upgreek is no longer loaded.}
+% \changes{v1.3.0}{2026/11/24}{Raised the required format to LaTeX 2020-10-01 (needed for \cs{NewDocumentCommand} and hooks in the kernel). upgreek is no longer loaded.}
 % \changes{v1.3.0}{2026/11/24}{Updated email address to txstate.edu.}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{Wh}, \cs{Ah}, \cs{molar}, \cs{bohr}, \cs{solarluminosity}, \cs{magnitude}, \cs{percent}, \cs{permille}, \cs{ppm}, \cs{ppb}, \cs{raddose}, \cs{rydberg}, \cs{hartree}, \cs{dobsonunit}, \cs{enzymeunit}, \cs{basepair}, \cs{nucleotideunit}, \cs{tonneC}, \cs{tonneCOtwo} and \cs{tonneCOtwoeq}, the \texttt{percent}, \texttt{hartree}, \texttt{enzymeunit}, \texttt{basepair}, \texttt{tonneCOtwoeq} and \texttt{astro-units-roman} options, and new Ratios, Atmospheric science, and Climate and carbon sections. The user manual no longer shows the implementation.}
 % \changes{v1.3.0}{2026/11/24}{Added the combination units \cs{lbft}, \cs{lbin}, \cs{bps} and \cs{Bps}, and a prefix argument for \cs{Nm}.}
@@ -121,10 +121,10 @@
 % \DoNotIndex{\str_case:nnF,\tl_if_blank:nF,\cs_new:Npn,\ExplSyntaxOn,\ExplSyntaxOff}
 % \DoNotIndex{\nobreakspace,\mbox,\hskip,\wd,\llap,\usebox,\sbox,\newsavebox}
 % \DoNotIndex{\pdfsave,\pdfrestore,\pdfsetmatrix,\rotatebox,\AtBeginDocument}
-% \DoNotIndex{\IfPackageLoadedTF,\ifPDFTeX,\ifpdf,\newif,\mkern,\circ,\cdot}
+% \DoNotIndex{\@ifpackageloaded,\ifPDFTeX,\ifpdf,\newif,\mkern,\circ,\cdot}
 % \DoNotIndex{\AddToHook,\DeclareDocumentCommand,\Uchar,\symup,\Omega,\mu,\upmu,\mho,\ell,\odot,\oplus,\acute,\mathring,\o}
 % \DoNotIndex{\tl,\str,\cs,\_}
-% \DoNotIndex{\SetKeys,\DeclareKeys,\DeclareUnknownKeyHandler,\ProcessKeyOptions}
+% \DoNotIndex{\SetKeys,\DeclareKeys,\DeclareUnknownKeyHandler,\ProcessKeyOptions,\ProcessKeysOptions,\IfFormatAtLeastTF}
 %
 % \title{The \textsf{physunits} package\thanks{This document corresponds to
 %   \textsf{physunits}~\fileversion, dated \filedate.}}
@@ -161,9 +161,11 @@
 % \section{Requirements}
 % \changes{v1.0.4}{2020/03/26}{Added section for dependencies.}
 %
-% \textsf{physunits} needs a LaTeX format dated 2022-11-01 or later, because it
-% uses the kernel's key--value option handling (\cs{DeclareKeys}). It loads
-% \textsf{iftex} and \textsf{graphicx}. With Xe\TeX\ or Lua\TeX\ it also loads
+% \textsf{physunits} needs a LaTeX format dated 2020-10-01 or later, which
+% has \cs{NewDocumentCommand}, hooks and expl3 built in. It loads
+% \textsf{iftex} and \textsf{graphicx}. With a format older than 2022-06-01,
+% which does not have \cs{ProcessKeyOptions}, it also loads \textsf{l3keys2e}
+% to read the package options. With Xe\TeX\ or Lua\TeX\ it also loads
 % \textsf{unicode-math}. If \textsf{amssymb} or \textsf{unicode-math} is
 % loaded, the mho units use the font's $\mho$ glyph; otherwise they use a
 % rotated $\Omega$.
@@ -1192,16 +1194,17 @@
 % \end{macro}
 %
 % \subsection{Options}
-% \changes{v1.3.0}{2026/11/24}{The options are declared with the expl3 \cs{keys\_define:nn} instead of the kernel \cs{DeclareKeys}: choice keys use \texttt{.choice:}, the switches use \texttt{.legacy\_if\_set:n}, and the warnings are expl3 messages.}
+% \changes{v1.3.0}{2026/11/24}{The options are declared with the expl3 \cs{keys\_define:nn} instead of the kernel \cs{DeclareKeys}: choice keys use \texttt{.choice:}, and the warnings are expl3 messages.}
 % The options are declared with the expl3 \verb|\keys_define:nn|. Each choice
 % key uses \texttt{.choice:}, with one branch per value; each branch defines
 % an internal symbol macro, and an \texttt{unknown} branch warns about an
 % unrecognized value. \texttt{.initial:n} sets the default when the key is not
 % given, and \texttt{.default:n} is the value used when the key is given
 % without a value. The switches \texttt{combined-slash} and
-% \texttt{astro-units-roman} set \LaTeX{} conditionals with
-% \verb|.legacy_if_set:n|, because the conditionals are also used outside
-% expl3 code. The options that only work at load time are not marked with
+% \texttt{astro-units-roman} set \LaTeX{} conditionals (\cs{if@combineSlash},
+% \cs{ifphysunits@astroRoman}), because these are also used outside expl3
+% code; they are set in \texttt{.code:n} rather than with
+% \verb|.legacy_if_set:n|, which is not in the expl3 of LaTeX 2020-10-01. The options that only work at load time are not marked with
 % \texttt{.usage:n}, because the kernel would then make later use an error;
 % they warn instead, as the other options do for bad values.
 % \cs{physunitssetup} sets the keys with \verb|\keys_set:nn|.
@@ -1330,7 +1333,12 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{astro-units-roman} option.}
 % Key \texttt{astro-units-roman}.
 %    \begin{macrocode}
-    astro-units-roman .legacy_if_set:n = physunits@astroRoman ,
+    astro-units-roman .code:n =
+      {
+        \str_if_eq:nnTF {#1} {false}
+          { \physunits@astroRomanfalse } { \physunits@astroRomantrue }
+      } ,
+    astro-units-roman .default:n = {true} ,
 %    \end{macrocode}
 % \begin{macro}{\basepair}
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{basepair} option.}
@@ -1812,7 +1820,12 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{combined-slash} option.}
 % Key \texttt{combined-slash}.
 %    \begin{macrocode}
-    combined-slash .legacy_if_set:n = @combineSlash ,
+    combined-slash .code:n =
+      {
+        \str_if_eq:nnTF {#1} {false}
+          { \@combineSlashfalse } { \@combineSlashtrue }
+      } ,
+    combined-slash .default:n = {true} ,
 %    \end{macrocode}
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{disable-astro-mass-radii} option.}
 % Key \texttt{disable-astro-mass-radii}.
@@ -1864,12 +1877,20 @@
 % \begin{macro}{\physunitssetup}
 % End of the key list, the handler for unknown keys, option processing, and the user-level setup command.
 % \changes{v1.3.0}{2026/11/24}{Added.}
+% \changes{v1.3.0}{2026/11/24}{Options are read with \cs{ProcessKeyOptions} from LaTeX 2022-06-01, and with \textsf{l3keys2e} in older formats.}
+% The kernel's \cs{ProcessKeyOptions} is used when the format has it
+% (2022-06-01 and later); older formats read the options with
+% \cs{ProcessKeysOptions} from \textsf{l3keys2e}, which does the same job.
 %    \begin{macrocode}
 }
 \keys_define:nn { physunits }
   { unknown .code:n = { \exp_args:NV \__physunits_unknown_key:n \l_keys_key_str } }
-       
-\ProcessKeyOptions[physunits]
+\IfFormatAtLeastTF{2022-06-01}
+  { \ProcessKeyOptions[physunits] }
+  {
+    \RequirePackage{l3keys2e}
+    \ProcessKeysOptions{physunits}
+  }
 
 \NewDocumentCommand{\physunitssetup}{m}{%
   \keys_set:nn { physunits } {#1}%
@@ -1962,8 +1983,8 @@
 \DeclareRobustCommand{\physunits@mho}{\mbox{\rotatebox[origin=c]{180}{$\Omega$}}}
 \DeclareRobustCommand{\physunits@mho@gap}{}
 \AtBeginDocument{%
-  \IfPackageLoadedTF{amssymb}{\physunits@usefontmho}{%
-    \IfPackageLoadedTF{unicode-math}{\physunits@usefontmho}{}}}
+  \@ifpackageloaded{amssymb}{\physunits@usefontmho}{%
+    \@ifpackageloaded{unicode-math}{\physunits@usefontmho}{}}}
 \DeclareRobustCommand{\physunits@usefontmho}{%
   \let\physunits@mho\mho
   \DeclareRobustCommand{\physunits@mho@gap}{\mkern2mu}}

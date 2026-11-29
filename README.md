@@ -22,7 +22,8 @@ and version 1.3c or later is part of all distributions of LaTeX
 version 2006/05/20 or later.
 
 # Dependencies
-- A LaTeX format dated 2022-11-01 or later
+- A LaTeX format dated 2020-10-01 or later
+- `l3keys2e` (only with a format older than 2022-06-01)
 - `iftex` and `graphicx`
 - `unicode-math` (only with XeLaTeX or LuaLaTeX)
 

@@ -138,7 +138,8 @@ do not take SI prefixes (e.g. \Min, \h) no longer accept a prefix
 - Package options are now key-value options, declared with expl3
 (\keys_define:nn); amu, unit-space
 and deka replace the old amu-, space- and deka- options
-- Requires a LaTeX format dated 2022-11-01 or later; upgreek is no longer
+- Requires a LaTeX format dated 2020-10-01 or later (with formats older than
+2022-06-01, l3keys2e is loaded to read the options); upgreek is no longer
 loaded
 - \micro is always an upright mu: sheared math italic mu under pdfLaTeX,
 \upmu under XeLaTeX and LuaLaTeX
