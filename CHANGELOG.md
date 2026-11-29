@@ -135,7 +135,8 @@ astronomical masses, radii and solar luminosity in roman (as MNRAS requires)
 - All unit macros reimplemented with \NewDocumentCommand; each takes
 optional prefix, exponent and separator arguments, in that order. Units that
 do not take SI prefixes (e.g. \Min, \h) no longer accept a prefix
-- Package options are now key-value options (\DeclareKeys); amu, unit-space
+- Package options are now key-value options, declared with expl3
+(\keys_define:nn); amu, unit-space
 and deka replace the old amu-, space- and deka- options
 - Requires a LaTeX format dated 2022-11-01 or later; upgreek is no longer
 loaded

@@ -74,7 +74,7 @@
 %</driver>
 % \fi
 %
-% \CheckSum{2695}
+% \CheckSum{2663}
 %
 % \CharacterTable
 %  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
@@ -1197,7 +1197,19 @@
 % \end{macro}
 %
 % \subsection{Options}
-% The options are declared with the kernel \cs{DeclareKeys}, inside an expl3 block. Each choice key defines an internal symbol macro; \texttt{.initial:n} sets the default when the key is not given, and \texttt{.default:n} is the value used when the key is given without a value. Spaces are ignored under \cs{ExplSyntaxOn}, so the warning texts use \verb|~| for spaces.
+% \changes{v1.3.0}{2026/11/24}{The options are declared with the expl3 \cs{keys\_define:nn} instead of the kernel \cs{DeclareKeys}: choice keys use \texttt{.choice:}, the switches use \texttt{.legacy\_if\_set:n}, and the warnings are expl3 messages.}
+% The options are declared with the expl3 \verb|\keys_define:nn|. Each choice
+% key uses \texttt{.choice:}, with one branch per value; each branch defines
+% an internal symbol macro, and an \texttt{unknown} branch warns about an
+% unrecognized value. \texttt{.initial:n} sets the default when the key is not
+% given, and \texttt{.default:n} is the value used when the key is given
+% without a value. The switches \texttt{combine-slash} and
+% \texttt{astro-units-roman} set \LaTeX{} conditionals with
+% \verb|.legacy_if_set:n|, because the conditionals are also used outside
+% expl3 code. The options that only work at load time are not marked with
+% \texttt{.usage:n}, because the kernel would then make later use an error;
+% they warn instead, as the other options do for bad values.
+% \cs{physunitssetup} sets the keys with \verb|\keys_set:nn|.
 % \changes{v1.3.0}{2026/11/24}{Added the variables for the \texttt{disable} and \texttt{skip-defined} options.}
 % The names of disabled commands, the \texttt{skip-defined} switch, and a
 % flag set at the end of the package. Options that decide which commands are
@@ -1209,28 +1221,37 @@
 \bool_new:N \g__physunits_skip_defined_bool
 \bool_new:N \g__physunits_loaded_bool
 \str_new:N \l__physunits_name_str
+\msg_new:nnn { physunits } { load-only }
+  { The~#1~option~only~works~when~the~package~is~loaded. }
+\msg_new:nnn { physunits } { unknown-key }
+  { Unknown~option~'#1'. }
+\msg_new:nnn { physunits } { unknown-value }
+  { Unrecognized~value~'#2'~for~option~#1.~Option~values~are~#3. }
 \cs_new_protected:Npn \__physunits_load_only:n #1
   {
     \bool_if:NT \g__physunits_loaded_bool
-      { \PackageWarning{physunits}{The~#1~option~only~works~when~the~package~is~loaded.} }
+      { \msg_warning:nnn { physunits } { load-only } {#1} }
   }
+\cs_new_protected:Npn \__physunits_unknown_key:n #1
+  { \msg_warning:nnn { physunits } { unknown-key } {#1} }
+\cs_new_protected:Npn \__physunits_bad_value:nn #1#2
+  { \exp_args:NnV \__physunits_bad_value:nnn {#1} \l_keys_value_tl {#2} }
+\cs_new_protected:Npn \__physunits_bad_value:nnn #1#2#3
+  { \msg_warning:nnnnn { physunits } { unknown-value } {#1} {#2} {#3} }
 %    \end{macrocode}
 %    \begin{macrocode}
-\DeclareKeys[physunits]{
+\keys_define:nn { physunits }
+  {
 %    \end{macrocode}
 % \begin{macro}{\amu@unit}
 % \changes{v1.3.0}{2026/11/24}{The \texttt{amu} option replaces the old amu- options.}
 % Key \texttt{amu}.
 %    \begin{macrocode}
-    amu .code = {
-        \str_case:nnF {#1}
-        {
-            {u}{\DeclareRobustCommand{\amu@unit}{u}}
-            {amu}{\DeclareRobustCommand{\amu@unit}{amu}}
-            {Da}{\DeclareRobustCommand{\amu@unit}{Da}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~amu.~Option~values~are~u,~amu,~and~Da.}}
-    },
+    amu .choice: ,
+    amu / u .code:n = {\DeclareRobustCommand{\amu@unit}{u}} ,
+    amu / amu .code:n = {\DeclareRobustCommand{\amu@unit}{amu}} ,
+    amu / Da .code:n = {\DeclareRobustCommand{\amu@unit}{Da}} ,
+    amu / unknown .code:n = { \__physunits_bad_value:nn {amu} {u,~amu,~or~Da} } ,
     amu .default:n = {amu},
     amu .initial:n = {amu},
 %    \end{macrocode}
@@ -1239,16 +1260,12 @@
 % \changes{v1.3.0}{2026/11/24}{The \texttt{deka} option replaces the old deka options.}
 % Key \texttt{deka}.
 %    \begin{macrocode}
-    deka .code = {
-        \str_case:nnF {#1}
-        {
-            {da}{\DeclareRobustCommand{\deka@unit}{da}}
-            {Da}{\DeclareRobustCommand{\deka@unit}{Da}}
-            {D}{\DeclareRobustCommand{\deka@unit}{D}}
-            {dk}{\DeclareRobustCommand{\deka@unit}{dk}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~deka.~Option~values~are~da,~Da,~D,~and~dk.}}
-    },
+    deka .choice: ,
+    deka / da .code:n = {\DeclareRobustCommand{\deka@unit}{da}} ,
+    deka / Da .code:n = {\DeclareRobustCommand{\deka@unit}{Da}} ,
+    deka / D .code:n = {\DeclareRobustCommand{\deka@unit}{D}} ,
+    deka / dk .code:n = {\DeclareRobustCommand{\deka@unit}{dk}} ,
+    deka / unknown .code:n = { \__physunits_bad_value:nn {deka} {da,~Da,~D,~or~dk} } ,
     deka .default:n = {da},
     deka .initial:n = {da},
 %    \end{macrocode}
@@ -1257,14 +1274,10 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{kcal} option.}
 % Key \texttt{kcal}.
 %    \begin{macrocode}
-    kcal .code = {
-        \str_case:nnF {#1}
-        {
-            {kcal}{\DeclareRobustCommand{\kcal@unit}{kcal}}
-            {Cal}{\DeclareRobustCommand{\kcal@unit}{Cal}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~kcal.~Option~values~are~kcal~or~Cal.}}
-    },
+    kcal .choice: ,
+    kcal / kcal .code:n = {\DeclareRobustCommand{\kcal@unit}{kcal}} ,
+    kcal / Cal .code:n = {\DeclareRobustCommand{\kcal@unit}{Cal}} ,
+    kcal / unknown .code:n = { \__physunits_bad_value:nn {kcal} {kcal~or~Cal} } ,
     kcal .default:n = {kcal},
     kcal .initial:n = {kcal},
 %    \end{macrocode}
@@ -1273,14 +1286,10 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{Cal} option.}
 % Key \texttt{Cal}.
 %    \begin{macrocode}
-    Cal .code = {
-        \str_case:nnF {#1}
-        {
-            {kcal}{\DeclareRobustCommand{\Cal@unit}{kcal}}
-            {Cal}{\DeclareRobustCommand{\Cal@unit}{Cal}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~Cal.~Option~values~are~kcal~or~Cal.}}
-    },
+    Cal .choice: ,
+    Cal / kcal .code:n = {\DeclareRobustCommand{\Cal@unit}{kcal}} ,
+    Cal / Cal .code:n = {\DeclareRobustCommand{\Cal@unit}{Cal}} ,
+    Cal / unknown .code:n = { \__physunits_bad_value:nn {Cal} {kcal~or~Cal} } ,
     Cal .default:n = {Cal},
     Cal .initial:n = {Cal},
 %    \end{macrocode}
@@ -1289,15 +1298,11 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{percent} option.}
 % Key \texttt{percent}.
 %    \begin{macrocode}
-    percent .code = {
-        \str_case:nnF {#1}
-        {
-            {symbol}{\DeclareRobustCommand{\percent@unit}{\%}}
-            {percent}{\DeclareRobustCommand{\percent@unit}{percent}}
-            {per-cent}{\DeclareRobustCommand{\percent@unit}{per\nobreakspace cent}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~percent.~Option~values~are~symbol,~percent,~or~per-cent.}}
-    },
+    percent .choice: ,
+    percent / symbol .code:n = {\DeclareRobustCommand{\percent@unit}{\%}} ,
+    percent / percent .code:n = {\DeclareRobustCommand{\percent@unit}{percent}} ,
+    percent / per-cent .code:n = {\DeclareRobustCommand{\percent@unit}{per\nobreakspace cent}} ,
+    percent / unknown .code:n = { \__physunits_bad_value:nn {percent} {symbol,~percent,~or~per-cent} } ,
     percent .default:n = {symbol},
     percent .initial:n = {symbol},
 %    \end{macrocode}
@@ -1306,14 +1311,10 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{enzymeunit} option.}
 % Key \texttt{enzymeunit}.
 %    \begin{macrocode}
-    enzymeunit .code = {
-        \str_case:nnF {#1}
-        {
-            {U}{\DeclareRobustCommand{\enzymeunit@unit}{U}}
-            {IU}{\DeclareRobustCommand{\enzymeunit@unit}{IU}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~enzymeunit.~Option~values~are~U~or~IU.}}
-    },
+    enzymeunit .choice: ,
+    enzymeunit / U .code:n = {\DeclareRobustCommand{\enzymeunit@unit}{U}} ,
+    enzymeunit / IU .code:n = {\DeclareRobustCommand{\enzymeunit@unit}{IU}} ,
+    enzymeunit / unknown .code:n = { \__physunits_bad_value:nn {enzymeunit} {U~or~IU} } ,
     enzymeunit .default:n = {U},
     enzymeunit .initial:n = {U},
 %    \end{macrocode}
@@ -1323,14 +1324,10 @@
 % Key \texttt{hartree}. The $E_{\mathrm{h}}$ form is a variable unit (math
 % italic $E$); the Ha form is roman.
 %    \begin{macrocode}
-    hartree .code = {
-        \str_case:nnF {#1}
-        {
-            {Eh}{\DeclareDocumentCommand{\physunits@u@hartree}{O{}O{}O{\physunits@units@separator}}{\physunits@variableUnit{E\sb{\mathrm{h}}}[##1][##2][##3]}}
-            {Ha}{\DeclareDocumentCommand{\physunits@u@hartree}{O{}O{}O{\physunits@units@separator}}{\physunits@unit{Ha}[##1][##2][##3]}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~hartree.~Option~values~are~Eh~or~Ha.}}
-    },
+    hartree .choice: ,
+    hartree / Eh .code:n = {\DeclareDocumentCommand{\physunits@u@hartree}{O{}O{}O{\physunits@units@separator}}{\physunits@variableUnit{E\sb{\mathrm{h}}}[##1][##2][##3]}} ,
+    hartree / Ha .code:n = {\DeclareDocumentCommand{\physunits@u@hartree}{O{}O{}O{\physunits@units@separator}}{\physunits@unit{Ha}[##1][##2][##3]}} ,
+    hartree / unknown .code:n = { \__physunits_bad_value:nn {hartree} {Eh~or~Ha} } ,
     hartree .default:n = {Eh},
     hartree .initial:n = {Eh},
 %    \end{macrocode}
@@ -1338,22 +1335,18 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{astro-units-roman} option.}
 % Key \texttt{astro-units-roman}.
 %    \begin{macrocode}
-    astro-units-roman .if = physunits@astroRoman,
+    astro-units-roman .legacy_if_set:n = physunits@astroRoman ,
 %    \end{macrocode}
 % \begin{macro}{\basepair}
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{basepair} option.}
 % Key \texttt{basepair}. With \texttt{mixed}, \cs{basepair} prints bp
 % without a prefix and b with one (kb, Mb), the most common usage.
 %    \begin{macrocode}
-    basepair .code = {
-        \str_case:nnF {#1}
-        {
-            {bp}{\DeclareDocumentCommand{\physunits@u@basepair}{O{}O{}O{\physunits@units@separator}}{\physunits@unit{bp}[##1][##2][##3]}}
-            {b}{\DeclareDocumentCommand{\physunits@u@basepair}{O{}O{}O{\physunits@units@separator}}{\physunits@unit{b}[##1][##2][##3]}}
-            {mixed}{\DeclareDocumentCommand{\physunits@u@basepair}{O{}O{}O{\physunits@units@separator}}{\tl_if_blank:nTF{##1}{\physunits@unit{bp}[][##2][##3]}{\physunits@unit{b}[##1][##2][##3]}}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~basepair.~Option~values~are~bp,~b,~or~mixed.}}
-    },
+    basepair .choice: ,
+    basepair / bp .code:n = {\DeclareDocumentCommand{\physunits@u@basepair}{O{}O{}O{\physunits@units@separator}}{\physunits@unit{bp}[##1][##2][##3]}} ,
+    basepair / b .code:n = {\DeclareDocumentCommand{\physunits@u@basepair}{O{}O{}O{\physunits@units@separator}}{\physunits@unit{b}[##1][##2][##3]}} ,
+    basepair / mixed .code:n = {\DeclareDocumentCommand{\physunits@u@basepair}{O{}O{}O{\physunits@units@separator}}{\tl_if_blank:nTF{##1}{\physunits@unit{bp}[][##2][##3]}{\physunits@unit{b}[##1][##2][##3]}}} ,
+    basepair / unknown .code:n = { \__physunits_bad_value:nn {basepair} {bp,~b,~or~mixed} } ,
     basepair .default:n = {bp},
     basepair .initial:n = {bp},
 %    \end{macrocode}
@@ -1362,14 +1355,10 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{tonneCOtwoeq} option.}
 % Key \texttt{tonneCOtwoeq}: the suffix for carbon dioxide equivalent.
 %    \begin{macrocode}
-    tonneCOtwoeq .code = {
-        \str_case:nnF {#1}
-        {
-            {e}{\DeclareRobustCommand{\tonneCOtwoeq@unit}{e}}
-            {-eq}{\DeclareRobustCommand{\tonneCOtwoeq@unit}{\mbox{-}eq}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~tonneCOtwoeq.~Option~values~are~e~or~-eq.}}
-    },
+    tonneCOtwoeq .choice: ,
+    tonneCOtwoeq / e .code:n = {\DeclareRobustCommand{\tonneCOtwoeq@unit}{e}} ,
+    tonneCOtwoeq / -eq .code:n = {\DeclareRobustCommand{\tonneCOtwoeq@unit}{\mbox{-}eq}} ,
+    tonneCOtwoeq / unknown .code:n = { \__physunits_bad_value:nn {tonneCOtwoeq} {e~or~-eq} } ,
     tonneCOtwoeq .default:n = {e},
     tonneCOtwoeq .initial:n = {e},
 %    \end{macrocode}
@@ -1380,14 +1369,10 @@
 % centered dot; \texttt{Wh} writes it as one symbol. The optional argument
 % is the prefix of the watt.
 %    \begin{macrocode}
-    Wh .code = {
-        \str_case:nnF {#1}
-        {
-            {cdot}{\DeclareDocumentCommand{\physunits@u@watthour}{O{}O{\physunits@units@separator}}{\ensuremath{\physunits@u@watt[##1][][##2]\cdot\physunits@u@hour[][]}}}
-            {Wh}{\DeclareDocumentCommand{\physunits@u@watthour}{O{}O{\physunits@units@separator}}{\physunits@unit{W\hour@unit}[##1][][##2]}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~Wh.~Option~values~are~cdot~or~Wh.}}
-    },
+    Wh .choice: ,
+    Wh / cdot .code:n = {\DeclareDocumentCommand{\physunits@u@watthour}{O{}O{\physunits@units@separator}}{\ensuremath{\physunits@u@watt[##1][][##2]\cdot\physunits@u@hour[][]}}} ,
+    Wh / Wh .code:n = {\DeclareDocumentCommand{\physunits@u@watthour}{O{}O{\physunits@units@separator}}{\physunits@unit{W\hour@unit}[##1][][##2]}} ,
+    Wh / unknown .code:n = { \__physunits_bad_value:nn {Wh} {cdot~or~Wh} } ,
     Wh .default:n = {cdot},
     Wh .initial:n = {cdot},
 %    \end{macrocode}
@@ -1398,14 +1383,10 @@
 % centered dot; \texttt{Ah} writes it as one symbol. The optional argument
 % is the prefix of the ampere.
 %    \begin{macrocode}
-    Ah .code = {
-        \str_case:nnF {#1}
-        {
-            {cdot}{\DeclareDocumentCommand{\physunits@u@amperehour}{O{}O{\physunits@units@separator}}{\ensuremath{\physunits@u@ampere[##1][][##2]\cdot\physunits@u@hour[][]}}}
-            {Ah}{\DeclareDocumentCommand{\physunits@u@amperehour}{O{}O{\physunits@units@separator}}{\physunits@unit{A\hour@unit}[##1][][##2]}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~Ah.~Option~values~are~cdot~or~Ah.}}
-    },
+    Ah .choice: ,
+    Ah / cdot .code:n = {\DeclareDocumentCommand{\physunits@u@amperehour}{O{}O{\physunits@units@separator}}{\ensuremath{\physunits@u@ampere[##1][][##2]\cdot\physunits@u@hour[][]}}} ,
+    Ah / Ah .code:n = {\DeclareDocumentCommand{\physunits@u@amperehour}{O{}O{\physunits@units@separator}}{\physunits@unit{A\hour@unit}[##1][][##2]}} ,
+    Ah / unknown .code:n = { \__physunits_bad_value:nn {Ah} {cdot~or~Ah} } ,
     Ah .default:n = {cdot},
     Ah .initial:n = {cdot},
 %    \end{macrocode}
@@ -1414,15 +1395,11 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{cup} option.}
 % Key \texttt{cup}.
 %    \begin{macrocode}
-    cup .code = {
-        \str_case:nnF {#1}
-        {
-            {c}{\DeclareRobustCommand{\cupunit@unit}{c.}}
-            {C}{\DeclareRobustCommand{\cupunit@unit}{C.}}
-            {cup}{\DeclareRobustCommand{\cupunit@unit}{cup}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~cup.~Option~values~are~c,~C,~or~cup.}}
-    },
+    cup .choice: ,
+    cup / c .code:n = {\DeclareRobustCommand{\cupunit@unit}{c.}} ,
+    cup / C .code:n = {\DeclareRobustCommand{\cupunit@unit}{C.}} ,
+    cup / cup .code:n = {\DeclareRobustCommand{\cupunit@unit}{cup}} ,
+    cup / unknown .code:n = { \__physunits_bad_value:nn {cup} {c,~C,~or~cup} } ,
     cup .default:n = {c},
     cup .initial:n = {c},
 %    \end{macrocode}
@@ -1431,15 +1408,11 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{liter} option.}
 % Key \texttt{liter}.
 %    \begin{macrocode}
-    liter .code = {
-        \str_case:nnF {#1}
-        {
-            {l}{\DeclareRobustCommand{\liter@unit}{l}}
-            {L}{\DeclareRobustCommand{\liter@unit}{L}}
-            {ell}{\DeclareRobustCommand{\liter@unit}{\physunits@ell}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~liter.~Option~values~are~l,~L,~or~ell.}}
-    },
+    liter .choice: ,
+    liter / l .code:n = {\DeclareRobustCommand{\liter@unit}{l}} ,
+    liter / L .code:n = {\DeclareRobustCommand{\liter@unit}{L}} ,
+    liter / ell .code:n = {\DeclareRobustCommand{\liter@unit}{\physunits@ell}} ,
+    liter / unknown .code:n = { \__physunits_bad_value:nn {liter} {l,~L,~or~ell} } ,
     liter .default:n = {L},
     liter .initial:n = {L},
 %    \end{macrocode}
@@ -1448,16 +1421,12 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{minute} option.}
 % Key \texttt{minute}.
 %    \begin{macrocode}
-    minute .code = {
-        \str_case:nnF {#1}
-        {
-            {m}{\DeclareRobustCommand{\minute@unit}{m}}
-            {min}{\DeclareRobustCommand{\minute@unit}{min}}
-            {Min}{\DeclareRobustCommand{\minute@unit}{Min}}
-            {tick}{\DeclareRobustCommand{\minute@unit}{'}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~minute.~Option~values~are~m,~min,~Min,~or~tick.}}
-    },
+    minute .choice: ,
+    minute / m .code:n = {\DeclareRobustCommand{\minute@unit}{m}} ,
+    minute / min .code:n = {\DeclareRobustCommand{\minute@unit}{min}} ,
+    minute / Min .code:n = {\DeclareRobustCommand{\minute@unit}{Min}} ,
+    minute / tick .code:n = {\DeclareRobustCommand{\minute@unit}{'}} ,
+    minute / unknown .code:n = { \__physunits_bad_value:nn {minute} {m,~min,~Min,~or~tick} } ,
     minute .default:n = {min},
     minute .initial:n = {min},
 %    \end{macrocode}
@@ -1466,16 +1435,12 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{hour} option.}
 % Key \texttt{hour}.
 %    \begin{macrocode}
-    hour .code = {
-        \str_case:nnF {#1}
-        {
-            {h}{\DeclareRobustCommand{\hour@unit}{h}}
-            {H}{\DeclareRobustCommand{\hour@unit}{H}}
-            {hr}{\DeclareRobustCommand{\hour@unit}{hr}}
-            {Hr}{\DeclareRobustCommand{\hour@unit}{Hr}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~hour.~Option~values~are~h,~H,~hr,~or~Hr.}}
-    },
+    hour .choice: ,
+    hour / h .code:n = {\DeclareRobustCommand{\hour@unit}{h}} ,
+    hour / H .code:n = {\DeclareRobustCommand{\hour@unit}{H}} ,
+    hour / hr .code:n = {\DeclareRobustCommand{\hour@unit}{hr}} ,
+    hour / Hr .code:n = {\DeclareRobustCommand{\hour@unit}{Hr}} ,
+    hour / unknown .code:n = { \__physunits_bad_value:nn {hour} {h,~H,~hr,~or~Hr} } ,
     hour .default:n = {h},
     hour .initial:n = {h},
 %    \end{macrocode}
@@ -1484,16 +1449,12 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{day} option.}
 % Key \texttt{day}.
 %    \begin{macrocode}
-    day .code = {
-        \str_case:nnF {#1}
-        {
-            {d}{\DeclareRobustCommand{\day@unit}{d}}
-            {D}{\DeclareRobustCommand{\day@unit}{D}}
-            {day}{\DeclareRobustCommand{\day@unit}{day}}
-            {Day}{\DeclareRobustCommand{\day@unit}{Day}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~day.~Option~values~are~d,~D,~day,~or~Day.}}
-    },
+    day .choice: ,
+    day / d .code:n = {\DeclareRobustCommand{\day@unit}{d}} ,
+    day / D .code:n = {\DeclareRobustCommand{\day@unit}{D}} ,
+    day / day .code:n = {\DeclareRobustCommand{\day@unit}{day}} ,
+    day / Day .code:n = {\DeclareRobustCommand{\day@unit}{Day}} ,
+    day / unknown .code:n = { \__physunits_bad_value:nn {day} {d,~D,~day,~or~Day} } ,
     day .default:n = {d},
     day .initial:n = {d},
 %    \end{macrocode}
@@ -1502,16 +1463,12 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{year} option.}
 % Key \texttt{year}.
 %    \begin{macrocode}
-    year .code = {
-        \str_case:nnF {#1}
-        {
-            {y}{\DeclareRobustCommand{\year@unit}{y}}
-            {Y}{\DeclareRobustCommand{\year@unit}{Y}}
-            {yr}{\DeclareRobustCommand{\year@unit}{yr}}
-            {Yr}{\DeclareRobustCommand{\year@unit}{Yr}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~year.~Option~values~are~y,~Y,~yr,~or~Yr.}}
-    },
+    year .choice: ,
+    year / y .code:n = {\DeclareRobustCommand{\year@unit}{y}} ,
+    year / Y .code:n = {\DeclareRobustCommand{\year@unit}{Y}} ,
+    year / yr .code:n = {\DeclareRobustCommand{\year@unit}{yr}} ,
+    year / Yr .code:n = {\DeclareRobustCommand{\year@unit}{Yr}} ,
+    year / unknown .code:n = { \__physunits_bad_value:nn {year} {y,~Y,~yr,~or~Yr} } ,
     year .default:n = {y},
     year .initial:n = {y},
 %    \end{macrocode}
@@ -1520,14 +1477,10 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{gram} option.}
 % Key \texttt{gram}.
 %    \begin{macrocode}
-    gram .code = {
-        \str_case:nnF {#1}
-        {
-            {g}{\DeclareRobustCommand{\gram@unit}{g}}
-            {gm}{\DeclareRobustCommand{\gram@unit}{gm}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~gram.~Option~values~are~g~or~gm.}}
-    },
+    gram .choice: ,
+    gram / g .code:n = {\DeclareRobustCommand{\gram@unit}{g}} ,
+    gram / gm .code:n = {\DeclareRobustCommand{\gram@unit}{gm}} ,
+    gram / unknown .code:n = { \__physunits_bad_value:nn {gram} {g~or~gm} } ,
     gram .default:n = {g},
     gram .initial:n = {g},
 %    \end{macrocode}
@@ -1538,16 +1491,12 @@
 % Key \texttt{unit-space}. It sets \cs{units@separator}, the v1.2 name for the
 % space before a unit.
 %    \begin{macrocode}
-    unit-space .code = {
-        \str_case:nnF {#1}
-        {
-            {thin}{\DeclareRobustCommand{\units@separator}{\physunits@u@pThinSpace}}
-            {medium}{\DeclareRobustCommand{\units@separator}{\physunits@u@pMediumSpace}}
-            {thick}{\DeclareRobustCommand{\units@separator}{\physunits@u@pThickSpace}}
-            {full}{\DeclareRobustCommand{\units@separator}{\physunits@u@pFullSpace}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~unit-space.~Option~values~are~thin,~medium,~thick,~full.}}
-    },
+    unit-space .choice: ,
+    unit-space / thin .code:n = {\DeclareRobustCommand{\units@separator}{\physunits@u@pThinSpace}} ,
+    unit-space / medium .code:n = {\DeclareRobustCommand{\units@separator}{\physunits@u@pMediumSpace}} ,
+    unit-space / thick .code:n = {\DeclareRobustCommand{\units@separator}{\physunits@u@pThickSpace}} ,
+    unit-space / full .code:n = {\DeclareRobustCommand{\units@separator}{\physunits@u@pFullSpace}} ,
+    unit-space / unknown .code:n = { \__physunits_bad_value:nn {unit-space} {thin,~medium,~thick,~or~full} } ,
     unit-space .default:n = {thin},
     unit-space .initial:n = {thin},
 %    \end{macrocode}
@@ -1556,14 +1505,10 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{thou} option.}
 % Key \texttt{thou}.
 %    \begin{macrocode}
-    thou .code = {
-        \str_case:nnF {#1}
-        {
-            {thou}{\DeclareRobustCommand{\thou@unit}{thou}}
-            {mil}{\DeclareRobustCommand{\thou@unit}{mil}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~thou.~Option~values~are~thou~or~mil.}}
-    },
+    thou .choice: ,
+    thou / thou .code:n = {\DeclareRobustCommand{\thou@unit}{thou}} ,
+    thou / mil .code:n = {\DeclareRobustCommand{\thou@unit}{mil}} ,
+    thou / unknown .code:n = { \__physunits_bad_value:nn {thou} {thou~or~mil} } ,
     thou .default:n = {thou},
     thou .initial:n = {thou},
 %    \end{macrocode}
@@ -1572,14 +1517,10 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{hand} option.}
 % Key \texttt{hand}.
 %    \begin{macrocode}
-    hand .code = {
-        \str_case:nnF {#1}
-        {
-            {h}{\DeclareRobustCommand{\hand@unit}{h}}
-            {hh}{\DeclareRobustCommand{\hand@unit}{hh}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~hand.~Option~values~are~h~or~hh.}}
-    },
+    hand .choice: ,
+    hand / h .code:n = {\DeclareRobustCommand{\hand@unit}{h}} ,
+    hand / hh .code:n = {\DeclareRobustCommand{\hand@unit}{hh}} ,
+    hand / unknown .code:n = { \__physunits_bad_value:nn {hand} {h~or~hh} } ,
     hand .default:n = {h},
     hand .initial:n = {h},
 %    \end{macrocode}
@@ -1588,15 +1529,11 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{link} option.}
 % Key \texttt{link}.
 %    \begin{macrocode}
-    link .code = {
-        \str_case:nnF {#1}
-        {
-            {l}{\DeclareRobustCommand{\link@unit}{l.}}
-            {li}{\DeclareRobustCommand{\link@unit}{li.}}
-            {lin}{\DeclareRobustCommand{\link@unit}{lin.}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~link.~Option~values~are~l,~li,~or~lin.}}
-    },
+    link .choice: ,
+    link / l .code:n = {\DeclareRobustCommand{\link@unit}{l.}} ,
+    link / li .code:n = {\DeclareRobustCommand{\link@unit}{li.}} ,
+    link / lin .code:n = {\DeclareRobustCommand{\link@unit}{lin.}} ,
+    link / unknown .code:n = { \__physunits_bad_value:nn {link} {l,~li,~or~lin} } ,
     link .default:n = {l},
     link .initial:n = {l},
 %    \end{macrocode}
@@ -1605,14 +1542,10 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{pint} option.}
 % Key \texttt{pint}.
 %    \begin{macrocode}
-    pint .code = {
-        \str_case:nnF {#1}
-        {
-            {p}{\DeclareRobustCommand{\pint@unit}{p}}
-            {pt}{\DeclareRobustCommand{\pint@unit}{pt}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~pint.~Option~values~are~p~or~pt.}}
-    },
+    pint .choice: ,
+    pint / p .code:n = {\DeclareRobustCommand{\pint@unit}{p}} ,
+    pint / pt .code:n = {\DeclareRobustCommand{\pint@unit}{pt}} ,
+    pint / unknown .code:n = { \__physunits_bad_value:nn {pint} {p~or~pt} } ,
     pint .default:n = {pt},
     pint .initial:n = {pt},
 %    \end{macrocode}
@@ -1621,15 +1554,11 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{fluid-ounce} option.}
 % Key \texttt{fluid-ounce}.
 %    \begin{macrocode}
-    fluid-ounce .code = {
-        \str_case:nnF {#1}
-        {
-            {fl-oz}{\DeclareRobustCommand{\floz@unit}{fl\nobreakspace oz}}
-            {fl.-oz}{\DeclareRobustCommand{\floz@unit}{fl.\nobreakspace oz}}
-            {oz.-fl}{\DeclareRobustCommand{\floz@unit}{oz.\nobreakspace fl}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~fluid-ounce.~Option~values~are~fl-oz,~fl.-oz,~or~oz.-fl}}
-    },
+    fluid-ounce .choice: ,
+    fluid-ounce / fl-oz .code:n = {\DeclareRobustCommand{\floz@unit}{fl\nobreakspace oz}} ,
+    fluid-ounce / fl.-oz .code:n = {\DeclareRobustCommand{\floz@unit}{fl.\nobreakspace oz}} ,
+    fluid-ounce / oz.-fl .code:n = {\DeclareRobustCommand{\floz@unit}{oz.\nobreakspace fl}} ,
+    fluid-ounce / unknown .code:n = { \__physunits_bad_value:nn {fluid-ounce} {fl-oz,~fl.-oz,~or~oz.-fl} } ,
     fluid-ounce .default:n = {fl-oz},
     fluid-ounce .initial:n = {fl-oz},
 %    \end{macrocode}
@@ -1638,16 +1567,12 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{tablespoon} option.}
 % Key \texttt{tablespoon}.
 %    \begin{macrocode}
-    tablespoon .code = {
-        \str_case:nnF {#1}
-        {
-            {tbsp}{\DeclareRobustCommand{\tbsp@unit}{tbsp.}}
-            {Tbsp}{\DeclareRobustCommand{\tbsp@unit}{Tbsp.}}
-            {Tb}{\DeclareRobustCommand{\tbsp@unit}{Tb.}}
-            {T}{\DeclareRobustCommand{\tbsp@unit}{T.}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~tablespoon.~Option~values~are~tbsp,~Tbsp,~Tb,~or~T}}
-    },
+    tablespoon .choice: ,
+    tablespoon / tbsp .code:n = {\DeclareRobustCommand{\tbsp@unit}{tbsp.}} ,
+    tablespoon / Tbsp .code:n = {\DeclareRobustCommand{\tbsp@unit}{Tbsp.}} ,
+    tablespoon / Tb .code:n = {\DeclareRobustCommand{\tbsp@unit}{Tb.}} ,
+    tablespoon / T .code:n = {\DeclareRobustCommand{\tbsp@unit}{T.}} ,
+    tablespoon / unknown .code:n = { \__physunits_bad_value:nn {tablespoon} {tbsp,~Tbsp,~Tb,~or~T} } ,
     tablespoon .default:n = {tbsp},
     tablespoon .initial:n = {tbsp},
 %    \end{macrocode}
@@ -1656,14 +1581,10 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{teu} option.}
 % Key \texttt{teu}.
 %    \begin{macrocode}
-    teu .code = {
-        \str_case:nnF {#1}
-        {
-            {teu}{\DeclareRobustCommand{\teu@unit}{teu}}
-            {TEU}{\DeclareRobustCommand{\teu@unit}{TEU}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~teu.~Option~values~are~teu~or~TEU}}
-    },
+    teu .choice: ,
+    teu / teu .code:n = {\DeclareRobustCommand{\teu@unit}{teu}} ,
+    teu / TEU .code:n = {\DeclareRobustCommand{\teu@unit}{TEU}} ,
+    teu / unknown .code:n = { \__physunits_bad_value:nn {teu} {teu~or~TEU} } ,
     teu .default:n = {teu},
     teu .initial:n = {teu},
 %    \end{macrocode}
@@ -1672,14 +1593,10 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{feu} option.}
 % Key \texttt{feu}.
 %    \begin{macrocode}
-    feu .code = {
-        \str_case:nnF {#1}
-        {
-            {feu}{\DeclareRobustCommand{\feu@unit}{feu}}
-            {FEU}{\DeclareRobustCommand{\feu@unit}{FEU}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~feu.~Option~values~are~feu~or~FEU}}
-    },
+    feu .choice: ,
+    feu / feu .code:n = {\DeclareRobustCommand{\feu@unit}{feu}} ,
+    feu / FEU .code:n = {\DeclareRobustCommand{\feu@unit}{FEU}} ,
+    feu / unknown .code:n = { \__physunits_bad_value:nn {feu} {feu~or~FEU} } ,
     feu .default:n = {feu},
     feu .initial:n = {feu},
 %    \end{macrocode}
@@ -1688,14 +1605,10 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{acre} option.}
 % Key \texttt{acre}.
 %    \begin{macrocode}
-    acre .code = {
-        \str_case:nnF {#1}
-        {
-            {ac}{\DeclareRobustCommand{\acre@unit}{ac}}
-            {acre}{\DeclareRobustCommand{\acre@unit}{acre}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~acre.~Option~values~are~ac~or~acre}}
-    },
+    acre .choice: ,
+    acre / ac .code:n = {\DeclareRobustCommand{\acre@unit}{ac}} ,
+    acre / acre .code:n = {\DeclareRobustCommand{\acre@unit}{acre}} ,
+    acre / unknown .code:n = { \__physunits_bad_value:nn {acre} {ac~or~acre} } ,
     acre .default:n = {ac},
     acre .initial:n = {ac},
 %    \end{macrocode}
@@ -1705,14 +1618,10 @@
 % \changes{v1.3.0}{2026/11/24}{\cs{sqin}: added a separator argument.}
 % Key \texttt{sqin}.
 %    \begin{macrocode}
-    sqin .code = {
-        \str_case:nnF {#1}
-        {
-            {sqin}{\DeclareDocumentCommand{\physunits@u@sqin}{O{\physunits@units@separator}}{\physunits@unit{sq\nobreakspace in}[][][##1]}}
-            {in2}{\DeclareDocumentCommand{\physunits@u@sqin}{O{\physunits@units@separator}}{\physunits@u@inch[2][##1]}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~sqin.~Option~values~are~sqin~or~in2}}
-    },
+    sqin .choice: ,
+    sqin / sqin .code:n = {\DeclareDocumentCommand{\physunits@u@sqin}{O{\physunits@units@separator}}{\physunits@unit{sq\nobreakspace in}[][][##1]}} ,
+    sqin / in2 .code:n = {\DeclareDocumentCommand{\physunits@u@sqin}{O{\physunits@units@separator}}{\physunits@u@inch[2][##1]}} ,
+    sqin / unknown .code:n = { \__physunits_bad_value:nn {sqin} {sqin~or~in2} } ,
     sqin .default:n = {sqin},
     sqin .initial:n = {sqin},
 %    \end{macrocode}
@@ -1722,14 +1631,10 @@
 % \changes{v1.3.0}{2026/11/24}{\cs{sqft}: added a separator argument.}
 % Key \texttt{sqft}.
 %    \begin{macrocode}
-    sqft .code = {
-        \str_case:nnF {#1}
-        {
-            {sqft}{\DeclareDocumentCommand{\physunits@u@sqft}{O{\physunits@units@separator}}{\physunits@unit{sq\nobreakspace ft}[][][##1]}}
-            {ft2}{\DeclareDocumentCommand{\physunits@u@sqft}{O{\physunits@units@separator}}{\physunits@u@foot[2][##1]}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~sqft.~Option~values~are~sqft~or~ft2}}
-    },
+    sqft .choice: ,
+    sqft / sqft .code:n = {\DeclareDocumentCommand{\physunits@u@sqft}{O{\physunits@units@separator}}{\physunits@unit{sq\nobreakspace ft}[][][##1]}} ,
+    sqft / ft2 .code:n = {\DeclareDocumentCommand{\physunits@u@sqft}{O{\physunits@units@separator}}{\physunits@u@foot[2][##1]}} ,
+    sqft / unknown .code:n = { \__physunits_bad_value:nn {sqft} {sqft~or~ft2} } ,
     sqft .default:n = {sqft},
     sqft .initial:n = {sqft},
 %    \end{macrocode}
@@ -1739,14 +1644,10 @@
 % \changes{v1.3.0}{2026/11/24}{\cs{sqyd}: added a separator argument.}
 % Key \texttt{sqyd}.
 %    \begin{macrocode}
-    sqyd .code = {
-        \str_case:nnF {#1}
-        {
-            {sqyd}{\DeclareDocumentCommand{\physunits@u@sqyd}{O{\physunits@units@separator}}{\physunits@unit{sq\nobreakspace yd}[][][##1]}}
-            {yd2}{\DeclareDocumentCommand{\physunits@u@sqyd}{O{\physunits@units@separator}}{\physunits@u@yard[2][##1]}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~sqyd.~Option~values~are~sqyd~or~yd2}}
-    },
+    sqyd .choice: ,
+    sqyd / sqyd .code:n = {\DeclareDocumentCommand{\physunits@u@sqyd}{O{\physunits@units@separator}}{\physunits@unit{sq\nobreakspace yd}[][][##1]}} ,
+    sqyd / yd2 .code:n = {\DeclareDocumentCommand{\physunits@u@sqyd}{O{\physunits@units@separator}}{\physunits@u@yard[2][##1]}} ,
+    sqyd / unknown .code:n = { \__physunits_bad_value:nn {sqyd} {sqyd~or~yd2} } ,
     sqyd .default:n = {sqyd},
     sqyd .initial:n = {sqyd},
 %    \end{macrocode}
@@ -1756,14 +1657,10 @@
 % \changes{v1.3.0}{2026/11/24}{\cs{sqmi}: added a separator argument.}
 % Key \texttt{sqmi}.
 %    \begin{macrocode}
-    sqmi .code = {
-        \str_case:nnF {#1}
-        {
-            {sqmi}{\DeclareDocumentCommand{\physunits@u@sqmi}{O{\physunits@units@separator}}{\physunits@unit{sq\nobreakspace mi}[][][##1]}}
-            {mi2}{\DeclareDocumentCommand{\physunits@u@sqmi}{O{\physunits@units@separator}}{\physunits@u@mile[2][##1]}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~sqmi.~Option~values~are~sqmi~or~mi2}}
-    },
+    sqmi .choice: ,
+    sqmi / sqmi .code:n = {\DeclareDocumentCommand{\physunits@u@sqmi}{O{\physunits@units@separator}}{\physunits@unit{sq\nobreakspace mi}[][][##1]}} ,
+    sqmi / mi2 .code:n = {\DeclareDocumentCommand{\physunits@u@sqmi}{O{\physunits@units@separator}}{\physunits@u@mile[2][##1]}} ,
+    sqmi / unknown .code:n = { \__physunits_bad_value:nn {sqmi} {sqmi~or~mi2} } ,
     sqmi .default:n = {sqmi},
     sqmi .initial:n = {sqmi},
 %    \end{macrocode}
@@ -1773,14 +1670,10 @@
 % \changes{v1.3.0}{2026/11/24}{\cs{cuin}: added a separator argument.}
 % Key \texttt{cuin}.
 %    \begin{macrocode}
-    cuin .code = {
-        \str_case:nnF {#1}
-        {
-            {cuin}{\DeclareDocumentCommand{\physunits@u@cuin}{O{\physunits@units@separator}}{\physunits@unit{cu\nobreakspace in}[][][##1]}}
-            {in3}{\DeclareDocumentCommand{\physunits@u@cuin}{O{\physunits@units@separator}}{\physunits@u@inch[3][##1]}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~cuin.~Option~values~are~cuin~or~in3}}
-    },
+    cuin .choice: ,
+    cuin / cuin .code:n = {\DeclareDocumentCommand{\physunits@u@cuin}{O{\physunits@units@separator}}{\physunits@unit{cu\nobreakspace in}[][][##1]}} ,
+    cuin / in3 .code:n = {\DeclareDocumentCommand{\physunits@u@cuin}{O{\physunits@units@separator}}{\physunits@u@inch[3][##1]}} ,
+    cuin / unknown .code:n = { \__physunits_bad_value:nn {cuin} {cuin~or~in3} } ,
     cuin .default:n = {cuin},
     cuin .initial:n = {cuin},
 %    \end{macrocode}
@@ -1790,14 +1683,10 @@
 % \changes{v1.3.0}{2026/11/24}{\cs{cuft}: added a separator argument.}
 % Key \texttt{cuft}.
 %    \begin{macrocode}
-    cuft .code = {
-        \str_case:nnF {#1}
-        {
-            {cuft}{\DeclareDocumentCommand{\physunits@u@cuft}{O{\physunits@units@separator}}{\physunits@unit{cu\nobreakspace ft}[][][##1]}}
-            {ft3}{\DeclareDocumentCommand{\physunits@u@cuft}{O{\physunits@units@separator}}{\physunits@u@foot[3][##1]}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~cuft.~Option~values~are~cuft~or~ft3}}
-    },
+    cuft .choice: ,
+    cuft / cuft .code:n = {\DeclareDocumentCommand{\physunits@u@cuft}{O{\physunits@units@separator}}{\physunits@unit{cu\nobreakspace ft}[][][##1]}} ,
+    cuft / ft3 .code:n = {\DeclareDocumentCommand{\physunits@u@cuft}{O{\physunits@units@separator}}{\physunits@u@foot[3][##1]}} ,
+    cuft / unknown .code:n = { \__physunits_bad_value:nn {cuft} {cuft~or~ft3} } ,
     cuft .default:n = {cuft},
     cuft .initial:n = {cuft},
 %    \end{macrocode}
@@ -1807,14 +1696,10 @@
 % \changes{v1.3.0}{2026/11/24}{\cs{cuyd}: added a separator argument.}
 % Key \texttt{cuyd}.
 %    \begin{macrocode}
-    cuyd .code = {
-        \str_case:nnF {#1}
-        {
-            {cuyd}{\DeclareDocumentCommand{\physunits@u@cuyd}{O{\physunits@units@separator}}{\physunits@unit{cu\nobreakspace yd}[][][##1]}}
-            {yd3}{\DeclareDocumentCommand{\physunits@u@cuyd}{O{\physunits@units@separator}}{\physunits@u@yard[3][##1]}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~cuyd.~Option~values~are~cuyd~or~yd3}}
-    },
+    cuyd .choice: ,
+    cuyd / cuyd .code:n = {\DeclareDocumentCommand{\physunits@u@cuyd}{O{\physunits@units@separator}}{\physunits@unit{cu\nobreakspace yd}[][][##1]}} ,
+    cuyd / yd3 .code:n = {\DeclareDocumentCommand{\physunits@u@cuyd}{O{\physunits@units@separator}}{\physunits@u@yard[3][##1]}} ,
+    cuyd / unknown .code:n = { \__physunits_bad_value:nn {cuyd} {cuyd~or~yd3} } ,
     cuyd .default:n = {cuyd},
     cuyd .initial:n = {cuyd},
 %    \end{macrocode}
@@ -1824,14 +1709,10 @@
 % \changes{v1.3.0}{2026/11/24}{\cs{cumi}: added a separator argument.}
 % Key \texttt{cumi}.
 %    \begin{macrocode}
-    cumi .code = {
-        \str_case:nnF {#1}
-        {
-            {cumi}{\DeclareDocumentCommand{\physunits@u@cumi}{O{\physunits@units@separator}}{\physunits@unit{cu\nobreakspace mi}[][][##1]}}
-            {mi3}{\DeclareDocumentCommand{\physunits@u@cumi}{O{\physunits@units@separator}}{\physunits@u@mile[3][##1]}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~cumi.~Option~values~are~cumi~or~mi3}}
-    },
+    cumi .choice: ,
+    cumi / cumi .code:n = {\DeclareDocumentCommand{\physunits@u@cumi}{O{\physunits@units@separator}}{\physunits@unit{cu\nobreakspace mi}[][][##1]}} ,
+    cumi / mi3 .code:n = {\DeclareDocumentCommand{\physunits@u@cumi}{O{\physunits@units@separator}}{\physunits@u@mile[3][##1]}} ,
+    cumi / unknown .code:n = { \__physunits_bad_value:nn {cumi} {cumi~or~mi3} } ,
     cumi .default:n = {cumi},
     cumi .initial:n = {cumi},
 %    \end{macrocode}
@@ -1840,15 +1721,11 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{hoppus} option.}
 % Key \texttt{hoppus}.
 %    \begin{macrocode}
-    hoppus .code = {
-        \str_case:nnF {#1}
-        {
-            {hft}{\DeclareRobustCommand{\hoppus@unit}{h\nobreakspace ft}}
-            {cube}{\DeclareRobustCommand{\hoppus@unit}{hoppus\nobreakspace cube}}
-            {hcuft}{\DeclareRobustCommand{\hoppus@unit}{h\nobreakspace cu\nobreakspace ft}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~hoppus.~Option~values~are~hft,~hcuft,~or~cube}}
-    },
+    hoppus .choice: ,
+    hoppus / hft .code:n = {\DeclareRobustCommand{\hoppus@unit}{h\nobreakspace ft}} ,
+    hoppus / cube .code:n = {\DeclareRobustCommand{\hoppus@unit}{hoppus\nobreakspace cube}} ,
+    hoppus / hcuft .code:n = {\DeclareRobustCommand{\hoppus@unit}{h\nobreakspace cu\nobreakspace ft}} ,
+    hoppus / unknown .code:n = { \__physunits_bad_value:nn {hoppus} {hft,~cube,~or~hcuft} } ,
     hoppus .default:n = {hft},
     hoppus .initial:n = {hft},
 %    \end{macrocode}
@@ -1857,15 +1734,11 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{tmcft} option.}
 % Key \texttt{tmcft}.
 %    \begin{macrocode}
-    tmcft .code = {
-        \str_case:nnF {#1}
-        {
-            {tmcft}{\DeclareRobustCommand{\tmcft@unit}{tmc\nobreakspace ft}}
-            {TMC}{\DeclareRobustCommand{\tmcft@unit}{TMC}}
-            {tmc}{\DeclareRobustCommand{\tmcft@unit}{tmc}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~tmcft.~Option~values~are~tmcft,~TMC,~or~tmc.}}
-    },
+    tmcft .choice: ,
+    tmcft / tmcft .code:n = {\DeclareRobustCommand{\tmcft@unit}{tmc\nobreakspace ft}} ,
+    tmcft / TMC .code:n = {\DeclareRobustCommand{\tmcft@unit}{TMC}} ,
+    tmcft / tmc .code:n = {\DeclareRobustCommand{\tmcft@unit}{tmc}} ,
+    tmcft / unknown .code:n = { \__physunits_bad_value:nn {tmcft} {tmcft,~TMC,~or~tmc} } ,
     tmcft .default:n = {tmcft},
     tmcft .initial:n = {tmcft},
 %    \end{macrocode}
@@ -1874,14 +1747,10 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{degree-space} option.}
 % Key \texttt{degree-space}.
 %    \begin{macrocode}
-    degree-space .code = {
-        \str_case:nnF {#1}
-        {
-            {standard}{\DeclareRobustCommand{\physunits@degree@separator}{\physunits@units@separator}}
-            {none}{\DeclareRobustCommand{\physunits@degree@separator}{}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~degree-space.~Option~values~are~standard~or~none.}}
-    },    
+    degree-space .choice: ,
+    degree-space / standard .code:n = {\DeclareRobustCommand{\physunits@degree@separator}{\physunits@units@separator}} ,
+    degree-space / none .code:n = {\DeclareRobustCommand{\physunits@degree@separator}{}} ,
+    degree-space / unknown .code:n = { \__physunits_bad_value:nn {degree-space} {standard~or~none} } ,
     degree-space .default:n = {standard},
     degree-space .initial:n = {standard},
 %    \end{macrocode}
@@ -1890,16 +1759,9 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{au} option.}
 % Key \texttt{au}.
 %    \begin{macrocode}
-    au .code = {
-        \str_case:nnF {#1}
-        {
-            {au}{\DeclareRobustCommand{\au@unit}{au}}
-            {AU}{\DeclareRobustCommand{\au@unit}{AU}}
-            {a.u.}{\DeclareRobustCommand{\au@unit}{a.u.}}
-            {A.U.}{\DeclareRobustCommand{\au@unit}{A.U.}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~au.~Option~values~are~au,~AU,~a.u.,~and~A.U.}}
-    },    
+    au .choices:nn = { au, AU, a.u., A.U. }
+      { \exp_args:NNV \DeclareRobustCommand \au@unit \l_keys_choice_tl } ,
+    au / unknown .code:n = { \__physunits_bad_value:nn {au} {au,~AU,~a.u.,~or~A.U.} } ,
     au .default:n = {au},
     au .initial:n = {au},
 %    \end{macrocode}
@@ -1908,14 +1770,10 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{denier} option.}
 % Key \texttt{denier}.
 %    \begin{macrocode}
-    denier .code = {
-        \str_case:nnF {#1}
-        {
-            {den}{\DeclareRobustCommand{\denier@unit}{den}}
-            {D}{\DeclareRobustCommand{\denier@unit}{D}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~denier.~Option~values~are~den~or~D.}}
-    },
+    denier .choice: ,
+    denier / den .code:n = {\DeclareRobustCommand{\denier@unit}{den}} ,
+    denier / D .code:n = {\DeclareRobustCommand{\denier@unit}{D}} ,
+    denier / unknown .code:n = { \__physunits_bad_value:nn {denier} {den~or~D} } ,
     denier .default:n = {den},
     denier .initial:n = {den},
 %    \end{macrocode}
@@ -1924,14 +1782,10 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{arcmin} option.}
 % Key \texttt{arcmin}.
 %    \begin{macrocode}
-    arcmin .code = {
-        \str_case:nnF {#1}
-        {
-            {am}{\DeclareRobustCommand{\arcmin@unit}{am}}
-            {arcmin}{\DeclareRobustCommand{\arcmin@unit}{arcmin}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~arcmin.~Option~values~are~am~or~arcmin.}}
-    },
+    arcmin .choice: ,
+    arcmin / am .code:n = {\DeclareRobustCommand{\arcmin@unit}{am}} ,
+    arcmin / arcmin .code:n = {\DeclareRobustCommand{\arcmin@unit}{arcmin}} ,
+    arcmin / unknown .code:n = { \__physunits_bad_value:nn {arcmin} {am~or~arcmin} } ,
     arcmin .default:n = {am},
     arcmin .initial:n = {am},
 %    \end{macrocode}
@@ -1940,14 +1794,10 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{btu} option.}
 % Key \texttt{btu}.
 %    \begin{macrocode}
-    btu .code = {
-        \str_case:nnF {#1}
-        {
-            {Btu}{\DeclareRobustCommand{\btu@unit}{Btu}}
-            {BTU}{\DeclareRobustCommand{\btu@unit}{BTU}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~btu.~Option~values~are~Btu~or~BTU.}}
-    },
+    btu .choice: ,
+    btu / Btu .code:n = {\DeclareRobustCommand{\btu@unit}{Btu}} ,
+    btu / BTU .code:n = {\DeclareRobustCommand{\btu@unit}{BTU}} ,
+    btu / unknown .code:n = { \__physunits_bad_value:nn {btu} {Btu~or~BTU} } ,
     btu .default:n = {BTU},
     btu .initial:n = {BTU},
 %    \end{macrocode}
@@ -1956,14 +1806,10 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{tonTNT} option.}
 % Key \texttt{tonTNT}.
 %    \begin{macrocode}
-    tonTNT .code = {
-        \str_case:nnF {#1}
-        {
-            {ton-TNT}{\DeclareRobustCommand{\tnt@unit}{ton\nobreakspace TNT}}
-            {t-TNT}{\DeclareRobustCommand{\tnt@unit}{t\nobreakspace TNT}}
-        }
-        {\PackageWarning{physunits}{Unrecognized~option~for~tonTNT.~Option~values~are~ton-TNT~or~t-TNT.}}
-    },
+    tonTNT .choice: ,
+    tonTNT / ton-TNT .code:n = {\DeclareRobustCommand{\tnt@unit}{ton\nobreakspace TNT}} ,
+    tonTNT / t-TNT .code:n = {\DeclareRobustCommand{\tnt@unit}{t\nobreakspace TNT}} ,
+    tonTNT / unknown .code:n = { \__physunits_bad_value:nn {tonTNT} {ton-TNT~or~t-TNT} } ,
     tonTNT .default:n = {ton-TNT},
     tonTNT .initial:n = {ton-TNT},
 %    \end{macrocode}
@@ -1971,12 +1817,12 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{combine-slash} option.}
 % Key \texttt{combine-slash}.
 %    \begin{macrocode}
-    combine-slash .if = @combineSlash,
+    combine-slash .legacy_if_set:n = @combineSlash ,
 %    \end{macrocode}
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{disable-astro-mass-radii} option.}
 % Key \texttt{disable-astro-mass-radii}.
 %    \begin{macrocode}
-    disable-astro-mass-radii .code = {
+    disable-astro-mass-radii .code:n = {
         \__physunits_load_only:n {disable-astro-mass-radii}
         \str_if_eq:nnF {#1} {false}
           {
@@ -1997,7 +1843,7 @@
 % present. Each is stored as a string, and compared as a string when the
 % commands are defined.
 %    \begin{macrocode}
-    disable .code = {
+    disable .code:n = {
         \__physunits_load_only:n {disable}
         \clist_map_inline:nn {#1}
           {
@@ -2012,7 +1858,7 @@
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{skip-defined} option.}
 % Key \texttt{skip-defined}.
 %    \begin{macrocode}
-    skip-defined .code = {
+    skip-defined .code:n = {
         \__physunits_load_only:n {skip-defined}
         \str_if_eq:nnTF {#1} {false}
           { \bool_gset_false:N \g__physunits_skip_defined_bool }
@@ -2025,14 +1871,13 @@
 % \changes{v1.3.0}{2026/11/24}{Added.}
 %    \begin{macrocode}
 }
-\DeclareUnknownKeyHandler[physunits]{%
-  \PackageWarning{physunits}{Unknown~option~'#1'}%
-}
+\keys_define:nn { physunits }
+  { unknown .code:n = { \exp_args:NV \__physunits_unknown_key:n \l_keys_key_str } }
        
 \ProcessKeyOptions[physunits]
 
 \NewDocumentCommand{\physunitssetup}{m}{%
-  \SetKeys[physunits]{#1}%
+  \keys_set:nn { physunits } {#1}%
 }
 %    \end{macrocode}
 % \end{macro}
