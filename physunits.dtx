@@ -74,7 +74,7 @@
 %</driver>
 % \fi
 %
-% \CheckSum{2663}
+% \CheckSum{2659}
 %
 % \CharacterTable
 %  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
@@ -229,9 +229,9 @@
 %
 % \subsection{Spacing and prefixes}
 % \begin{description}
-% \item[\texttt{unit-space}] Values: \texttt{thin}, \texttt{medium}, \texttt{thick}, \texttt{full}. Default \texttt{thin}; bare key \texttt{thin}. Sets the space placed before every unit, by defining \cs{units@separator}. Redefining \cs{units@separator} directly, as in v1.2, also works; whichever is done last takes effect.
-% \item[\texttt{degree-space}] Values: \texttt{standard}, \texttt{none}. Default \texttt{standard}; bare key \texttt{standard}. \texttt{none} removes the space before degree units such as \cs{celsius}.
-% \item[\texttt{deka}] Values: \texttt{da} ($\mathrm{da}$), \texttt{Da} ($\mathrm{Da}$), \texttt{D} ($\mathrm{D}$), \texttt{dk} ($\mathrm{dk}$). Default \texttt{da}; bare key \texttt{da}.
+% \item[\texttt{unit-space}] Values: \texttt{thin} (\cs{pThinSpace}), \texttt{medium} (\cs{pMediumSpace}), \texttt{thick} (\cs{pThickSpace}), \texttt{full} (\cs{pFullSpace}). Default \texttt{thin}; bare key \texttt{thin}. Affects the space before every unit, which it sets by defining \cs{units@separator}. Redefining \cs{units@separator} directly, as in v1.2, also works; whichever is done last takes effect.
+% \item[\texttt{degree-space}] Values: \texttt{standard} (the unit space), \texttt{none} (no space). Default \texttt{standard}; bare key \texttt{standard}. Affects the space before the degree units, such as \cs{celsius}.
+% \item[\texttt{deka}] Values: \texttt{da} ($\mathrm{da}$), \texttt{Da} ($\mathrm{Da}$), \texttt{D} ($\mathrm{D}$), \texttt{dk} ($\mathrm{dk}$). Default \texttt{da}; bare key \texttt{da}. Affects \cs{deka} and \cs{deca} (but not \cs{decare}, which is always daa).
 % \end{description}
 % \subsection{Angles}
 % \begin{description}
@@ -253,8 +253,8 @@
 % \end{description}
 % \subsection{Astronomical masses, radii and luminosity}
 % \begin{description}
-% \item[\texttt{astro-units-roman}] Boolean, default \texttt{false}. When true, the letter of the astronomical masses, radii and \cs{solarluminosity} is set in roman ($\mathrm{M}_{\odot}$ rather than $M_{\odot}$), as some journals require (for example MNRAS). Unlike \texttt{disable-astro-mass-radii}, this option can also be changed with \cs{physunitssetup}.
-% \item[\texttt{disable-astro-mass-radii}] Boolean, default \texttt{false}. When
+% \item[\texttt{astro-units-roman}] Boolean, default \texttt{false}; bare key \texttt{true}. When true, the letter of the astronomical masses, radii and \cs{solarluminosity} is set in roman ($\mathrm{M}_{\odot}$ rather than $M_{\odot}$), as some journals require (for example MNRAS). Unlike \texttt{disable-astro-mass-radii}, this option can also be changed with \cs{physunitssetup}.
+% \item[\texttt{disable-astro-mass-radii}] Boolean, default \texttt{false}; bare key \texttt{true}. When
 %   true, \cs{solarmass}, \cs{jupitermass}, \cs{earthmass}, \cs{moonmass},
 %   \cs{solarradius}, \cs{jupiterradius}, \cs{earthradius}, \cs{moonradius}
 %   and \cs{solarluminosity}, and their synonyms (\cs{masssolar},
@@ -266,10 +266,10 @@
 % \subsection{Area}
 % \begin{description}
 % \item[\texttt{acre}] Values: \texttt{ac} ($\mathrm{ac}$), \texttt{acre} ($\mathrm{acre}$). Default \texttt{ac}; bare key \texttt{ac}. Affects \cs{acre}.
-% \item[\texttt{sqin}] Values: \texttt{sqin}, \texttt{in2}. Default \texttt{sqin}; bare key \texttt{sqin}. Selects the form of \cs{sqin}.
-% \item[\texttt{sqft}] Values: \texttt{sqft}, \texttt{ft2}. Default \texttt{sqft}; bare key \texttt{sqft}. Selects the form of \cs{sqft}.
-% \item[\texttt{sqyd}] Values: \texttt{sqyd}, \texttt{yd2}. Default \texttt{sqyd}; bare key \texttt{sqyd}. Selects the form of \cs{sqyd}.
-% \item[\texttt{sqmi}] Values: \texttt{sqmi}, \texttt{mi2}. Default \texttt{sqmi}; bare key \texttt{sqmi}. Selects the form of \cs{sqmi}.
+% \item[\texttt{sqin}] Values: \texttt{sqin} ($\mathrm{sq\nobreakspace in}$), \texttt{in2} ($\mathrm{in}^{2}$). Default \texttt{sqin}; bare key \texttt{sqin}. Affects \cs{sqin}.
+% \item[\texttt{sqft}] Values: \texttt{sqft} ($\mathrm{sq\nobreakspace ft}$), \texttt{ft2} ($\mathrm{ft}^{2}$). Default \texttt{sqft}; bare key \texttt{sqft}. Affects \cs{sqft}.
+% \item[\texttt{sqyd}] Values: \texttt{sqyd} ($\mathrm{sq\nobreakspace yd}$), \texttt{yd2} ($\mathrm{yd}^{2}$). Default \texttt{sqyd}; bare key \texttt{sqyd}. Affects \cs{sqyd}.
+% \item[\texttt{sqmi}] Values: \texttt{sqmi} ($\mathrm{sq\nobreakspace mi}$), \texttt{mi2} ($\mathrm{mi}^{2}$). Default \texttt{sqmi}; bare key \texttt{sqmi}. Affects \cs{sqmi}.
 % \end{description}
 % \subsection{Volume}
 % \begin{description}
@@ -278,10 +278,10 @@
 % \item[\texttt{fluid-ounce}] Values: \texttt{fl-oz} ($\mathrm{fl\nobreakspace oz}$), \texttt{fl.-oz} ($\mathrm{fl.\nobreakspace oz}$), \texttt{oz.-fl} ($\mathrm{oz.\nobreakspace fl}$). Default \texttt{fl-oz}; bare key \texttt{fl-oz}. Affects \cs{fluidounce}.
 % \item[\texttt{tablespoon}] Values: \texttt{tbsp} ($\mathrm{tbsp.}$), \texttt{Tbsp} ($\mathrm{Tbsp.}$), \texttt{Tb} ($\mathrm{Tb.}$), \texttt{T} ($\mathrm{T.}$). Default \texttt{tbsp}; bare key \texttt{tbsp}. Affects \cs{tablespoon}.
 % \item[\texttt{cup}] Values: \texttt{c} ($\mathrm{c.}$), \texttt{C} ($\mathrm{C.}$), \texttt{cup} ($\mathrm{cup}$). Default \texttt{c}; bare key \texttt{c}. Affects \cs{cupunit}.
-% \item[\texttt{cuin}] Values: \texttt{cuin}, \texttt{in3}. Default \texttt{cuin}; bare key \texttt{cuin}. Selects the form of \cs{cuin}.
-% \item[\texttt{cuft}] Values: \texttt{cuft}, \texttt{ft3}. Default \texttt{cuft}; bare key \texttt{cuft}. Selects the form of \cs{cuft}.
-% \item[\texttt{cuyd}] Values: \texttt{cuyd}, \texttt{yd3}. Default \texttt{cuyd}; bare key \texttt{cuyd}. Selects the form of \cs{cuyd}.
-% \item[\texttt{cumi}] Values: \texttt{cumi}, \texttt{mi3}. Default \texttt{cumi}; bare key \texttt{cumi}. Selects the form of \cs{cumi}.
+% \item[\texttt{cuin}] Values: \texttt{cuin} ($\mathrm{cu\nobreakspace in}$), \texttt{in3} ($\mathrm{in}^{3}$). Default \texttt{cuin}; bare key \texttt{cuin}. Affects \cs{cuin}.
+% \item[\texttt{cuft}] Values: \texttt{cuft} ($\mathrm{cu\nobreakspace ft}$), \texttt{ft3} ($\mathrm{ft}^{3}$). Default \texttt{cuft}; bare key \texttt{cuft}. Affects \cs{cuft}.
+% \item[\texttt{cuyd}] Values: \texttt{cuyd} ($\mathrm{cu\nobreakspace yd}$), \texttt{yd3} ($\mathrm{yd}^{3}$). Default \texttt{cuyd}; bare key \texttt{cuyd}. Affects \cs{cuyd}.
+% \item[\texttt{cumi}] Values: \texttt{cumi} ($\mathrm{cu\nobreakspace mi}$), \texttt{mi3} ($\mathrm{mi}^{3}$). Default \texttt{cumi}; bare key \texttt{cumi}. Affects \cs{cumi}.
 % \item[\texttt{hoppus}] Values: \texttt{hft} ($\mathrm{h\nobreakspace ft}$), \texttt{cube} ($\mathrm{hoppus\nobreakspace cube}$), \texttt{hcuft} ($\mathrm{h\nobreakspace cu\nobreakspace ft}$). Default \texttt{hft}; bare key \texttt{hft}. Affects \cs{hoppus}.
 % \item[\texttt{tmcft}] Values: \texttt{tmcft} ($\mathrm{tmc\nobreakspace ft}$), \texttt{TMC} ($\mathrm{TMC}$), \texttt{tmc} ($\mathrm{tmc}$). Default \texttt{tmcft}; bare key \texttt{tmcft}. Affects \cs{tmcft}.
 % \item[\texttt{teu}] Values: \texttt{teu} ($\mathrm{teu}$), \texttt{TEU} ($\mathrm{TEU}$). Default \texttt{teu}; bare key \texttt{teu}. Affects \cs{teu}.
@@ -322,7 +322,7 @@
 % \end{description}
 % \subsection{Combination units}
 % \begin{description}
-% \item[\texttt{combined-slash}] Boolean, default \texttt{false}. When true, the combination units (Section~\ref{sec:combination}) are written with a slash, e.g.\ km/s, instead of a negative exponent, km\,s$^{-1}$.
+% \item[\texttt{combined-slash}] Boolean, default \texttt{false}; bare key \texttt{true}. When true, the combination units (Section~\ref{sec:combination}) are written with a slash, e.g.\ km/s, instead of a negative exponent, km\,s$^{-1}$.
 % \item[\texttt{Wh}] Values: \texttt{cdot} ($\mathrm{W}\cdot\mathrm{h}$), \texttt{Wh} ($\mathrm{Wh}$). Default \texttt{cdot}; bare key \texttt{cdot}. Affects \cs{watthour} and its synonyms.
 % \item[\texttt{Ah}] Values: \texttt{cdot} ($\mathrm{A}\cdot\mathrm{h}$), \texttt{Ah} ($\mathrm{Ah}$). Default \texttt{cdot}; bare key \texttt{cdot}. Affects \cs{amperehour} and its synonyms.
 % \end{description}
@@ -331,7 +331,7 @@
 % when the package is loaded, not with \cs{physunitssetup}.
 % \begin{description}
 % \item[\texttt{disable}] A comma-separated list of command names, given without the backslash, for example \verb|disable={solarmass, ly}|. The listed commands are not defined, so that a document or class can define its own commands with these names. Commands that physunits builds from a disabled command still work; for example \cs{kmps} still works with \verb|disable={meter}|. The option can be given more than once; the lists are combined.
-% \item[\texttt{skip-defined}] Boolean, default \texttt{false}. When true, a command that already exists when physunits is loaded (for example, one defined by the document class) is left unchanged, and a note is written to the log. Without this option such a command gives an error, except for the prefixes, \cs{micro}, the space commands and \cs{kmps}, \cs{kmph}, \cs{ftps}, \cs{ftpss}, \cs{miph}, \cs{rpm}, \cs{lbft} and \cs{lbin}, which are redefined as in earlier versions. Commands that the document defines after loading physunits are not affected; use \texttt{disable} for those.
+% \item[\texttt{skip-defined}] Boolean, default \texttt{false}; bare key \texttt{true}. When true, a command that already exists when physunits is loaded (for example, one defined by the document class) is left unchanged, and a note is written to the log. Without this option such a command gives an error, except for the prefixes, \cs{micro}, the space commands and \cs{kmps}, \cs{kmph}, \cs{ftps}, \cs{ftpss}, \cs{miph}, \cs{rpm}, \cs{lbft} and \cs{lbin}, which are redefined as in earlier versions. Commands that the document defines after loading physunits are not affected; use \texttt{disable} for those.
 % \end{description}
 %
 % \section{Syntax}\label{sec:prefixes}
@@ -436,7 +436,7 @@
 % \item \SpecialUsageIndex{\arcsecond}\index{Angles>arcsecond=\cs{arcsecond}|usage}
 % \cs{arcsecond}\oarg{prefix}\oarg{exponent}\oarg{separator}: arcsecond, $\arcsecond[][][]$.
 % \item \SpecialUsageIndex{\arcminute}\index{Angles>arcminute=\cs{arcminute}|usage}
-% \cs{arcminute}\oarg{exponent}\oarg{separator}: arcminute; symbol set by the \texttt{arcmin} option, $\arcminute[][]$.
+% \cs{arcminute}\oarg{exponent}\oarg{separator}: arcminute, $\arcminute[][]$. Its symbol is set by the \texttt{arcmin} option.
 % \end{itemize}
 % \subsection{Amount of substance}
 % \subsubsection{SI units}
@@ -454,13 +454,13 @@
 % \subsubsection{cgs and semi-SI units}
 % \begin{itemize}
 % \item \SpecialUsageIndex{\minute}\SpecialUsageIndex{\Minute}\SpecialUsageIndex{\Min}\index{Time>minute=\cs{minute}|usage}\index{Time>Minute=\cs{Minute}|usage}\index{Time>Min=\cs{Min}|usage}
-% \cs{minute}\oarg{exponent}\oarg{separator}: minute; symbol set by the \texttt{minute} option, $\minute[][]$. Synonyms: \cs{Minute}, \cs{Min}.
+% \cs{minute}\oarg{exponent}\oarg{separator}: minute, $\minute[][]$. Synonyms: \cs{Minute}, \cs{Min}. Its symbol is set by the \texttt{minute} option.
 % \item \SpecialUsageIndex{\hour}\SpecialUsageIndex{\Hour}\SpecialUsageIndex{\h}\index{Time>hour=\cs{hour}|usage}\index{Time>Hour=\cs{Hour}|usage}\index{Time>h=\cs{h}|usage}
-% \cs{hour}\oarg{exponent}\oarg{separator}: hour; symbol set by the \texttt{hour} option, $\hour[][]$. Synonyms: \cs{Hour}, \cs{h}.
+% \cs{hour}\oarg{exponent}\oarg{separator}: hour, $\hour[][]$. Synonyms: \cs{Hour}, \cs{h}. Its symbol is set by the \texttt{hour} option.
 % \item \SpecialUsageIndex{\Day}\index{Time>Day=\cs{Day}|usage}
-% \cs{Day}\oarg{exponent}\oarg{separator}: day; symbol set by the \texttt{day} option (\cs{day} is a \TeX\ counter), $\Day[][]$.
+% \cs{Day}\oarg{exponent}\oarg{separator}: day, $\Day[][]$. Its symbol is set by the \texttt{day} option. There is no \cs{day}, which is a \TeX\ counter.
 % \item \SpecialUsageIndex{\Year}\SpecialUsageIndex{\y}\index{Time>Year=\cs{Year}|usage}\index{Time>y=\cs{y}|usage}
-% \cs{Year}\oarg{prefix}\oarg{exponent}\oarg{separator}: year; symbol set by the \texttt{year} option (\cs{year} is a \TeX\ counter), $\Year[][][]$. Synonym: \cs{y}.
+% \cs{Year}\oarg{prefix}\oarg{exponent}\oarg{separator}: year, $\Year[][][]$. Synonym: \cs{y}. Its symbol is set by the \texttt{year} option. There is no \cs{year}, which is a \TeX\ counter.
 % \item \SpecialUsageIndex{\svedberg}\index{Time>svedberg=\cs{svedberg}|usage}
 % \cs{svedberg}\oarg{exponent}\oarg{separator}: svedberg, $\svedberg[][]$.
 % \item \SpecialUsageIndex{\shake}\index{Time>shake=\cs{shake}|usage}
@@ -500,7 +500,7 @@
 % \subsubsection{cgs and semi-SI units}
 % \begin{itemize}
 % \item \SpecialUsageIndex{\astronomicalunit}\SpecialUsageIndex{\au}\index{Length>astronomicalunit=\cs{astronomicalunit}|usage}\index{Length>au=\cs{au}|usage}
-% \cs{astronomicalunit}\oarg{prefix}\oarg{exponent}\oarg{separator}: astronomical unit; symbol set by the \texttt{au} option, $\astronomicalunit[][][]$. Synonym: \cs{au}.
+% \cs{astronomicalunit}\oarg{prefix}\oarg{exponent}\oarg{separator}: astronomical unit, $\astronomicalunit[][][]$. Synonym: \cs{au}. Its symbol is set by the \texttt{au} option.
 % \item \SpecialUsageIndex{\parsec}\SpecialUsageIndex{\pc}\index{Length>parsec=\cs{parsec}|usage}\index{Length>pc=\cs{pc}|usage}
 % \cs{parsec}\oarg{prefix}\oarg{exponent}\oarg{separator}: parsec, $\parsec[][][]$. Synonym: \cs{pc}.
 % \item \SpecialUsageIndex{\lightyear}\SpecialUsageIndex{\ly}\index{Length>lightyear=\cs{lightyear}|usage}\index{Length>ly=\cs{ly}|usage}
@@ -536,13 +536,13 @@
 % \item \SpecialUsageIndex{\twip}\index{Length>twip=\cs{twip}|usage}
 % \cs{twip}\oarg{exponent}\oarg{separator}: twip, $\twip[][]$.
 % \item \SpecialUsageIndex{\thou}\index{Length>thou=\cs{thou}|usage}
-% \cs{thou}\oarg{exponent}\oarg{separator}: thou; symbol set by the \texttt{thou} option, $\thou[][]$.
+% \cs{thou}\oarg{exponent}\oarg{separator}: thou, $\thou[][]$. Its symbol is set by the \texttt{thou} option.
 % \item \SpecialUsageIndex{\barleycorn}\index{Length>barleycorn=\cs{barleycorn}|usage}
 % \cs{barleycorn}\oarg{exponent}\oarg{separator}: barleycorn, $\barleycorn[][]$.
 % \item \SpecialUsageIndex{\hand}\index{Length>hand=\cs{hand}|usage}
-% \cs{hand}\oarg{exponent}\oarg{separator}: hand; symbol set by the \texttt{hand} option, $\hand[][]$.
+% \cs{hand}\oarg{exponent}\oarg{separator}: hand, $\hand[][]$. Its symbol is set by the \texttt{hand} option.
 % \item \SpecialUsageIndex{\link}\index{Length>link=\cs{link}|usage}
-% \cs{link}\oarg{exponent}\oarg{separator}: link; symbol set by the \texttt{link} option, $\link[][]$.
+% \cs{link}\oarg{exponent}\oarg{separator}: link, $\link[][]$. Its symbol is set by the \texttt{link} option.
 % \item \SpecialUsageIndex{\fathom}\index{Length>fathom=\cs{fathom}|usage}
 % \cs{fathom}\oarg{exponent}\oarg{separator}: fathom, $\fathom[][]$.
 % \item \SpecialUsageIndex{\rod}\index{Length>rod=\cs{rod}|usage}
@@ -582,28 +582,28 @@
 % \item \SpecialUsageIndex{\are}\index{Area>are=\cs{are}|usage}
 % \cs{are}\oarg{prefix}\oarg{exponent}\oarg{separator}: are, $\are[][][]$.
 % \item \SpecialUsageIndex{\decare}\SpecialUsageIndex{\dekare}\index{Area>decare=\cs{decare}|usage}\index{Area>dekare=\cs{dekare}|usage}
-% \cs{decare}\oarg{exponent}\oarg{separator}: decare, $\decare[][]$. The symbol is always daa, whatever the \texttt{deka} option. Synonym: \cs{dekare}.
+% \cs{decare}\oarg{exponent}\oarg{separator}: decare, $\decare[][]$. Synonym: \cs{dekare}. The symbol is always daa, whatever the \texttt{deka} option.
 % \item \SpecialUsageIndex{\hectare}\SpecialUsageIndex{\Hectare}\index{Area>hectare=\cs{hectare}|usage}\index{Area>Hectare=\cs{Hectare}|usage}
 % \cs{hectare}\oarg{exponent}\oarg{separator}: \cs{are} with the hecto prefix, $\hectare[][]$. Synonym: \cs{Hectare}.
 % \end{itemize}
 % \subsubsection{Imperial, US customary and historical units}
 % \begin{itemize}
 % \item \SpecialUsageIndex{\acre}\index{Area>acre=\cs{acre}|usage}
-% \cs{acre}\oarg{exponent}\oarg{separator}: acre; symbol set by the \texttt{acre} option, $\acre[][]$.
-% \item\SpecialUsageIndex{\sqin}\index{Area>sqin=\cs{sqin}|usage}
+% \cs{acre}\oarg{exponent}\oarg{separator}: acre, $\acre[][]$. Its symbol is set by the \texttt{acre} option.
+% \item \SpecialUsageIndex{\sqin}\index{Area>sqin=\cs{sqin}|usage}
 % \cs{sqin}\oarg{separator}: square inch, $\sqin[]$. Its form is set by the \texttt{sqin} option.
-% \item\SpecialUsageIndex{\sqft}\index{Area>sqft=\cs{sqft}|usage}
+% \item \SpecialUsageIndex{\sqft}\index{Area>sqft=\cs{sqft}|usage}
 % \cs{sqft}\oarg{separator}: square foot, $\sqft[]$. Its form is set by the \texttt{sqft} option.
-% \item\SpecialUsageIndex{\sqyd}\index{Area>sqyd=\cs{sqyd}|usage}
+% \item \SpecialUsageIndex{\sqyd}\index{Area>sqyd=\cs{sqyd}|usage}
 % \cs{sqyd}\oarg{separator}: square yard, $\sqyd[]$. Its form is set by the \texttt{sqyd} option.
-% \item\SpecialUsageIndex{\sqmi}\index{Area>sqmi=\cs{sqmi}|usage}
+% \item \SpecialUsageIndex{\sqmi}\index{Area>sqmi=\cs{sqmi}|usage}
 % \cs{sqmi}\oarg{separator}: square mile, $\sqmi[]$. Its form is set by the \texttt{sqmi} option.
 % \end{itemize}
 % \subsection{Volume}
 % \subsubsection{cgs and semi-SI units}
 % \begin{itemize}
 % \item \SpecialUsageIndex{\liter}\SpecialUsageIndex{\litre}\index{Volume>liter=\cs{liter}|usage}\index{Volume>litre=\cs{litre}|usage}
-% \cs{liter}\oarg{prefix}\oarg{exponent}\oarg{separator}: liter; symbol set by the \texttt{liter} option, $\liter[][][]$. Synonym: \cs{litre}. There are no \cs{l} or \cs{L} macros, because both are existing text commands.
+% \cs{liter}\oarg{prefix}\oarg{exponent}\oarg{separator}: liter, $\liter[][][]$. Synonym: \cs{litre}. Its symbol is set by the \texttt{liter} option. There are no \cs{l} or \cs{L} macros, because both are existing text commands.
 % \item \SpecialUsageIndex{\stere}\index{Volume>stere=\cs{stere}|usage}
 % \cs{stere}\oarg{prefix}\oarg{exponent}\oarg{separator}: stere, $\stere[][][]$.
 % \end{itemize}
@@ -618,25 +618,25 @@
 % \item \SpecialUsageIndex{\quart}\index{Volume>quart=\cs{quart}|usage}
 % \cs{quart}\oarg{exponent}\oarg{separator}: quart, $\quart[][]$.
 % \item \SpecialUsageIndex{\pint}\index{Volume>pint=\cs{pint}|usage}
-% \cs{pint}\oarg{exponent}\oarg{separator}: pint; symbol set by the \texttt{pint} option, $\pint[][]$.
+% \cs{pint}\oarg{exponent}\oarg{separator}: pint, $\pint[][]$. Its symbol is set by the \texttt{pint} option.
 % \item \SpecialUsageIndex{\fluidounce}\index{Volume>fluidounce=\cs{fluidounce}|usage}\SpecialUsageIndex{\floz}\index{Volume>floz=\cs{floz}|usage}
-% \cs{fluidounce}\oarg{exponent}\oarg{separator}: fluid ounce; symbol set by the \texttt{fluid-ounce} option, $\fluidounce[][]$. Synonym: \cs{floz}.
+% \cs{fluidounce}\oarg{exponent}\oarg{separator}: fluid ounce, $\fluidounce[][]$. Synonym: \cs{floz}. Its symbol is set by the \texttt{fluid-ounce} option.
 % \item \SpecialUsageIndex{\tablespoon}\SpecialUsageIndex{\tbsp}\index{Volume>tablespoon=\cs{tablespoon}|usage}\index{Volume>tbsp=\cs{tbsp}|usage}
-% \cs{tablespoon}\oarg{exponent}\oarg{separator}: tablespoon; symbol set by the \texttt{tablespoon} option, $\tablespoon[][]$. Synonym: \cs{tbsp}.
+% \cs{tablespoon}\oarg{exponent}\oarg{separator}: tablespoon, $\tablespoon[][]$. Synonym: \cs{tbsp}. Its symbol is set by the \texttt{tablespoon} option.
 % \item \SpecialUsageIndex{\teaspoon}\SpecialUsageIndex{\tsp}\index{Volume>teaspoon=\cs{teaspoon}|usage}\index{Volume>tsp=\cs{tsp}|usage}
 % \cs{teaspoon}\oarg{exponent}\oarg{separator}: teaspoon, $\teaspoon[][]$. Synonym: \cs{tsp}.
 % \item \SpecialUsageIndex{\cupunit}\index{Volume>cupunit=\cs{cupunit}|usage}
-% \cs{cupunit}\oarg{exponent}\oarg{separator}: cup; symbol set by the \texttt{cup} option, $\cupunit[][]$. Named \cs{cupunit} because \cs{cup} is the set-union symbol.
+% \cs{cupunit}\oarg{exponent}\oarg{separator}: cup, $\cupunit[][]$. Its symbol is set by the \texttt{cup} option. Named \cs{cupunit} because \cs{cup} is the set-union symbol.
 % \item \SpecialUsageIndex{\teu}\index{Volume>teu=\cs{teu}|usage}
-% \cs{teu}\oarg{exponent}\oarg{separator}: twenty-foot equivalent unit; symbol set by the \texttt{teu} option, $\teu[][]$.
+% \cs{teu}\oarg{exponent}\oarg{separator}: twenty-foot equivalent unit, $\teu[][]$. Its symbol is set by the \texttt{teu} option.
 % \item \SpecialUsageIndex{\feu}\index{Volume>feu=\cs{feu}|usage}
-% \cs{feu}\oarg{exponent}\oarg{separator}: forty-foot equivalent unit; symbol set by the \texttt{feu} option, $\feu[][]$.
+% \cs{feu}\oarg{exponent}\oarg{separator}: forty-foot equivalent unit, $\feu[][]$. Its symbol is set by the \texttt{feu} option.
 % \item \SpecialUsageIndex{\hoppus}\index{Volume>hoppus=\cs{hoppus}|usage}\SpecialUsageIndex{\hft}\index{Volume>hft=\cs{hft}|usage}
-% \cs{hoppus}\oarg{exponent}\oarg{separator}: hoppus foot; symbol set by the \texttt{hoppus} option, $\hoppus[][]$. Synonym: \cs{hft}.
+% \cs{hoppus}\oarg{exponent}\oarg{separator}: hoppus foot, $\hoppus[][]$. Synonym: \cs{hft}. Its symbol is set by the \texttt{hoppus} option.
 % \item \SpecialUsageIndex{\hoppuston}\index{Volume>hoppuston=\cs{hoppuston}|usage}\SpecialUsageIndex{\htn}\index{Volume>htn=\cs{htn}|usage}
 % \cs{hoppuston}\oarg{exponent}\oarg{separator}: hoppus ton, $\hoppuston[][]$. Synonym: \cs{htn}.
 % \item \SpecialUsageIndex{\tmcft}\index{Volume>tmcft=\cs{tmcft}|usage}
-% \cs{tmcft}\oarg{exponent}\oarg{separator}: thousand million cubic feet; symbol set by the \texttt{tmcft} option, $\tmcft[][]$.
+% \cs{tmcft}\oarg{exponent}\oarg{separator}: thousand million cubic feet, $\tmcft[][]$. Its symbol is set by the \texttt{tmcft} option.
 % \item \SpecialUsageIndex{\hogshead}\index{Volume>hogshead=\cs{hogshead}|usage}\SpecialUsageIndex{\hhd}\index{Volume>hhd=\cs{hhd}|usage}
 % \cs{hogshead}\oarg{exponent}\oarg{separator}: hogshead, $\hogshead[][]$. Synonym: \cs{hhd}.
 % \item \SpecialUsageIndex{\stuck}\index{Volume>stuck=\cs{stuck}|usage}
@@ -649,13 +649,13 @@
 % \cs{tierces}\oarg{exponent}\oarg{separator}: tierce, $\tierces[][]$.
 % \item \SpecialUsageIndex{\tun}\index{Volume>tun=\cs{tun}|usage}
 % \cs{tun}\oarg{exponent}\oarg{separator}: tun, $\tun[][]$.
-% \item\SpecialUsageIndex{\cuin}\index{Volume>cuin=\cs{cuin}|usage}
+% \item \SpecialUsageIndex{\cuin}\index{Volume>cuin=\cs{cuin}|usage}
 % \cs{cuin}\oarg{separator}: cubic inch, $\cuin[]$. Its form is set by the \texttt{cuin} option.
-% \item\SpecialUsageIndex{\cuft}\index{Volume>cuft=\cs{cuft}|usage}
+% \item \SpecialUsageIndex{\cuft}\index{Volume>cuft=\cs{cuft}|usage}
 % \cs{cuft}\oarg{separator}: cubic foot, $\cuft[]$. Its form is set by the \texttt{cuft} option.
-% \item\SpecialUsageIndex{\cuyd}\index{Volume>cuyd=\cs{cuyd}|usage}
+% \item \SpecialUsageIndex{\cuyd}\index{Volume>cuyd=\cs{cuyd}|usage}
 % \cs{cuyd}\oarg{separator}: cubic yard, $\cuyd[]$. Its form is set by the \texttt{cuyd} option.
-% \item\SpecialUsageIndex{\cumi}\index{Volume>cumi=\cs{cumi}|usage}
+% \item \SpecialUsageIndex{\cumi}\index{Volume>cumi=\cs{cumi}|usage}
 % \cs{cumi}\oarg{separator}: cubic mile, $\cumi[]$. Its form is set by the \texttt{cumi} option.
 % \end{itemize}
 % \subsection{Speed and acceleration}
@@ -674,14 +674,14 @@
 % \subsubsection{SI units}
 % \begin{itemize}
 % \item \SpecialUsageIndex{\gram}\SpecialUsageIndex{\Gram}\SpecialUsageIndex{\gm}\index{Mass>gram=\cs{gram}|usage}\index{Mass>Gram=\cs{Gram}|usage}\index{Mass>gm=\cs{gm}|usage}
-% \cs{gram}\oarg{prefix}\oarg{exponent}\oarg{separator}: gram; symbol set by the \texttt{gram} option, $\gram[][][]$. Synonyms: \cs{Gram}, \cs{gm}.
+% \cs{gram}\oarg{prefix}\oarg{exponent}\oarg{separator}: gram, $\gram[][][]$. Synonyms: \cs{Gram}, \cs{gm}. Its symbol is set by the \texttt{gram} option.
 % \item \SpecialUsageIndex{\kg}\index{Mass>kg=\cs{kg}|usage}
 % \cs{kg}\oarg{exponent}\oarg{separator}: \cs{gram} with the kilo prefix, $\kg[][]$.
 % \end{itemize}
 % \subsubsection{cgs and semi-SI units}
 % \begin{itemize}
 % \item \SpecialUsageIndex{\dalton}\SpecialUsageIndex{\Dalton}\SpecialUsageIndex{\Da}\SpecialUsageIndex{\da}\SpecialUsageIndex{\amu}\index{Mass>dalton=\cs{dalton}|usage}\index{Mass>Dalton=\cs{Dalton}|usage}\index{Mass>Da=\cs{Da}|usage}\index{Mass>da=\cs{da}|usage}\index{Mass>amu=\cs{amu}|usage}
-% \cs{dalton}\oarg{prefix}\oarg{exponent}\oarg{separator}: dalton (atomic mass unit); symbol set by the \texttt{amu} option, $\dalton[][][]$. Synonyms: \cs{Dalton}, \cs{Da}, \cs{da}, \cs{amu}.
+% \cs{dalton}\oarg{prefix}\oarg{exponent}\oarg{separator}: dalton (atomic mass unit), $\dalton[][][]$. Synonyms: \cs{Dalton}, \cs{Da}, \cs{da}, \cs{amu}. Its symbol is set by the \texttt{amu} option.
 % \item \SpecialUsageIndex{\tonne}\SpecialUsageIndex{\Tonne}\index{Mass>tonne=\cs{tonne}|usage}\index{Mass>Tonne=\cs{Tonne}|usage}
 % \cs{tonne}\oarg{prefix}\oarg{exponent}\oarg{separator}: tonne, $\tonne[][][]$. Synonym: \cs{Tonne}.
 % \item \SpecialUsageIndex{\solarmass}\index{Mass>solarmass=\cs{solarmass}|usage}\SpecialUsageIndex{\masssolar}\index{Mass>masssolar=\cs{masssolar}|usage}
@@ -769,7 +769,7 @@
 % \item \SpecialUsageIndex{\rydberg}\index{Energy, power, and energy flux>rydberg=\cs{rydberg}|usage}\SpecialUsageIndex{\Rydberg}\index{Energy, power, and energy flux>Rydberg=\cs{Rydberg}|usage}
 % \cs{rydberg}\oarg{prefix}\oarg{exponent}\oarg{separator}: rydberg, $\rydberg[][][]$. Synonym: \cs{Rydberg}.
 % \item \SpecialUsageIndex{\hartree}\index{Energy, power, and energy flux>hartree=\cs{hartree}|usage}\SpecialUsageIndex{\Hartree}\index{Energy, power, and energy flux>Hartree=\cs{Hartree}|usage}
-% \cs{hartree}\oarg{prefix}\oarg{exponent}\oarg{separator}: hartree, $\hartree[][][]$ (or $\mathrm{Ha}$ with the \texttt{hartree} option). Synonym: \cs{Hartree}.
+% \cs{hartree}\oarg{prefix}\oarg{exponent}\oarg{separator}: hartree, $\hartree[][][]$. Synonym: \cs{Hartree}. Its symbol is set by the \texttt{hartree} option.
 % \item \SpecialUsageIndex{\foe}\index{Energy, power, and energy flux>foe=\cs{foe}|usage}
 % \cs{foe}\oarg{exponent}\oarg{separator}: foe ($10^{51}$~erg), $\foe[][]$.
 % \item \SpecialUsageIndex{\jansky}\SpecialUsageIndex{\Jansky}\index{Energy, power, and energy flux>jansky=\cs{jansky}|usage}\index{Energy, power, and energy flux>Jansky=\cs{Jansky}|usage}
@@ -784,17 +784,17 @@
 % \item \SpecialUsageIndex{\calorie}\index{Energy, power, and energy flux>calorie=\cs{calorie}|usage}
 % \cs{calorie}\oarg{prefix}\oarg{exponent}\oarg{separator}: calorie, $\calorie[][][]$. There is no \cs{cal}, which is a legacy \TeX\ font command.
 % \item \SpecialUsageIndex{\kcal}\index{Energy, power, and energy flux>kcal=\cs{kcal}|usage}
-% \cs{kcal}\oarg{exponent}\oarg{separator}: kilocalorie; symbol set by the \texttt{kcal} option, $\kcal[][]$.
+% \cs{kcal}\oarg{exponent}\oarg{separator}: kilocalorie, $\kcal[][]$. Its symbol is set by the \texttt{kcal} option.
 % \item \SpecialUsageIndex{\Calorie}\SpecialUsageIndex{\Cal}\index{Energy, power, and energy flux>Calorie=\cs{Calorie}|usage}\index{Energy, power, and energy flux>Cal=\cs{Cal}|usage}
-% \cs{Calorie}\oarg{exponent}\oarg{separator}: food Calorie; symbol set by the \texttt{Cal} option, $\Calorie[][]$. Synonym: \cs{Cal}.
+% \cs{Calorie}\oarg{exponent}\oarg{separator}: food Calorie, $\Calorie[][]$. Synonym: \cs{Cal}. Its symbol is set by the \texttt{Cal} option.
 % \item \SpecialUsageIndex{\Btu}\SpecialUsageIndex{\BTU}\index{Energy, power, and energy flux>Btu=\cs{Btu}|usage}\index{Energy, power, and energy flux>BTU=\cs{BTU}|usage}
-% \cs{Btu}\oarg{prefix}\oarg{exponent}\oarg{separator}: British thermal unit; symbol set by the \texttt{btu} option, $\Btu[][][]$. Synonym: \cs{BTU}.
+% \cs{Btu}\oarg{prefix}\oarg{exponent}\oarg{separator}: British thermal unit, $\Btu[][][]$. Synonym: \cs{BTU}. Its symbol is set by the \texttt{btu} option.
 % \item \SpecialUsageIndex{\therm}\index{Energy, power, and energy flux>therm=\cs{therm}|usage}
 % \cs{therm}\oarg{prefix}\oarg{exponent}\oarg{separator}: therm, $\therm[][][]$.
 % \item \SpecialUsageIndex{\thermie}\index{Energy, power, and energy flux>thermie=\cs{thermie}|usage}
 % \cs{thermie}\oarg{exponent}\oarg{separator}: thermie, $\thermie[][]$.
 % \item \SpecialUsageIndex{\tnt}\index{Energy, power, and energy flux>tnt=\cs{tnt}|usage}
-% \cs{tnt}\oarg{prefix}\oarg{exponent}\oarg{separator}: ton of TNT; symbol set by the \texttt{tonTNT} option, $\tnt[][][]$.
+% \cs{tnt}\oarg{prefix}\oarg{exponent}\oarg{separator}: ton of TNT, $\tnt[][][]$. Its symbol is set by the \texttt{tonTNT} option.
 % \item \SpecialUsageIndex{\hpi}\index{Energy, power, and energy flux>hpi=\cs{hpi}|usage}
 % \cs{hpi}\oarg{exponent}\oarg{separator}: imperial horsepower, $\hpi[][]$.
 % \item \SpecialUsageIndex{\hpm}\index{Energy, power, and energy flux>hpm=\cs{hpm}|usage}
@@ -994,7 +994,7 @@
 % \subsubsection{cgs and semi-SI units}
 % \begin{itemize}
 % \item \SpecialUsageIndex{\enzymeunit}\index{Radioactivity and catalytic activity>enzymeunit=\cs{enzymeunit}|usage}
-% \cs{enzymeunit}\oarg{prefix}\oarg{exponent}\oarg{separator}: enzyme unit, $\enzymeunit[][][]$ (or $\mathrm{IU}$ with the \texttt{enzymeunit} option), $1\,\mu\mathrm{mol}/\mathrm{min}$.
+% \cs{enzymeunit}\oarg{prefix}\oarg{exponent}\oarg{separator}: enzyme unit ($1\,\mu\mathrm{mol}/\mathrm{min}$), $\enzymeunit[][][]$. Its symbol is set by the \texttt{enzymeunit} option.
 % \end{itemize}
 % \subsubsection{Imperial, US customary and historical units}
 % \begin{itemize}
@@ -1012,13 +1012,13 @@
 % \subsection{Logarithmic and acoustic units}
 % \subsubsection{cgs and semi-SI units}
 % \begin{itemize}
-% \item \SpecialUsageIndex{\bel}\SpecialUsageIndex{\Bel}\index{Logarithmic and acoustic>bel=\cs{bel}|usage}\index{Logarithmic and acoustic>Bel=\cs{Bel}|usage}
+% \item \SpecialUsageIndex{\bel}\SpecialUsageIndex{\Bel}\index{Logarithmic and acoustic units>bel=\cs{bel}|usage}\index{Logarithmic and acoustic units>Bel=\cs{Bel}|usage}
 % \cs{bel}\oarg{prefix}\oarg{exponent}\oarg{separator}: bel, $\bel[][][]$. Synonym: \cs{Bel}.
-% \item \SpecialUsageIndex{\dB}\SpecialUsageIndex{\decibel}\SpecialUsageIndex{\Decibel}\index{Logarithmic and acoustic>dB=\cs{dB}|usage}\index{Logarithmic and acoustic>decibel=\cs{decibel}|usage}\index{Logarithmic and acoustic>Decibel=\cs{Decibel}|usage}
+% \item \SpecialUsageIndex{\dB}\SpecialUsageIndex{\decibel}\SpecialUsageIndex{\Decibel}\index{Logarithmic and acoustic units>dB=\cs{dB}|usage}\index{Logarithmic and acoustic units>decibel=\cs{decibel}|usage}\index{Logarithmic and acoustic units>Decibel=\cs{Decibel}|usage}
 % \cs{dB}\oarg{exponent}\oarg{separator}: decibel, $\dB[][]$. Synonyms: \cs{decibel}, \cs{Decibel}.
-% \item \SpecialUsageIndex{\neper}\SpecialUsageIndex{\Neper}\index{Logarithmic and acoustic>neper=\cs{neper}|usage}\index{Logarithmic and acoustic>Neper=\cs{Neper}|usage}
+% \item \SpecialUsageIndex{\neper}\SpecialUsageIndex{\Neper}\index{Logarithmic and acoustic units>neper=\cs{neper}|usage}\index{Logarithmic and acoustic units>Neper=\cs{Neper}|usage}
 % \cs{neper}\oarg{prefix}\oarg{exponent}\oarg{separator}: neper, $\neper[][][]$. Synonym: \cs{Neper}.
-% \item \SpecialUsageIndex{\rayl}\SpecialUsageIndex{\Rayl}\index{Logarithmic and acoustic>rayl=\cs{rayl}|usage}\index{Logarithmic and acoustic>Rayl=\cs{Rayl}|usage}
+% \item \SpecialUsageIndex{\rayl}\SpecialUsageIndex{\Rayl}\index{Logarithmic and acoustic units>rayl=\cs{rayl}|usage}\index{Logarithmic and acoustic units>Rayl=\cs{Rayl}|usage}
 % \cs{rayl}\oarg{prefix}\oarg{exponent}\oarg{separator}: rayl, $\rayl[][][]$. Synonym: \cs{Rayl}.
 % \end{itemize}
 % \subsection{Viscosity}
@@ -1032,12 +1032,12 @@
 % \subsection{Miscellaneous building and solid-angle units}
 % \subsubsection{cgs and semi-SI units}
 % \begin{itemize}
-% \item \SpecialUsageIndex{\basicmodule}\index{Miscellaneous>basicmodule=\cs{basicmodule}|usage}
+% \item \SpecialUsageIndex{\basicmodule}\index{Miscellaneous building and solid-angle units>basicmodule=\cs{basicmodule}|usage}
 % \cs{basicmodule}\oarg{exponent}\oarg{separator}: basic module (building), $\basicmodule[][]$.
 % \end{itemize}
 % \subsubsection{Imperial, US customary and historical units}
 % \begin{itemize}
-% \item \SpecialUsageIndex{\spat}\index{Miscellaneous>spat=\cs{spat}|usage}
+% \item \SpecialUsageIndex{\spat}\index{Miscellaneous building and solid-angle units>spat=\cs{spat}|usage}
 % \cs{spat}\oarg{exponent}\oarg{separator}: spat (solid angle), $\spat[][]$.
 % \end{itemize}
 % \subsection{Fluid flow}
@@ -1051,15 +1051,15 @@
 % \subsection{Textiles (linear mass density)}
 % \subsubsection{cgs and semi-SI units}
 % \begin{itemize}
-% \item \SpecialUsageIndex{\tex}\index{Textiles>tex=\cs{tex}|usage}
+% \item \SpecialUsageIndex{\tex}\index{Textiles (linear mass density)>tex=\cs{tex}|usage}
 % \cs{tex}\oarg{prefix}\oarg{exponent}\oarg{separator}: tex (linear mass density), $\tex[][][]$.
-% \item \SpecialUsageIndex{\numbermetric}\index{Textiles>numbermetric=\cs{numbermetric}|usage}
+% \item \SpecialUsageIndex{\numbermetric}\index{Textiles (linear mass density)>numbermetric=\cs{numbermetric}|usage}
 % \cs{numbermetric}\oarg{exponent}\oarg{separator}: metric yarn count, $\numbermetric[][]$.
 % \end{itemize}
 % \subsubsection{Imperial, US customary and historical units}
 % \begin{itemize}
-% \item \SpecialUsageIndex{\denier}\index{Textiles>denier=\cs{denier}|usage}
-% \cs{denier}\oarg{exponent}\oarg{separator}: denier; symbol set by the \texttt{denier} option, $\denier[][]$.
+% \item \SpecialUsageIndex{\denier}\index{Textiles (linear mass density)>denier=\cs{denier}|usage}
+% \cs{denier}\oarg{exponent}\oarg{separator}: denier, $\denier[][]$. Its symbol is set by the \texttt{denier} option.
 % \end{itemize}
 % \subsection{Genetics}
 % \subsubsection{cgs and semi-SI units}
@@ -1085,7 +1085,7 @@
 % \item \SpecialUsageIndex{\tonneCOtwo}\index{Climate and carbon>tonneCOtwo=\cs{tonneCOtwo}|usage}
 % \cs{tonneCOtwo}\oarg{prefix}\oarg{exponent}\oarg{separator}: tonne of carbon dioxide, $\tonneCOtwo[][][]$.
 % \item \SpecialUsageIndex{\tonneCOtwoeq}\index{Climate and carbon>tonneCOtwoeq=\cs{tonneCOtwoeq}|usage}
-% \cs{tonneCOtwoeq}\oarg{prefix}\oarg{exponent}\oarg{separator}: tonne of carbon dioxide equivalent, $\tonneCOtwoeq[][][]$. The suffix is set by the \texttt{tonneCOtwoeq} option.
+% \cs{tonneCOtwoeq}\oarg{prefix}\oarg{exponent}\oarg{separator}: tonne of carbon dioxide equivalent, $\tonneCOtwoeq[][][]$. Its suffix is set by the \texttt{tonneCOtwoeq} option.
 % \end{itemize}
 % \subsection{Computing}
 % \subsubsection{cgs and semi-SI units}
@@ -1146,11 +1146,11 @@
 % \item \SpecialUsageIndex{\Bps}\index{Combination units>Bps=\cs{Bps}|usage}
 % \cs{Bps}\oarg{prefix}\oarg{separator}: byte per second, $\Bps$.
 % \item \SpecialUsageIndex{\watthour}\index{Combination units>watthour=\cs{watthour}|usage}\SpecialUsageIndex{\Watthour}\index{Combination units>Watthour=\cs{Watthour}|usage}\SpecialUsageIndex{\WattHour}\index{Combination units>WattHour=\cs{WattHour}|usage}\SpecialUsageIndex{\Wh}\index{Combination units>Wh=\cs{Wh}|usage}
-% \cs{watthour}\oarg{prefix}\oarg{separator}: watt hour, $\watthour$. Its form is set by the \texttt{Wh} option. Synonyms: \cs{Watthour}, \cs{WattHour}, \cs{Wh}.
+% \cs{watthour}\oarg{prefix}\oarg{separator}: watt hour, $\watthour$. Synonyms: \cs{Watthour}, \cs{WattHour}, \cs{Wh}. Its form is set by the \texttt{Wh} option.
 % \item \SpecialUsageIndex{\amperehour}\index{Combination units>amperehour=\cs{amperehour}|usage}\SpecialUsageIndex{\Amperehour}\index{Combination units>Amperehour=\cs{Amperehour}|usage}\SpecialUsageIndex{\AmpereHour}\index{Combination units>AmpereHour=\cs{AmpereHour}|usage}\SpecialUsageIndex{\Ah}\index{Combination units>Ah=\cs{Ah}|usage}
-% \cs{amperehour}\oarg{prefix}\oarg{separator}: ampere hour, $\amperehour$. Its form is set by the \texttt{Ah} option. Synonyms: \cs{Amperehour}, \cs{AmpereHour}, \cs{Ah}.
+% \cs{amperehour}\oarg{prefix}\oarg{separator}: ampere hour, $\amperehour$. Synonyms: \cs{Amperehour}, \cs{AmpereHour}, \cs{Ah}. Its form is set by the \texttt{Ah} option.
 % \item \SpecialUsageIndex{\molar}\index{Combination units>molar=\cs{molar}|usage}
-% \cs{molar}\oarg{prefix}\oarg{separator}: molar (mole per liter), $\molar$. Uses the symbol set by the \texttt{liter} option.
+% \cs{molar}\oarg{prefix}\oarg{separator}: molar (mole per liter), $\molar$. The liter symbol is set by the \texttt{liter} option.
 % \end{itemize}
 % \section{Changes from v1.2}
 %
@@ -2217,7 +2217,7 @@
 % \begin{macro}{\nm}
 % \changes{v1.3.0}{2026/11/24}{\cs{nm}: reimplemented with \cs{NewDocumentCommand}; added exponent and separator arguments.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@nm{O{}O{\physunits@units@separator}}{\physunits@u@meter[\physunits@u@nano][#1][#2]} %may also be used for nautical mile, though nmi would be the correct form
+\NewDocumentCommand\physunits@u@nm{O{}O{\physunits@units@separator}}{\physunits@u@meter[\physunits@u@nano][#1][#2]}
 %    \end{macrocode}
 % \end{macro}
 % \subsubsection{cgs and semi-SI units}
@@ -2468,7 +2468,7 @@
 % \begin{macro}{\are}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{are}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@are{O{}O{}O{\physunits@units@separator}}{\physunits@unit{a}[#1][#2][#3]} % use \physunits@u@are[\physunits@u@hecto] for hectare, and \physunits@u@are[\physunits@u@deci] for deciare
+\NewDocumentCommand\physunits@u@are{O{}O{}O{\physunits@units@separator}}{\physunits@unit{a}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\decare,\dekare}
@@ -3358,7 +3358,7 @@
 \NewDocumentCommand\physunits@u@celsius{O{}O{}O{\physunits@units@separator}}{\physunits@degreeUnit{C}[#1][#2][#3]}
 \NewDocumentCommand\physunits@u@Celsius{O{}O{}O{\physunits@units@separator}}{\physunits@u@celsius[#1][#2][#3]}
 \NewDocumentCommand\physunits@u@centigrade{O{}O{}O{\physunits@units@separator}}{\physunits@u@celsius[#1][#2][#3]}
-\NewDocumentCommand\physunits@u@Celcius{O{}O{}O{\physunits@units@separator}}{\physunits@u@celsius[#1][#2][#3]} % because I can't spell
+\NewDocumentCommand\physunits@u@Celcius{O{}O{}O{\physunits@units@separator}}{\physunits@u@celsius[#1][#2][#3]}
 \NewDocumentCommand\physunits@u@celcius{O{}O{}O{\physunits@units@separator}}{\physunits@u@celsius[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
@@ -3468,8 +3468,8 @@
 % \changes{v1.3.0}{2026/11/24}{Added \cs{lbsqin}.}
 % \changes{v1.3.0}{2026/11/24}{\cs{lbsi}: reimplemented with \cs{NewDocumentCommand}; added exponent and separator arguments. Now a synonym for \cs{lbsqin}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@lbsqin{O{}O{\physunits@units@separator}}{\physunits@unit{psi}[][#1][#2]} %psi is the greek letter 
-\NewDocumentCommand\physunits@u@lbsi{O{}O{\physunits@units@separator}}{\physunits@u@lbsqin[#1][#2]} %psi is the greek letter 
+\NewDocumentCommand\physunits@u@lbsqin{O{}O{\physunits@units@separator}}{\physunits@unit{psi}[][#1][#2]} 
+\NewDocumentCommand\physunits@u@lbsi{O{}O{\physunits@units@separator}}{\physunits@u@lbsqin[#1][#2]} 
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\lbsqft,\lbsf,\psf}
@@ -3866,7 +3866,7 @@
 % \begin{macro}{\kmps}
 % \changes{v1.3.0}{2026/11/24}{\cs{kmps}: reimplemented. Combined form follows the \texttt{combined-slash} option.}
 %    \begin{macrocode}
-\NewDocumentCommand{\physunits@u@kmps}{O{\physunits@units@separator}}{%
+\NewDocumentCommand\physunits@u@kmps{O{\physunits@units@separator}}{%
   \if@combineSlash
     \physunits@u@meter[\physunits@u@kilo][][#1]/\physunits@unit{s}[][][]%
   \else
@@ -3878,7 +3878,7 @@
 % \begin{macro}{\kmph}
 % \changes{v1.3.0}{2026/11/24}{\cs{kmph}: reimplemented. Combined form follows the \texttt{combined-slash} option.}
 %    \begin{macrocode}
-\NewDocumentCommand{\physunits@u@kmph}{O{\physunits@units@separator}}{%
+\NewDocumentCommand\physunits@u@kmph{O{\physunits@units@separator}}{%
   \if@combineSlash
     \physunits@u@meter[\physunits@u@kilo][][#1]/\physunits@unit{\hour@unit}[][][]%
   \else
@@ -3890,7 +3890,7 @@
 % \begin{macro}{\mps}
 % \changes{v1.3.0}{2026/11/24}{\cs{mps}: reimplemented. Combined form follows the \texttt{combined-slash} option.}
 %    \begin{macrocode}
-\NewDocumentCommand{\physunits@u@mps}{O{}O{\physunits@units@separator}}{%
+\NewDocumentCommand\physunits@u@mps{O{}O{\physunits@units@separator}}{%
   \if@combineSlash
     \physunits@u@meter[#1][][#2]/\physunits@unit{s}[][][]%
   \else
@@ -3902,7 +3902,7 @@
 % \begin{macro}{\ftps}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{ftps}.}
 %    \begin{macrocode}
-\NewDocumentCommand{\physunits@u@ftps}{O{\physunits@units@separator}}{%
+\NewDocumentCommand\physunits@u@ftps{O{\physunits@units@separator}}{%
   \if@combineSlash
     \physunits@u@foot[][#1]/\physunits@unit{s}[][][]%
   \else
@@ -3914,7 +3914,7 @@
 % \begin{macro}{\ftpss}
 % \changes{v1.3.0}{2026/11/24}{\cs{ftpss}: reimplemented. Combined form follows the \texttt{combined-slash} option.}
 %    \begin{macrocode}
-\NewDocumentCommand{\physunits@u@ftpss}{O{\physunits@units@separator}}{%
+\NewDocumentCommand\physunits@u@ftpss{O{\physunits@units@separator}}{%
   \if@combineSlash
     \physunits@u@foot[][#1]/\physunits@unit{s}[][2][]%
   \else
@@ -3926,7 +3926,7 @@
 % \begin{macro}{\mpss}
 % \changes{v1.3.0}{2026/11/24}{\cs{mpss}: reimplemented. Combined form follows the \texttt{combined-slash} option.}
 %    \begin{macrocode}
-\NewDocumentCommand{\physunits@u@mpss}{O{}O{\physunits@units@separator}}{%
+\NewDocumentCommand\physunits@u@mpss{O{}O{\physunits@units@separator}}{%
   \if@combineSlash
     \physunits@u@meter[#1][][#2]/\physunits@unit{s}[][2][]%
   \else
@@ -3938,7 +3938,7 @@
 % \begin{macro}{\miph}
 % \changes{v1.3.0}{2026/11/24}{\cs{miph}: reimplemented. Combined form follows the \texttt{combined-slash} option.}
 %    \begin{macrocode}
-\NewDocumentCommand{\physunits@u@miph}{O{\physunits@units@separator}}{%
+\NewDocumentCommand\physunits@u@miph{O{\physunits@units@separator}}{%
   \if@combineSlash
     \physunits@u@mile[][#1]/\physunits@unit{\hour@unit}[][][]%
   \else
@@ -3950,7 +3950,7 @@
 % \begin{macro}{\rpm}
 % \changes{v1.3.0}{2026/11/24}{\cs{rpm}: reimplemented. Combined form follows the \texttt{combined-slash} option.}
 %    \begin{macrocode}
-\NewDocumentCommand{\physunits@u@rpm}{O{\physunits@units@separator}}{%
+\NewDocumentCommand\physunits@u@rpm{O{\physunits@units@separator}}{%
   \if@combineSlash
     \physunits@unit{rev}[][][#1]/\physunits@unit{\minute@unit}[][][]%
   \else
@@ -3963,7 +3963,7 @@
 % \changes{v1.3.0}{2026/11/24}{Added \cs{Nm}.}
 % \changes{v1.3.0}{2026/11/24}{\cs{Nm}: added a prefix argument for the newton.}
 %    \begin{macrocode}
-\NewDocumentCommand{\physunits@u@Nm}{O{}O{\physunits@units@separator}}{%
+\NewDocumentCommand\physunits@u@Nm{O{}O{\physunits@units@separator}}{%
     \ensuremath{\physunits@u@newton[#1][][#2]\cdot\physunits@u@meter[][][]}%
 }
 %    \end{macrocode}
@@ -3972,10 +3972,10 @@
 % \changes{v1.3.0}{2026/11/24}{Added \cs{lbft} and \cs{lbin}.}
 % Pound-force foot and pound-force inch.
 %    \begin{macrocode}
-\NewDocumentCommand{\physunits@u@lbft}{O{\physunits@units@separator}}{%
+\NewDocumentCommand\physunits@u@lbft{O{\physunits@units@separator}}{%
     \ensuremath{\physunits@u@poundforce[][#1]\cdot\physunits@u@foot[][]}%
 }
-\NewDocumentCommand{\physunits@u@lbin}{O{\physunits@units@separator}}{%
+\NewDocumentCommand\physunits@u@lbin{O{\physunits@units@separator}}{%
     \ensuremath{\physunits@u@poundforce[][#1]\cdot\physunits@u@inch[][]}%
 }
 %    \end{macrocode}
@@ -3985,14 +3985,14 @@
 % Bit per second and byte per second; the optional argument is the prefix of
 % the bit or byte.
 %    \begin{macrocode}
-\NewDocumentCommand{\physunits@u@bps}{O{}O{\physunits@units@separator}}{%
+\NewDocumentCommand\physunits@u@bps{O{}O{\physunits@units@separator}}{%
   \if@combineSlash
     \physunits@u@bit[#1][][#2]/\physunits@unit{s}[][][]%
   \else
     \physunits@u@bit[#1][][#2]\physunits@u@second[][-1]%
   \fi
 }
-\NewDocumentCommand{\physunits@u@Bps}{O{}O{\physunits@units@separator}}{%
+\NewDocumentCommand\physunits@u@Bps{O{}O{\physunits@units@separator}}{%
   \if@combineSlash
     \physunits@u@byte[#1][][#2]/\physunits@unit{s}[][][]%
   \else
@@ -4019,7 +4019,7 @@
 % \changes{v1.3.0}{2026/11/24}{Added \cs{molar}.}
 % Mole per liter; the optional argument is the prefix of the mole.
 %    \begin{macrocode}
-\NewDocumentCommand{\physunits@u@molar}{O{}O{\physunits@units@separator}}{%
+\NewDocumentCommand\physunits@u@molar{O{}O{\physunits@units@separator}}{%
   \if@combineSlash
     \physunits@u@mole[#1][][#2]/\physunits@unit{\liter@unit}[][][]%
   \else
