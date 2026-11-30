@@ -87,8 +87,13 @@ au, gram, liter, kcal, Cal, btu, tonTNT, amu, and the imperial area, volume
 and length units, among others), combined-slash for the combination units,
 and degree-space
 - Added the hide-exponent-one and hide-exponent-zero options (both default
-true): an exponent of 1 is not printed, and a unit with an exponent of 0 is
-not printed at all, together with its prefix and space
+true): an exponent equal to 1 (such as 1, +1, 1.0 or 1.000, ignoring spaces)
+is not printed, and a unit with an exponent equal to 0 (such as 0, +0, -0 or
+0.0) is not printed at all, together with its prefix and space
+- Added the exponent-decimal-comma option (default true): a comma in an
+exponent counts as a decimal comma for hide-exponent-one and
+hide-exponent-zero (1,0 is treated as 1 and 0,0 as 0); when false, only a
+decimal point is recognized
 - Added named spacing macros (\pThinSpace, \pMediumSpace, \pThickSpace,
 \pFullSpace)
 - Added mho units (\mhounit, \statmho and \abmho, with synonyms \Mho,
@@ -146,8 +151,8 @@ set the subscript of the Earth, solar and lunar masses, radii and the solar
 luminosity. The moon symbol is \leftmoon from wasysym, which must be
 loaded; without it a warning is given and L is used
 ### Changed
-- An exponent of 1 is no longer printed (\meter[][1] gives m, not m^1), and a
-unit with an exponent of 0 is no longer printed (3\meter[][0] gives 3); use
+- An exponent equal to 1 is no longer printed (\meter[][1] gives m, not m^1),
+and a unit with an exponent of 0 is no longer printed (3\meter[][0] gives 3); use
 hide-exponent-one=false and hide-exponent-zero=false for the v1.2 behavior
 - All unit macros reimplemented with \NewDocumentCommand; each takes
 optional prefix, exponent and separator arguments, in that order. Units that
