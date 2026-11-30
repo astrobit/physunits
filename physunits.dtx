@@ -1322,10 +1322,16 @@
 %   v1.2 printed BTU, ``ton of TNT'' and amu.
 % \item \cs{Min} and \cs{h} no longer accept a prefix.
 % \item \cs{micro} is now always redefined to an upright $\mu$.
-% \item \cs{kmps}, \cs{kmph}, \cs{ftpss}, \cs{miph} and \cs{rpm} took no
-%   arguments in v1.2, and \cs{mps} and \cs{mpss} took only a prefix. They now
-%   also take an optional separator, so a \texttt{[} directly after them is
-%   read as an argument.
+% \item Many v1.2 commands took no arguments: \cs{esu}, \cs{keV}, \cs{MeV},
+%   \cs{erg}, \cs{kcal}, \cs{Cal}, \cs{BTU}, \cs{tnt}, \cs{hp}, \cs{hpi},
+%   \cs{hpm}, \cs{km}, \cs{au}, \cs{cm}, \cs{nm}, \cs{ft}, \cs{inch}, \cs{mi},
+%   \cs{Min}, \cs{h}, \cs{Day}, \cs{kg}, \cs{lb}, \cs{amu}, \cs{lbf},
+%   \cs{kmps}, \cs{kmph}, \cs{miph}, \cs{kts}, \cs{gacc}, \cs{ftpss},
+%   \cs{Celsius}, \cs{Celcius}, \cs{centigrade}, \cs{Rankine},
+%   \cs{Fahrenheit}, \cs{rpm}, \cs{atm}, \cs{mmHg}, \cs{inHg}, \cs{lbsi},
+%   \cs{lbsf} and \cs{mol}; and \cs{mps} and \cs{mpss} took only a prefix.
+%   They now take optional arguments, so a \texttt{[} directly after them is
+%   read as an argument (write \verb|\ft{}[| to prevent this).
 % \end{itemize}
 %
 % \StopEventually{\PrintChangesHere\PrintIndex}
