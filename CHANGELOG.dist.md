@@ -88,7 +88,9 @@ and degree-space
 \pFullSpace)
 - Added mho units (\mhounit, \statmho and \abmho, with synonyms \Mho,
 \statMho and \abMho), using the font's mho glyph when amssymb or unicode-math is
-loaded and a rotated Omega otherwise, with a small gap after a prefix
+loaded and a rotated Omega otherwise, with a small gap after a prefix. The
+rotated Omega is built with \mathchoice, so it is smaller in subscripts and
+superscripts
 - Added a table of contents, a section on where to obtain the package, a
 license section, an AI usage statement, and attribution for the shear code
 used for the upright micro sign (from Bruno Le Floch, used under the LPPL

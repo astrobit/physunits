@@ -83,7 +83,7 @@
 %</driver>
 % \fi
 %
-% \CheckSum{2708}
+% \CheckSum{2719}
 %
 % \CharacterTable
 %  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
@@ -130,7 +130,7 @@
 % \DoNotIndex{\str_case:nnF,\tl_if_blank:nF,\cs_new:Npn,\ExplSyntaxOn,\ExplSyntaxOff}
 % \DoNotIndex{\nobreakspace,\mbox,\hskip,\wd,\llap,\usebox,\sbox,\newsavebox}
 % \DoNotIndex{\pdfsave,\pdfrestore,\pdfsetmatrix,\rotatebox,\AtBeginDocument}
-% \DoNotIndex{\@ifpackageloaded,\ifPDFTeX,\ifpdf,\ifLuaTeX,\UseTextSymbol,\textmu,\text,\normalfont,\newif,\mkern,\circ,\cdot}
+% \DoNotIndex{\@ifpackageloaded,\ifPDFTeX,\ifpdf,\ifLuaTeX,\UseTextSymbol,\textmu,\text,\normalfont,\newif,\mkern,\mathchoice,\displaystyle,\textstyle,\scriptstyle,\scriptscriptstyle,\rotatebox,\circ,\cdot}
 % \DoNotIndex{\AddToHook,\DeclareDocumentCommand,\Uchar,\symup,\Omega,\mu,\upmu,\mho,\ell,\odot,\oplus,\acute,\mathring,\o}
 % \DoNotIndex{\tl,\str,\cs,\_}
 % \DoNotIndex{\SetKeys,\DeclareKeys,\DeclareUnknownKeyHandler,\ProcessKeyOptions,\ProcessKeysOptions,\IfFormatAtLeastTF}
@@ -2033,11 +2033,26 @@
 }}
 %    \end{macrocode}
 % \end{macro}
-% \begin{macro}{\physunits@mho,\physunits@mho@gap,\physunits@usefontmho}
+% \begin{macro}{\physunits@mho,\physunits@rotOmega,\physunits@mho@gap,\physunits@usefontmho}
 % \changes{v1.3.0}{2026/11/24}{Added mho support with a rotated-Omega fallback.}
 % The mho symbol is a rotated $\Omega$ unless \textsf{amssymb} or \textsf{unicode-math} is loaded, in which case the font glyph is used. The font glyph has almost no left side-bearing, so a small gap is added between a prefix and the glyph.
+% \changes{v1.3.0}{2026/11/24}{The rotated-Omega mho is built with \cs{mathchoice}, so that it is smaller in subscripts and superscripts.}
+% The rotated $\Omega$ is built with \cs{mathchoice}, with one version for each
+% math style (\cs{physunits@rotOmega} takes the style), so that it is smaller in
+% subscripts and superscripts.
 %    \begin{macrocode}
-\DeclareRobustCommand{\physunits@mho}{\mbox{\rotatebox[origin=c]{180}{$\Omega$}}}
+\cs_new:Npn \physunits@rotOmega #1 { \rotatebox[origin=c]{180}{$#1\Omega$} }
+\DeclareRobustCommand{\physunits@mho}
+  {
+    \ensuremath
+      {
+        \mathchoice
+          { \physunits@rotOmega \displaystyle }
+          { \physunits@rotOmega \textstyle }
+          { \physunits@rotOmega \scriptstyle }
+          { \physunits@rotOmega \scriptscriptstyle }
+      }
+  }
 \DeclareRobustCommand{\physunits@mho@gap}{}
 \AtBeginDocument{%
   \@ifpackageloaded{amssymb}{\physunits@usefontmho}{%
