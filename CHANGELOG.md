@@ -161,8 +161,12 @@ prefix-capable and non-prefix units in the syntax section, including how to
 put a space after a text prefix (\cuft[M\,]); the history of the
 title-case and short forms; how the prefix of a combination unit applies only
 to the leading unit; the symbol, prefix, degree sign, exponent and separator
-of \punit, \punitDeg and \punitVar; and that an exponent written as an
-expression (such as 1+0) is printed as written
+of \punit, \punitDeg and \punitVar; that an exponent written as an
+expression (such as 1+0) is printed as written; that a blank exponent keeps
+the built-in power of units such as ft^3 (use 1 to drop it); and that non-SI
+multiplier prefixes (c, M, MM) are given as text
+- Moved the Package options section after the Syntax and Naming convention
+sections
 - Added the gallon option (gal, imp-gal or US-gal; default gal), which sets
 the symbol of \gallon and \gal
 - Added \masssolar, \massjupiter, \massearth, \massmoon, \radiussolar,

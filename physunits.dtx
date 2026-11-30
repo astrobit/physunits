@@ -261,7 +261,145 @@
 % Please report bugs or issues in this package using github, at
 % \url{https://github.com/astrobit/physunits/issues}.
 %
+% \section{Syntax}\label{sec:prefixes}
+% \changes{v1.3.0}{2026/11/16}{Replaced the Bases and Exponent section with a
+%   description of the prefix, exponent and separator arguments.}
+%
+% Most unit macros take up to three optional arguments:
+% \begin{center}
+% \meta{unit macro}\oarg{prefix}\oarg{exponent}\oarg{separator}
+% \end{center}
+% The \meta{prefix} is set in roman type in front of the unit symbol; use one
+% of the prefix macros of Section~\ref{sec:prefixmacros} or plain letters.
+% The \meta{exponent} is set as a superscript, and an empty exponent prints
+% nothing. An exponent equal to 1 (\texttt{1}, \texttt{+1}, \texttt{1.0}, \texttt{1,0}, and so on)
+% is not printed (\verb|3\meter[][1]| gives
+% 3\meter[][1]), and a unit with an exponent equal to 0 (\texttt{0},
+% \texttt{-0}, \texttt{0.0}, and so on) is not printed at
+% all, together with its space (\verb|3\meter[\kilo][0]| gives
+% 3\meter[\kilo][0]); the \texttt{hide-exponent-one} and
+% \texttt{hide-exponent-zero} options turn this off, and the
+% \texttt{exponent-decimal-comma} option sets whether a comma counts as a
+% decimal comma (Section~\ref{sec:options}). Only an exponent written as a number is recognized: an
+% expression that equals 1 or 0, such as \texttt{1+0}, \texttt{0+1} or
+% \texttt{2-2}, is printed as written. The \meta{separator} replaces the space before the unit; an empty
+% separator removes it. For example:
+% \begin{center}
+% \begin{tabular}{ll}
+% \verb|3\meter|             & 3\meter \\
+% \verb|3\meter[\kilo]|      & 3\meter[\kilo] \\
+% \verb|3\meter[\kilo][2]|   & 3\meter[\kilo][2] \\
+% \verb|3\meter[][-1]|       & 3\meter[][-1] \\
+% \verb|3\meter[\micro][3][]|& 3\meter[\micro][3][] \\
+% \end{tabular}
+% \end{center}
+%
+% The units fall into groups by the arguments they take, and each entry in
+% Section~\ref{sec:units} shows which form applies:
+% \begin{itemize}
+% \item \emph{Prefix-capable units} take all three arguments:\newline
+% \meta{unit macro}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline These are the
+% SI units and the units that are used with SI prefixes, such as the liter,
+% the electronvolt and the bit. The non-SI area, volume, mass and force
+% units (such as \cs{acre}, \cs{gallon}, \cs{barrel}, \cs{cuft}, \cs{lb} and
+% \cs{lbf}) also take a prefix, for the letter prefixes used with them in
+% industry (such as M, MM, B and T), which are given as text:
+% \verb|\barrel[MM]| gives $\barrel[MM]$ and \verb|\lb[M]| gives $\lb[M]$.
+% The prefix is attached directly to the symbol. With a symbol of more than
+% one word, such as cu\nobreakspace ft, a space in the prefix argument may
+% read better: \verb|\cuft[M]| gives $\cuft[M]$, while \verb|\cuft[M\,]|
+% and \verb|\cuft[M\pThinSpace]| give $\cuft[M\pThinSpace]$.
+%
+% Some units have a power built into their symbol: the power forms of the
+% square and cubic units (such as ft$^3$ for \cs{cuft} with the \texttt{ft3}
+% option) and the standard, actual and normal cubic meters (Sm$^3$). For these,
+% an \meta{exponent} replaces the built-in power, so \verb|\cuft[][-3]| gives
+% ft$^{-3}$. A blank exponent, whether omitted or given as \texttt{[]}, keeps the
+% built-in power: \verb|\cuft[][]| still gives ft$^3$, not ft. To drop the
+% power, give an exponent of 1: \verb|\cuft[][1]| gives ft (or ft$^1$ if the
+% \texttt{hide-exponent-one} option is false).
+% \item \emph{Units without a prefix} take only the last two arguments:\newline
+% \meta{unit macro}\oarg{exponent}\oarg{separator}\newline These are most other
+% non-SI units, and units such as \cs{kg} whose symbol already contains a
+% prefix.
+% \item The \emph{combination units} (Section~\ref{sec:combination}) take a
+% \oarg{separator}, and some also a \oarg{prefix} for the leading unit; they
+% take no exponent.
+% \end{itemize}
+%
+% \textbf{Caution:} because the arguments are optional and come after the
+% macro, a unit directly followed by a bracket treats that bracket as an
+% argument, even across a space. Write \verb|3\kg{} [see note]| rather than
+% \verb|3\kg [see note]|.
+%
+% For units that the package does not provide:
+% \begin{itemize}
+% \item \SpecialUsageIndex{\punit}\ignorespaces
+% \cs{punit}\marg{symbol}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline
+% Typesets \meta{symbol} as a unit. For example, \verb|123\punit{Mx}| gives
+% 123\punit{Mx}, and \verb|123\punit{Mx}[\kilo]| gives 123\punit{Mx}[\kilo].
+% \item \SpecialUsageIndex{\punitDeg}\ignorespaces
+% \cs{punitDeg}\marg{symbol}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline
+% The same as \cs{punit}, with a leading degree sign. For example,
+% \verb|123\punitDeg{Pl}| gives 123\punitDeg{Pl}, and
+% \verb|123\punitDeg{Pl}[\milli]| gives 123\punitDeg{Pl}[\milli].
+% \item \SpecialUsageIndex{\punitVar}\ignorespaces
+% \cs{punitVar}\marg{symbol}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline
+% The same as \cs{punit}, but the symbol is not forced to roman type (for
+% symbols such as $M_\odot$). For example, \verb|123\punitVar{M_\odot}| gives
+% 123\punitVar{M_\odot}.
+% \end{itemize}
+% In all three, the \meta{symbol} can be any material that is valid in math
+% mode, including subscripts, superscripts and other math expressions, e.g.\
+% \verb|\punit{m_e c^2}| gives \punit{m_e c^2}. With \cs{punit} and
+% \cs{punitDeg} it is set in math roman (\cs{mathrm}), so letters are upright;
+% with \cs{punitVar} it is set as ordinary math, so letters are italic unless
+% you change them. The \meta{prefix} is always set in roman. With
+% \cs{punitDeg}, the space before the degree sign follows the
+% \texttt{degree-space} option, as for \cs{celsius}. The \meta{exponent} and
+% \meta{separator} work as for every other unit: the default space is set by
+% the \texttt{unit-space} option, and the \texttt{hide-exponent-one},
+% \texttt{hide-exponent-zero} and \texttt{exponent-decimal-comma} options
+% apply.
+%
+% The spaces selected by the \texttt{unit-space} option
+% (Section~\ref{sec:options}); each can also be given as a \meta{separator}:
+% \begin{itemize}
+% \item \SpecialUsageIndex{\pThinSpace}\ignorespaces
+% \cs{pThinSpace}\newline
+% Thin space, \verb|\,| (the default unit space).
+% \item \SpecialUsageIndex{\pMediumSpace}\ignorespaces
+% \cs{pMediumSpace}\newline
+% Medium space, \verb|\:|.
+% \item \SpecialUsageIndex{\pThickSpace}\ignorespaces
+% \cs{pThickSpace}\newline
+% Thick space, \verb|\;|.
+% \item \SpecialUsageIndex{\pFullSpace}\ignorespaces
+% \cs{pFullSpace}\newline
+% Full space (a non-breaking space).
+% \end{itemize}
+%
+% \section{Naming convention}
+% \changes{v1.3.0}{2026/11/16}{Added lower-case macro variants.}
+% \changes{v1.3.0}{2026/11/24}{Explained the title-case and short forms.}
+%
+% Each unit has a macro named after the unit in lower case, e.g.\
+% \cs{coulomb}. Before v1.3.0 the units were provided only in title case,
+% e.g.\ \cs{Coulomb}, and as symbol forms; those title-case macros are kept
+% as synonyms. Most units added in v1.3.0 have no title-case form, unless the
+% unit is named after a person (e.g.\ \cs{Rydberg}, \cs{Einstein}) or its
+% symbol is written in mixed case (e.g.\ \cs{Btu}).
+%
+% Many units also have a short form matching the symbol, such as \cs{m},
+% \cs{s} and \cs{N}. Not every unit has one: many of the semi-SI, non-SI and
+% historical units have no single-letter or symbol macro, because the letter is
+% already used by \LaTeX\ or by another unit, or would be ambiguous (for
+% example, there is no \cs{D} for the diopter or the debye). Where the natural
+% name of a unit clashes with an existing command, a different name is used;
+% these cases are noted with each unit.
+%
 % \section{Package options}\label{sec:options}
+% \changes{v1.3.0}{2026/11/24}{Moved the package options after the syntax and naming convention.}
 %
 % Options are given as \meta{key}\texttt{=}\meta{value} pairs when the package
 % is loaded, for example
@@ -392,134 +530,6 @@
 % \item[\texttt{skip-defined}] Boolean, default \texttt{false}; bare key \texttt{true}. When true, a command that already exists when physunits is loaded (for example, one defined by the document class) is left unchanged, and a note is written to the log. Without this option such a command gives an error, except for the prefixes, \cs{micro}, the space commands and \cs{kmps}, \cs{kmph}, \cs{ftps}, \cs{ftpss}, \cs{miph}, \cs{rpm}, \cs{lbft} and \cs{lbin}, which are redefined as in earlier versions. Commands that the document defines after loading physunits are not affected; use \texttt{disable} for those.
 % \end{description}
 %
-% \section{Syntax}\label{sec:prefixes}
-% \changes{v1.3.0}{2026/11/16}{Replaced the Bases and Exponent section with a
-%   description of the prefix, exponent and separator arguments.}
-%
-% Most unit macros take up to three optional arguments:
-% \begin{center}
-% \meta{unit macro}\oarg{prefix}\oarg{exponent}\oarg{separator}
-% \end{center}
-% The \meta{prefix} is set in roman type in front of the unit symbol; use one
-% of the prefix macros of Section~\ref{sec:prefixmacros} or plain letters.
-% The \meta{exponent} is set as a superscript, and an empty exponent prints
-% nothing. An exponent equal to 1 (\texttt{1}, \texttt{+1}, \texttt{1.0}, \texttt{1,0}, and so on)
-% is not printed (\verb|3\meter[][1]| gives
-% 3\meter[][1]), and a unit with an exponent equal to 0 (\texttt{0},
-% \texttt{-0}, \texttt{0.0}, and so on) is not printed at
-% all, together with its space (\verb|3\meter[\kilo][0]| gives
-% 3\meter[\kilo][0]); the \texttt{hide-exponent-one} and
-% \texttt{hide-exponent-zero} options turn this off, and the
-% \texttt{exponent-decimal-comma} option sets whether a comma counts as a
-% decimal comma. Only an exponent written as a number is recognized: an
-% expression that equals 1 or 0, such as \texttt{1+0}, \texttt{0+1} or
-% \texttt{2-2}, is printed as written. The \meta{separator} replaces the space before the unit; an empty
-% separator removes it. For example:
-% \begin{center}
-% \begin{tabular}{ll}
-% \verb|3\meter|             & 3\meter \\
-% \verb|3\meter[\kilo]|      & 3\meter[\kilo] \\
-% \verb|3\meter[\kilo][2]|   & 3\meter[\kilo][2] \\
-% \verb|3\meter[][-1]|       & 3\meter[][-1] \\
-% \verb|3\meter[\micro][3][]|& 3\meter[\micro][3][] \\
-% \end{tabular}
-% \end{center}
-%
-% The units fall into groups by the arguments they take, and each entry in
-% Section~\ref{sec:units} shows which form applies:
-% \begin{itemize}
-% \item \emph{Prefix-capable units} take all three arguments:\newline
-% \meta{unit macro}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline These are the
-% SI units and the units that are used with SI prefixes, such as the liter,
-% the electronvolt and the bit. The non-SI area, volume, mass and force
-% units (such as \cs{acre}, \cs{gallon}, \cs{barrel}, \cs{cuft}, \cs{lb} and
-% \cs{lbf}) also take a prefix, for the letter prefixes used with them in
-% industry (such as M, MM, B and T), which are given as text:
-% \verb|\barrel[MM]| gives $\barrel[MM]$ and \verb|\lb[M]| gives $\lb[M]$.
-% The prefix is attached directly to the symbol. With a symbol of more than
-% one word, such as cu\nobreakspace ft, a space in the prefix argument may
-% read better: \verb|\cuft[M]| gives $\cuft[M]$, while \verb|\cuft[M\,]|
-% and \verb|\cuft[M\pThinSpace]| give $\cuft[M\pThinSpace]$.
-% \item \emph{Units without a prefix} take only the last two arguments:\newline
-% \meta{unit macro}\oarg{exponent}\oarg{separator}\newline These are most other
-% non-SI units, and units such as \cs{kg} whose symbol already contains a
-% prefix.
-% \item The \emph{combination units} (Section~\ref{sec:combination}) take a
-% \oarg{separator}, and some also a \oarg{prefix} for the leading unit; they
-% take no exponent.
-% \end{itemize}
-%
-% \textbf{Caution:} because the arguments are optional and come after the
-% macro, a unit directly followed by a bracket treats that bracket as an
-% argument, even across a space. Write \verb|3\kg{} [see note]| rather than
-% \verb|3\kg [see note]|.
-%
-% For units that the package does not provide:
-% \begin{itemize}
-% \item \SpecialUsageIndex{\punit}\ignorespaces
-% \cs{punit}\marg{symbol}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline
-% Typesets \meta{symbol} as a unit. For example, \verb|123\punit{Mx}| gives
-% 123\punit{Mx}, and \verb|123\punit{Mx}[\kilo]| gives 123\punit{Mx}[\kilo].
-% \item \SpecialUsageIndex{\punitDeg}\ignorespaces
-% \cs{punitDeg}\marg{symbol}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline
-% The same as \cs{punit}, with a leading degree sign. For example,
-% \verb|123\punitDeg{Pl}| gives 123\punitDeg{Pl}, and
-% \verb|123\punitDeg{Pl}[\milli]| gives 123\punitDeg{Pl}[\milli].
-% \item \SpecialUsageIndex{\punitVar}\ignorespaces
-% \cs{punitVar}\marg{symbol}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline
-% The same as \cs{punit}, but the symbol is not forced to roman type (for
-% symbols such as $M_\odot$). For example, \verb|123\punitVar{M_\odot}| gives
-% 123\punitVar{M_\odot}.
-% \end{itemize}
-% In all three, the \meta{symbol} can be any material that is valid in math
-% mode, including subscripts, superscripts and other math expressions, e.g.\
-% \verb|\punit{m_e c^2}| gives \punit{m_e c^2}. With \cs{punit} and
-% \cs{punitDeg} it is set in math roman (\cs{mathrm}), so letters are upright;
-% with \cs{punitVar} it is set as ordinary math, so letters are italic unless
-% you change them. The \meta{prefix} is always set in roman. With
-% \cs{punitDeg}, the space before the degree sign follows the
-% \texttt{degree-space} option, as for \cs{celsius}. The \meta{exponent} and
-% \meta{separator} work as for every other unit: the default space is set by
-% the \texttt{unit-space} option, and the \texttt{hide-exponent-one},
-% \texttt{hide-exponent-zero} and \texttt{exponent-decimal-comma} options
-% apply.
-%
-% The spaces selected by the \texttt{unit-space} option; each can also be
-% given as a \meta{separator}:
-% \begin{itemize}
-% \item \SpecialUsageIndex{\pThinSpace}\ignorespaces
-% \cs{pThinSpace}\newline
-% Thin space, \verb|\,| (the default unit space).
-% \item \SpecialUsageIndex{\pMediumSpace}\ignorespaces
-% \cs{pMediumSpace}\newline
-% Medium space, \verb|\:|.
-% \item \SpecialUsageIndex{\pThickSpace}\ignorespaces
-% \cs{pThickSpace}\newline
-% Thick space, \verb|\;|.
-% \item \SpecialUsageIndex{\pFullSpace}\ignorespaces
-% \cs{pFullSpace}\newline
-% Full space (a non-breaking space).
-% \end{itemize}
-%
-% \section{Naming convention}
-% \changes{v1.3.0}{2026/11/16}{Added lower-case macro variants.}
-% \changes{v1.3.0}{2026/11/24}{Explained the title-case and short forms.}
-%
-% Each unit has a macro named after the unit in lower case, e.g.\
-% \cs{coulomb}. Before v1.3.0 the units were provided only in title case,
-% e.g.\ \cs{Coulomb}, and as symbol forms; those title-case macros are kept
-% as synonyms. Most units added in v1.3.0 have no title-case form, unless the
-% unit is named after a person (e.g.\ \cs{Rydberg}, \cs{Einstein}) or its
-% symbol is written in mixed case (e.g.\ \cs{Btu}).
-%
-% Many units also have a short form matching the symbol, such as \cs{m},
-% \cs{s} and \cs{N}. Not every unit has one: many of the semi-SI, non-SI and
-% historical units have no single-letter or symbol macro, because the letter is
-% already used by \LaTeX\ or by another unit, or would be ambiguous (for
-% example, there is no \cs{D} for the diopter or the debye). Where the natural
-% name of a unit clashes with an existing command, a different name is used;
-% these cases are noted with each unit.
-%
 % \section{Prefixes}\label{sec:prefixmacros}
 % \changes{v1.3.0}{2026/07/16}{Added SI prefix macros and the prefix macro section.}
 %
@@ -552,6 +562,13 @@
 % \cs{deca} is a synonym for \cs{deka}; their symbol is set by the
 % \texttt{deka} option. \cs{myria} and \cs{hebdo} are the obsolete non-SI
 % prefixes my and H.
+%
+% Non-SI multiplier prefixes, such as c (hundred), M (thousand) and MM
+% (million), used in industry with units such as the barrel, the cubic foot and
+% the pound, have no prefix macros. They can be given as text in the
+% \meta{prefix} argument of any unit that takes one, as in the examples in
+% Section~\ref{sec:prefixes}: \verb|\barrel[MM]| gives $\barrel[MM]$ and
+% \verb|\lb[M]| gives $\lb[M]$.
 %
 % \section{Units}\label{sec:units}
 % In the lists below, the symbol shown is the package default.
@@ -726,13 +743,13 @@
 % \item \SpecialUsageIndex{\acre}\index{Area>acre=\cs{acre}|usage}\ignorespaces
 % \cs{acre}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline acre, $\acre[][][]$. Its symbol is set by the \texttt{acre} option.
 % \item \SpecialUsageIndex{\sqin}\index{Area>sqin=\cs{sqin}|usage}\ignorespaces
-% \cs{sqin}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline square inch, $\sqin[][][]$. Its form is set by the \texttt{sqin} option. In the power form (in$^2$) an \meta{exponent} replaces the 2.
+% \cs{sqin}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline square inch, $\sqin[][][]$. Its form is set by the \texttt{sqin} option. In the power form (in$^2$) an \meta{exponent} replaces the 2; a blank one keeps it.
 % \item \SpecialUsageIndex{\sqft}\index{Area>sqft=\cs{sqft}|usage}\ignorespaces
-% \cs{sqft}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline square foot, $\sqft[][][]$. Its form is set by the \texttt{sqft} option. In the power form (ft$^2$) an \meta{exponent} replaces the 2.
+% \cs{sqft}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline square foot, $\sqft[][][]$. Its form is set by the \texttt{sqft} option. In the power form (ft$^2$) an \meta{exponent} replaces the 2; a blank one keeps it.
 % \item \SpecialUsageIndex{\sqyd}\index{Area>sqyd=\cs{sqyd}|usage}\ignorespaces
-% \cs{sqyd}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline square yard, $\sqyd[][][]$. Its form is set by the \texttt{sqyd} option. In the power form (yd$^2$) an \meta{exponent} replaces the 2.
+% \cs{sqyd}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline square yard, $\sqyd[][][]$. Its form is set by the \texttt{sqyd} option. In the power form (yd$^2$) an \meta{exponent} replaces the 2; a blank one keeps it.
 % \item \SpecialUsageIndex{\sqmi}\index{Area>sqmi=\cs{sqmi}|usage}\ignorespaces
-% \cs{sqmi}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline square mile, $\sqmi[][][]$. Its form is set by the \texttt{sqmi} option. In the power form (mi$^2$) an \meta{exponent} replaces the 2.
+% \cs{sqmi}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline square mile, $\sqmi[][][]$. Its form is set by the \texttt{sqmi} option. In the power form (mi$^2$) an \meta{exponent} replaces the 2; a blank one keeps it.
 % \end{itemize}
 % \subsection{Volume}
 % \subsubsection{cgs and semi-SI units}
@@ -742,11 +759,11 @@
 % \item \SpecialUsageIndex{\stere}\index{Volume>stere=\cs{stere}|usage}\ignorespaces
 % \cs{stere}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline stere, $\stere[][][]$.
 % \item \SpecialUsageIndex{\standardcubicmeter}\SpecialUsageIndex{\standardcubicmetre}\index{Volume>standardcubicmeter=\cs{standardcubicmeter}|usage}\index{Volume>standardcubicmetre=\cs{standardcubicmetre}|usage}\ignorespaces
-% \cs{standardcubicmeter}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline standard cubic meter (gas volume at standard conditions), $\standardcubicmeter[][][]$. Synonym: \cs{standardcubicmetre}. Its symbol is set by the \texttt{cubic-meter-symbol} option. In the Sm$^3$ form an \meta{exponent} replaces the 3. Industry prefixes are given as text, e.g.\ \verb|\standardcubicmeter[M]| gives $\standardcubicmeter[M]$ (million standard cubic meters).
+% \cs{standardcubicmeter}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline standard cubic meter (gas volume at standard conditions), $\standardcubicmeter[][][]$. Synonym: \cs{standardcubicmetre}. Its symbol is set by the \texttt{cubic-meter-symbol} option. In the Sm$^3$ form an \meta{exponent} replaces the 3; a blank one keeps it. Industry prefixes are given as text, e.g.\ \verb|\standardcubicmeter[M]| gives $\standardcubicmeter[M]$ (million standard cubic meters).
 % \item \SpecialUsageIndex{\actualcubicmeter}\SpecialUsageIndex{\actualcubicmetre}\index{Volume>actualcubicmeter=\cs{actualcubicmeter}|usage}\index{Volume>actualcubicmetre=\cs{actualcubicmetre}|usage}\ignorespaces
-% \cs{actualcubicmeter}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline actual cubic meter (gas volume at operating conditions), $\actualcubicmeter[][][]$. Synonym: \cs{actualcubicmetre}. Its symbol is set by the \texttt{cubic-meter-symbol} option. In the Am$^3$ form an \meta{exponent} replaces the 3.
+% \cs{actualcubicmeter}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline actual cubic meter (gas volume at operating conditions), $\actualcubicmeter[][][]$. Synonym: \cs{actualcubicmetre}. Its symbol is set by the \texttt{cubic-meter-symbol} option. In the Am$^3$ form an \meta{exponent} replaces the 3; a blank one keeps it.
 % \item \SpecialUsageIndex{\normalcubicmeter}\SpecialUsageIndex{\normalcubicmetre}\index{Volume>normalcubicmeter=\cs{normalcubicmeter}|usage}\index{Volume>normalcubicmetre=\cs{normalcubicmetre}|usage}\ignorespaces
-% \cs{normalcubicmeter}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline normal cubic meter (gas volume at normal conditions), $\normalcubicmeter[][][]$. Synonym: \cs{normalcubicmetre}. Its symbol is set by the \texttt{cubic-meter-symbol} option. In the Nm$^3$ form an \meta{exponent} replaces the 3. Not to be confused with \cs{Nm}, the newton meter.
+% \cs{normalcubicmeter}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline normal cubic meter (gas volume at normal conditions), $\normalcubicmeter[][][]$. Synonym: \cs{normalcubicmetre}. Its symbol is set by the \texttt{cubic-meter-symbol} option. In the Nm$^3$ form an \meta{exponent} replaces the 3; a blank one keeps it. Not to be confused with \cs{Nm}, the newton meter.
 % \end{itemize}
 % \subsubsection{Imperial, US customary and historical units}
 % \begin{itemize}
@@ -791,13 +808,13 @@
 % \item \SpecialUsageIndex{\tun}\index{Volume>tun=\cs{tun}|usage}\ignorespaces
 % \cs{tun}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline tun, $\tun[][][]$.
 % \item \SpecialUsageIndex{\cuin}\index{Volume>cuin=\cs{cuin}|usage}\ignorespaces
-% \cs{cuin}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline cubic inch, $\cuin[][][]$. Its form is set by the \texttt{cuin} option. In the power form (in$^3$) an \meta{exponent} replaces the 3.
+% \cs{cuin}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline cubic inch, $\cuin[][][]$. Its form is set by the \texttt{cuin} option. In the power form (in$^3$) an \meta{exponent} replaces the 3; a blank one keeps it.
 % \item \SpecialUsageIndex{\cuft}\index{Volume>cuft=\cs{cuft}|usage}\ignorespaces
-% \cs{cuft}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline cubic foot, $\cuft[][][]$. Its form is set by the \texttt{cuft} option. In the power form (ft$^3$) an \meta{exponent} replaces the 3.
+% \cs{cuft}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline cubic foot, $\cuft[][][]$. Its form is set by the \texttt{cuft} option. In the power form (ft$^3$) an \meta{exponent} replaces the 3; a blank one keeps it.
 % \item \SpecialUsageIndex{\cuyd}\index{Volume>cuyd=\cs{cuyd}|usage}\ignorespaces
-% \cs{cuyd}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline cubic yard, $\cuyd[][][]$. Its form is set by the \texttt{cuyd} option. In the power form (yd$^3$) an \meta{exponent} replaces the 3.
+% \cs{cuyd}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline cubic yard, $\cuyd[][][]$. Its form is set by the \texttt{cuyd} option. In the power form (yd$^3$) an \meta{exponent} replaces the 3; a blank one keeps it.
 % \item \SpecialUsageIndex{\cumi}\index{Volume>cumi=\cs{cumi}|usage}\ignorespaces
-% \cs{cumi}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline cubic mile, $\cumi[][][]$. Its form is set by the \texttt{cumi} option. In the power form (mi$^3$) an \meta{exponent} replaces the 3.
+% \cs{cumi}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline cubic mile, $\cumi[][][]$. Its form is set by the \texttt{cumi} option. In the power form (mi$^3$) an \meta{exponent} replaces the 3; a blank one keeps it.
 % \end{itemize}
 % \subsection{Speed and acceleration}
 % \subsubsection{cgs and semi-SI units}
