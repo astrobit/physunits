@@ -20,14 +20,14 @@
 % LaTeX Project Public License, either version 1.3c of this license or (at
 % your option) any later version.
 \documentclass[10pt]{article}
+% No .aux file: there are no cross-references, so one run is enough.
+\nofiles
 \usepackage[letterpaper,landscape,margin=1.2cm,top=1.4cm,bottom=1.6cm]{geometry}
 \usepackage{xcolor}
-\usepackage{multicol}
 % \GetDocumentCommandArgSpec is in the LaTeX kernel only from 2024; with older
 % kernels it comes from xparse.
 \usepackage{xparse}
 \usepackage{physunits}
-\usepackage[hidelinks,bookmarksdepth=2]{hyperref}
 
 % ---------------------------------------------------------------------------
 % Test values. Each list is a sequence of braced items; {} is a blank argument.
@@ -38,7 +38,7 @@
 \newcommand\TestPrefixes{%
   {}{k}%
   {\quetta}{\ronna}{\yotta}{\zetta}{\exa}{\peta}{\tera}{\giga}%
-  {\hebdo}{\Hebdo}{\mega}{\myria}{\kilo}{\hecto}{\deka}{\deca}%
+  {\hebdo}{\mega}{\myria}{\kilo}{\hecto}{\deka}{\deca}%
   {\deci}{\centi}{\milli}{\micro}{\nano}{\pico}{\femto}{\atto}%
   {\zepto}{\yocto}{\ronto}{\quecto}}
 \newcommand\TestExponents{{}{2}{-1}}
@@ -128,7 +128,6 @@
     \int_gincr:N \g_putest_units_int
     \subsection* { \texttt { \textbackslash #1 } \quad
       \normalfont\small #2 }
-    \addcontentsline { toc } { subsection } { \texttt { \textbackslash #1 } }
     \nopagebreak
   }
 
@@ -298,10 +297,6 @@
   }
 \ExplSyntaxOff
 
-\setcounter{tocdepth}{2}
-\makeatletter
-\renewcommand\@pnumwidth{2em}% room for three-digit page numbers
-\makeatother
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \begin{document}
@@ -332,15 +327,10 @@ Units that take a prefix: \TestCount{ooo}; commands with a mandatory
 argument (tested with \texttt{\{\TestMandatory\}}): \TestCount{mooo}; units
 without a prefix: \TestCount{oo}; units with only a separator argument:
 \TestCount{o}.
-Results wider than a cell are drawn in red and listed in the summary
-(page~\pageref{summary}).
+Results wider than a cell are drawn in red and listed in the summary at the
+end. To find a unit, search for its name, e.g.\ \verb|\meter|.
 
-\begin{multicols}{4}
-\footnotesize
-\tableofcontents
-\end{multicols}
 
-\clearpage
 \small
 \section{Units with prefix, exponent and separator}
 \TestOOO
@@ -354,6 +344,6 @@ Results wider than a cell are drawn in red and listed in the summary
 \section{Units with a separator only}
 \TestO
 
-\section{Summary}\label{summary}
+\section{Summary}
 \TestSummary
 \end{document}

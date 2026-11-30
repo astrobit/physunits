@@ -83,7 +83,7 @@
 %</driver>
 % \fi
 %
-% \CheckSum{2783}
+% \CheckSum{2779}
 %
 % \CharacterTable
 %  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
@@ -453,21 +453,21 @@
 % \SpecialUsageIndex{\yotta}\cs{yotta} & $\yotta$ & \SpecialUsageIndex{\zetta}\cs{zetta} & $\zetta$ \\
 % \SpecialUsageIndex{\exa}\cs{exa} & $\exa$ & \SpecialUsageIndex{\peta}\cs{peta} & $\peta$ \\
 % \SpecialUsageIndex{\tera}\cs{tera} & $\tera$ & \SpecialUsageIndex{\giga}\cs{giga} & $\giga$ \\
-% \SpecialUsageIndex{\hebdo}\cs{hebdo} & $\hebdo$ & \SpecialUsageIndex{\Hebdo}\cs{Hebdo} & $\Hebdo$ \\
-% \SpecialUsageIndex{\mega}\cs{mega} & $\mega$ & \SpecialUsageIndex{\kilo}\cs{kilo} & $\kilo$ \\
-% \SpecialUsageIndex{\hecto}\cs{hecto} & $\hecto$ & \SpecialUsageIndex{\deci}\cs{deci} & $\deci$ \\
-% \SpecialUsageIndex{\deka}\cs{deka} & $\deka$ & \SpecialUsageIndex{\deca}\cs{deca} & $\deca$ \\
+% \SpecialUsageIndex{\hebdo}\cs{hebdo} & $\hebdo$ & \SpecialUsageIndex{\mega}\cs{mega} & $\mega$ \\
+% \SpecialUsageIndex{\myria}\cs{myria} & $\myria$ & \SpecialUsageIndex{\kilo}\cs{kilo} & $\kilo$ \\
+% \SpecialUsageIndex{\hecto}\cs{hecto} & $\hecto$ & \SpecialUsageIndex{\deka}\cs{deka} & $\deka$ \\
+% \SpecialUsageIndex{\deca}\cs{deca} & $\deca$ & \SpecialUsageIndex{\deci}\cs{deci} & $\deci$ \\
 % \SpecialUsageIndex{\centi}\cs{centi} & $\centi$ & \SpecialUsageIndex{\milli}\cs{milli} & $\milli$ \\
 % \SpecialUsageIndex{\micro}\cs{micro} & $\micro$ & \SpecialUsageIndex{\nano}\cs{nano} & $\nano$ \\
 % \SpecialUsageIndex{\pico}\cs{pico} & $\pico$ & \SpecialUsageIndex{\femto}\cs{femto} & $\femto$ \\
 % \SpecialUsageIndex{\atto}\cs{atto} & $\atto$ & \SpecialUsageIndex{\zepto}\cs{zepto} & $\zepto$ \\
 % \SpecialUsageIndex{\yocto}\cs{yocto} & $\yocto$ & \SpecialUsageIndex{\ronto}\cs{ronto} & $\ronto$ \\
-% \SpecialUsageIndex{\quecto}\cs{quecto} & $\quecto$ & \SpecialUsageIndex{\myria}\cs{myria} & $\myria$ \\
+% \SpecialUsageIndex{\quecto}\cs{quecto} & $\quecto$ & & \\
 % \end{tabular}
 % \end{center}
 % \cs{deca} is a synonym for \cs{deka}; their symbol is set by the
-% \texttt{deka} option. \cs{Hebdo} is a synonym for \cs{hebdo}. \cs{myria} is
-% the obsolete non-SI prefix my.
+% \texttt{deka} option. \cs{myria} and \cs{hebdo} are the obsolete non-SI
+% prefixes my and H.
 %
 % \section{Units}\label{sec:units}
 % In the lists below, the symbol shown is the package default.
@@ -2159,7 +2159,7 @@
 % \end{macro}
 %
 % \subsection{Prefixes}
-% \begin{macro}{\quetta,\ronna,\yotta,\zetta,\exa,\peta,\tera,\giga,\hebdo,\Hebdo,\mega,\kilo,\hecto,\deci,\deka,\deca,\centi,\milli,\micro,\nano,\pico,\femto,\atto,\zepto,\yocto,\ronto,\quecto,\myria}
+% \begin{macro}{\quetta,\ronna,\yotta,\zetta,\exa,\peta,\tera,\giga,\hebdo,\mega,\kilo,\hecto,\deci,\deka,\deca,\centi,\milli,\micro,\nano,\pico,\femto,\atto,\zepto,\yocto,\ronto,\quecto,\myria}
 % \changes{v1.3.0}{2026/11/24}{Added all SI prefix macros and \cs{myria}.}
 % \changes{v1.0.4}{2020/03/26}{\cs{micro}: corrected version number and date in documentation}
 %    \begin{macrocode}
@@ -2172,7 +2172,6 @@
 \DeclareRobustCommand{\physunits@u@tera}{\ensuremath{\mathrm{T}}}
 \DeclareRobustCommand{\physunits@u@giga}{\ensuremath{\mathrm{G}}}
 \DeclareRobustCommand{\physunits@u@hebdo}{\ensuremath{\mathrm{H}}}
-\DeclareRobustCommand{\physunits@u@Hebdo}{\ensuremath{\physunits@u@hebdo}}
 \DeclareRobustCommand{\physunits@u@mega}{\ensuremath{\mathrm{M}}}
 \DeclareRobustCommand{\physunits@u@kilo}{\ensuremath{\mathrm{k}}}
 \DeclareRobustCommand{\physunits@u@hecto}{\ensuremath{\mathrm{h}}}
@@ -4338,7 +4337,7 @@
 \clist_map_inline:nn
   {
     pThinSpace, pMediumSpace, pThickSpace, pFullSpace, quetta, ronna, yotta,
-    zetta, exa, peta, tera, giga, hebdo, Hebdo, mega, kilo, hecto, deci,
+    zetta, exa, peta, tera, giga, hebdo, mega, kilo, hecto, deci,
     deka, deca, centi, milli, micro, nano, pico, femto, atto, zepto, yocto,
     ronto, quecto, myria, kmps, kmph, ftps, ftpss, miph, rpm, lbft, lbin
   }

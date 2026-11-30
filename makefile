@@ -38,15 +38,13 @@ else
 	xelatex $(LATEXFLAGS) $(pkgname).dtx
 endif
 
-# The test document uses the same engine as the documentation. It has a table
-# of contents, so the direct rule runs XeLaTeX three times.
+# The test document uses the same engine as the documentation. It has no
+# cross-references, so the direct rule runs XeLaTeX once.
 $(pkgname)-test.pdf: $(pkgname)-test.tex $(pkgname).sty
 ifneq (,$(LATEXMK))
 	$(LATEXMK) -xelatex $(LATEXFLAGS) $(pkgname)-test.tex
 	touch $@
 else
-	xelatex $(LATEXFLAGS) $(pkgname)-test.tex
-	xelatex $(LATEXFLAGS) $(pkgname)-test.tex
 	xelatex $(LATEXFLAGS) $(pkgname)-test.tex
 endif
 

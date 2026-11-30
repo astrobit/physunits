@@ -88,17 +88,17 @@ automatically. The result is about 500 landscape pages (over 180,000 cases).
 
 ### Linux / Mac
 1. `make test` builds `physunits.sty` if needed, then `physunits-test.pdf`
-with XeLaTeX (using `latexmk` if it is installed). A full build takes a few
+with XeLaTeX (using `latexmk` if it is installed). The build takes about two
 minutes.
 
 ### Windows or if make doesn't work
 1. Run `latex` on `physunits.ins`
-1. Run `xelatex` on `physunits-test.tex` three times (for the table of contents)
+1. Run `xelatex` on `physunits-test.tex`
 
 An error in any unit stops the build. The summary at the end gives the number
 of cases, the widest result, any result wider than its table cell (also drawn
 in red), and any command that was not tested; the same counts are written to
-the log file.
+the log file. To find a unit in the PDF, search for its name (e.g. `\meter`).
 
 ## Creating distributions
 
