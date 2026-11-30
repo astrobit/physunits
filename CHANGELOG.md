@@ -98,8 +98,8 @@ license section, an AI usage statement, and attribution for the shear code
 used for the upright micro sign (from Bruno Le Floch, used under the LPPL
 with his permission)
 - Added title-case \Lambert, \Einstein, \Rayleigh and \Talbot
-- Added short forms \impgal, \usgal, \floz, \hft (hoppus foot), \htn
-(hoppus ton), \hhd and \bbl
+- Added short forms \gal (gallon), \impgal, \usgal, \floz, \hft (hoppus
+foot), \htn (hoppus ton), \hhd and \bbl
 - Added combination units \lbft and \lbin (pound-force foot and inch), and
 \bps and \Bps (bit and byte per second, with an optional prefix)
 - Added the disable-astro-mass-radii option, which leaves \solarmass,

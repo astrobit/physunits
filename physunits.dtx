@@ -83,7 +83,7 @@
 %</driver>
 % \fi
 %
-% \CheckSum{2769}
+% \CheckSum{2773}
 %
 % \CharacterTable
 %  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
@@ -657,8 +657,8 @@
 % \end{itemize}
 % \subsubsection{Imperial, US customary and historical units}
 % \begin{itemize}
-% \item \SpecialUsageIndex{\gallon}\index{Volume>gallon=\cs{gallon}|usage}\ignorespaces
-% \cs{gallon}\oarg{exponent}\oarg{separator}\newline gallon, $\gallon[][]$.
+% \item \SpecialUsageIndex{\gallon}\index{Volume>gallon=\cs{gallon}|usage}\SpecialUsageIndex{\gal}\index{Volume>gal=\cs{gal}|usage}\ignorespaces
+% \cs{gallon}\oarg{exponent}\oarg{separator}\newline gallon, $\gallon[][]$. Synonym: \cs{gal}.
 % \item \SpecialUsageIndex{\imperialgallon}\index{Volume>imperialgallon=\cs{imperialgallon}|usage}\SpecialUsageIndex{\impgal}\index{Volume>impgal=\cs{impgal}|usage}\ignorespaces
 % \cs{imperialgallon}\oarg{exponent}\oarg{separator}\newline imperial gallon, $\imperialgallon[][]$. Synonym: \cs{impgal}.
 % \item \SpecialUsageIndex{\USgallon}\index{Volume>USgallon=\cs{USgallon}|usage}\SpecialUsageIndex{\usgal}\index{Volume>usgal=\cs{usgal}|usage}\ignorespaces
@@ -712,7 +712,7 @@
 % \item \SpecialUsageIndex{\knots}\SpecialUsageIndex{\Knots}\SpecialUsageIndex{\kts}\index{Speed and acceleration>knots=\cs{knots}|usage}\index{Speed and acceleration>Knots=\cs{Knots}|usage}\index{Speed and acceleration>kts=\cs{kts}|usage}\ignorespaces
 % \cs{knots}\oarg{exponent}\oarg{separator}\newline knot, $\knots[][]$. Synonyms: \cs{Knots}, \cs{kts}.
 % \item \SpecialUsageIndex{\Gal}\index{Speed and acceleration>Gal=\cs{Gal}|usage}\ignorespaces
-% \cs{Gal}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline gal (acceleration), $\Gal[][][]$. Only the capitalized \cs{Gal} is provided, because ``gal'' is also the gallon.
+% \cs{Gal}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline gal (acceleration), $\Gal[][][]$. The lowercase \cs{gal} is the gallon.
 % \item \SpecialUsageIndex{\gacc}\index{Speed and acceleration>gacc=\cs{gacc}|usage}\ignorespaces
 % \cs{gacc}\oarg{exponent}\oarg{separator}\newline standard gravity ($g$), $\gacc[][]$.
 % \item \SpecialUsageIndex{\eotvos}\index{Speed and acceleration>eotvos=\cs{eotvos}|usage}\SpecialUsageIndex{\Eotvos}\index{Speed and acceleration>Eotvos=\cs{Eotvos}|usage}\ignorespaces
@@ -2696,10 +2696,12 @@
 %    \end{macrocode}
 % \end{macro}
 % \subsubsection{Imperial, US customary and historical units}
-% \begin{macro}{\gallon}
+% \begin{macro}{\gallon,\gal}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{gallon}.}
+% \changes{v1.3.0}{2026/11/24}{Added \cs{gal}.}
 %    \begin{macrocode}
 \NewDocumentCommand\physunits@u@gallon{O{}O{\physunits@units@separator}}{\physunits@unit{gal}[][#1][#2]}
+\NewDocumentCommand\physunits@u@gal{O{}O{\physunits@units@separator}}{\physunits@u@gallon[#1][#2]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\imperialgallon,\impgal}
@@ -4278,7 +4280,7 @@
     inch, twip, thou, barleycorn, hand, link, fathom, rod, perch, pole, lug,
     chain, furlong, fur, cable, league, diopter, dioptre, kayser, Kayser,
     shed, outhouse, barn, are, decare, dekare, hectare, Hectare, acre,
-    liter, litre, stere, gallon, imperialgallon, impgal, USgallon, usgal,
+    liter, litre, stere, gallon, gal, imperialgallon, impgal, USgallon, usgal,
     quart, pint, fluidounce, floz, tablespoon, tbsp, teaspoon, tsp, teu,
     feu, hoppus, hft, hoppuston, htn, tmcft, hogshead, hhd, stuck, barrel,
     bbl, rundlet, tierces, tun, knots, Knots, kts, Gal, gacc, eotvos,
