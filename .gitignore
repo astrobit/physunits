@@ -16,4 +16,7 @@
 *.zip
 *.hd
 *.toc
+*.fdb_latexmk
+*.fls
+*.xdv
 
