@@ -83,7 +83,7 @@
 %</driver>
 % \fi
 %
-% \CheckSum{2668}
+% \CheckSum{2677}
 %
 % \CharacterTable
 %  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
@@ -244,7 +244,7 @@
 % \subsection{Spacing and prefixes}
 % \begin{description}
 % \item[\texttt{unit-space}] Values: \texttt{thin} (\cs{pThinSpace}), \texttt{medium} (\cs{pMediumSpace}), \texttt{thick} (\cs{pThickSpace}), \texttt{full} (\cs{pFullSpace}). Default \texttt{thin}; bare key \texttt{thin}. Affects the space before every unit, which it sets by defining \cs{units@separator}. Redefining \cs{units@separator} directly, as in v1.2, also works; whichever is done last takes effect.
-% \item[\texttt{degree-space}] Values: \texttt{standard} (the unit space), \texttt{none} (no space). Default \texttt{standard}; bare key \texttt{standard}. Affects the space before the degree units, such as \cs{celsius}.
+% \item[\texttt{degree-space}] Values: \texttt{standard} (the unit space, 123\celsius), \texttt{none} (no space, {\physunitssetup{degree-space=none}123\celsius}). Default \texttt{standard}; bare key \texttt{standard}. Affects the space before the degree units, such as \cs{celsius}. A degree unit with a prefix (m\textdegree C) always uses the unit space, unless a \meta{separator} is given.
 % \item[\texttt{deka}] Values: \texttt{da} ($\mathrm{da}$), \texttt{Da} ($\mathrm{Da}$), \texttt{D} ($\mathrm{D}$), \texttt{dk} ($\mathrm{dk}$). Default \texttt{da}; bare key \texttt{da}. Affects \cs{deka} and \cs{deca} (but not \cs{decare}, which is always daa).
 % \end{description}
 % \subsection{Angles}
@@ -384,15 +384,18 @@
 % \begin{itemize}
 % \item \SpecialUsageIndex{\punit}\ignorespaces
 % \cs{punit}\marg{symbol}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline
-% Typesets \meta{symbol} as a unit. For example, \verb|\punit{Mx}[\kilo]|
-% gives \punit{Mx}[\kilo].
+% Typesets \meta{symbol} as a unit. For example, \verb|123\punit{Mx}| gives
+% 123\punit{Mx}, and \verb|123\punit{Mx}[\kilo]| gives 123\punit{Mx}[\kilo].
 % \item \SpecialUsageIndex{\punitDeg}\ignorespaces
 % \cs{punitDeg}\marg{symbol}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline
-% The same as \cs{punit}, with a leading degree sign.
+% The same as \cs{punit}, with a leading degree sign. For example,
+% \verb|123\punitDeg{Pl}| gives 123\punitDeg{Pl}, and
+% \verb|123\punitDeg{Pl}[\milli]| gives 123\punitDeg{Pl}[\milli].
 % \item \SpecialUsageIndex{\punitVar}\ignorespaces
 % \cs{punitVar}\marg{symbol}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline
 % The same as \cs{punit}, but the symbol is not forced to roman type (for
-% symbols such as $M_\odot$).
+% symbols such as $M_\odot$). For example, \verb|123\punitVar{M_\odot}| gives
+% 123\punitVar{M_\odot}.
 % \end{itemize}
 %
 % The spaces selected by the \texttt{unit-space} option; each can also be
@@ -2072,10 +2075,24 @@
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\physunits@unit,\physunits@degreeUnit,\physunits@variableUnit}
-% The three internal constructors: roman symbol, degree symbol, and a symbol that is not forced to roman. The last optional argument is the separator; its default is the current unit space.
+% \changes{v1.3.0}{2026/11/24}{\cs{physunits@degreeUnit}: the prefix is set before the degree sign (m\textdegree C), as the SI writes it.}
+% \changes{v1.3.0}{2026/11/24}{The degree units and \cs{punitDeg} default to the degree separator, so the \texttt{degree-space} option takes effect.}
+% \changes{v1.3.0}{2026/11/24}{\cs{physunits@degreeUnit}: with a prefix and no explicit separator, the unit space is used instead of the degree space, so that the \texttt{none} value of \texttt{degree-space} does not join the value and the prefix.}
+% The three internal constructors: roman symbol, degree symbol, and a symbol
+% that is not forced to roman. The last optional argument is the separator;
+% its default is the current unit space, or for degree units the degree
+% space. A degree unit with a prefix (m\textdegree C) uses the unit space
+% unless a separator is given, because the \texttt{degree-space} option is
+% about the space before the degree sign itself.
 %    \begin{macrocode}
+\cs_new_protected:Npn \__physunits_degree_sep:nn #1#2
+  {
+    \tl_if_eq:nnTF {#2} { \physunits@degree@separator }
+      { \tl_if_blank:nTF {#1} { \physunits@degree@separator } { \physunits@units@separator } }
+      {#2}
+  }
 \NewDocumentCommand\physunits@unit{mO{}O{}O{\physunits@units@separator}}{\ensuremath{#4\mathrm{#2#1}\__physunits_exp:n{#3}}}
-\NewDocumentCommand\physunits@degreeUnit{mO{}O{}O{\physunits@degree@separator}}{\ensuremath{#4{}^{\circ}\mathrm{#2#1}\__physunits_exp:n{#3}}}
+\NewDocumentCommand\physunits@degreeUnit{mO{}O{}O{\physunits@degree@separator}}{\ensuremath{\__physunits_degree_sep:nn{#2}{#4}\__physunits_prefix:n{#2}{}^{\circ}\mathrm{#1}\__physunits_exp:n{#3}}}
 \NewDocumentCommand\physunits@variableUnit{mO{}O{}O{\physunits@units@separator}}{\ensuremath{#4\__physunits_prefix:n{#2}#1\__physunits_exp:n{#3}}}
 %    \end{macrocode}
 % \end{macro}
@@ -2093,7 +2110,7 @@
 % \changes{v1.3.0}{2026/11/24}{Added user-level unit constructors.}
 %    \begin{macrocode}
 \NewDocumentCommand\physunits@u@punit{mO{}O{}O{\physunits@units@separator}}{\physunits@unit{#1}[#2][#3][#4]}
-\NewDocumentCommand\physunits@u@punitDeg{mO{}O{}O{\physunits@units@separator}}{\physunits@degreeUnit{#1}[#2][#3][#4]}
+\NewDocumentCommand\physunits@u@punitDeg{mO{}O{}O{\physunits@degree@separator}}{\physunits@degreeUnit{#1}[#2][#3][#4]}
 \NewDocumentCommand\physunits@u@punitVar{mO{}O{}O{\physunits@units@separator}}{\physunits@variableUnit{#1}[#2][#3][#4]}
 
 \ExplSyntaxOff
@@ -3405,11 +3422,11 @@
 % \changes{v1.3.0}{2026/11/24}{\cs{centigrade}: reimplemented with \cs{NewDocumentCommand}; added exponent and separator arguments.}
 % \changes{v1.3.0}{2026/11/24}{\cs{Celcius}: reimplemented with \cs{NewDocumentCommand}; added exponent and separator arguments.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@celsius{O{}O{}O{\physunits@units@separator}}{\physunits@degreeUnit{C}[#1][#2][#3]}
-\NewDocumentCommand\physunits@u@Celsius{O{}O{}O{\physunits@units@separator}}{\physunits@u@celsius[#1][#2][#3]}
-\NewDocumentCommand\physunits@u@centigrade{O{}O{}O{\physunits@units@separator}}{\physunits@u@celsius[#1][#2][#3]}
-\NewDocumentCommand\physunits@u@Celcius{O{}O{}O{\physunits@units@separator}}{\physunits@u@celsius[#1][#2][#3]}
-\NewDocumentCommand\physunits@u@celcius{O{}O{}O{\physunits@units@separator}}{\physunits@u@celsius[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@celsius{O{}O{}O{\physunits@degree@separator}}{\physunits@degreeUnit{C}[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@Celsius{O{}O{}O{\physunits@degree@separator}}{\physunits@u@celsius[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@centigrade{O{}O{}O{\physunits@degree@separator}}{\physunits@u@celsius[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@Celcius{O{}O{}O{\physunits@degree@separator}}{\physunits@u@celsius[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@celcius{O{}O{}O{\physunits@degree@separator}}{\physunits@u@celsius[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \subsubsection{Imperial, US customary and historical units}
@@ -3417,37 +3434,37 @@
 % \changes{v1.3.0}{2026/11/24}{Added \cs{fahrenheit}.}
 % \changes{v1.3.0}{2026/11/24}{\cs{Fahrenheit}: reimplemented with \cs{NewDocumentCommand}; added exponent and separator arguments.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@fahrenheit{O{}O{\physunits@units@separator}}{\physunits@degreeUnit{F}[][#1][#2]}
-\NewDocumentCommand\physunits@u@Fahrenheit{O{}O{\physunits@units@separator}}{\physunits@u@fahrenheit[#1][#2]}
+\NewDocumentCommand\physunits@u@fahrenheit{O{}O{\physunits@degree@separator}}{\physunits@degreeUnit{F}[][#1][#2]}
+\NewDocumentCommand\physunits@u@Fahrenheit{O{}O{\physunits@degree@separator}}{\physunits@u@fahrenheit[#1][#2]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\rankine,\Rankine}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{rankine}.}
 % \changes{v1.3.0}{2026/11/24}{\cs{Rankine}: reimplemented with \cs{NewDocumentCommand}; added exponent and separator arguments.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@rankine{O{}O{\physunits@units@separator}}{\physunits@degreeUnit{R}[][#1][#2]}
-\NewDocumentCommand\physunits@u@Rankine{O{}O{\physunits@units@separator}}{\physunits@u@rankine[#1][#2]}
+\NewDocumentCommand\physunits@u@rankine{O{}O{\physunits@degree@separator}}{\physunits@degreeUnit{R}[][#1][#2]}
+\NewDocumentCommand\physunits@u@Rankine{O{}O{\physunits@degree@separator}}{\physunits@u@rankine[#1][#2]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\delisle,\Delisle}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{delisle}, \cs{Delisle}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@delisle{O{}O{\physunits@units@separator}}{\physunits@degreeUnit{De}[][#1][#2]}
-\NewDocumentCommand\physunits@u@Delisle{O{}O{\physunits@units@separator}}{\physunits@u@delisle[#1][#2]}
+\NewDocumentCommand\physunits@u@delisle{O{}O{\physunits@degree@separator}}{\physunits@degreeUnit{De}[][#1][#2]}
+\NewDocumentCommand\physunits@u@Delisle{O{}O{\physunits@degree@separator}}{\physunits@u@delisle[#1][#2]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\reaumur,\Reaumur}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{reaumur}, \cs{Reaumur}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@reaumur{O{}O{\physunits@units@separator}}{\physunits@degreeUnit{R\acute{e}}[][#1][#2]}
-\NewDocumentCommand\physunits@u@Reaumur{O{}O{\physunits@units@separator}}{\physunits@u@reaumur[#1][#2]}
+\NewDocumentCommand\physunits@u@reaumur{O{}O{\physunits@degree@separator}}{\physunits@degreeUnit{R\acute{e}}[][#1][#2]}
+\NewDocumentCommand\physunits@u@Reaumur{O{}O{\physunits@degree@separator}}{\physunits@u@reaumur[#1][#2]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\romer,\Romer}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{romer}, \cs{Romer}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@romer{O{}O{\physunits@units@separator}}{\physunits@degreeUnit{R\mbox{\o}}[][#1][#2]}
-\NewDocumentCommand\physunits@u@Romer{O{}O{\physunits@units@separator}}{\physunits@u@romer[#1][#2]}
+\NewDocumentCommand\physunits@u@romer{O{}O{\physunits@degree@separator}}{\physunits@degreeUnit{R\mbox{\o}}[][#1][#2]}
+\NewDocumentCommand\physunits@u@Romer{O{}O{\physunits@degree@separator}}{\physunits@u@romer[#1][#2]}
 %    \end{macrocode}
 % \end{macro}
 % \subsection{Pressure}
