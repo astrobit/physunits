@@ -332,7 +332,32 @@
 % argument, even across a space. Write \verb|3\kg{} [see note]| rather than
 % \verb|3\kg [see note]|.
 %
-% For units that the package does not provide:
+% \subsection{Separator control}\label{sec:separators}
+% The \meta{separator} argument replaces the space before a unit; an empty
+% separator removes it. The default space is set by the \texttt{unit-space}
+% option, and for the degree units by the \texttt{degree-space} option
+% (Section~\ref{sec:options}). The spaces that \texttt{unit-space} selects are
+% also available as macros, which can be given as a \meta{separator} or used
+% on their own:
+% \begin{itemize}
+% \item \SpecialUsageIndex{\pThinSpace}\ignorespaces
+% \cs{pThinSpace}\newline
+% Thin space, \verb|\,| (the default unit space).
+% \item \SpecialUsageIndex{\pMediumSpace}\ignorespaces
+% \cs{pMediumSpace}\newline
+% Medium space, \verb|\:|.
+% \item \SpecialUsageIndex{\pThickSpace}\ignorespaces
+% \cs{pThickSpace}\newline
+% Thick space, \verb|\;|.
+% \item \SpecialUsageIndex{\pFullSpace}\ignorespaces
+% \cs{pFullSpace}\newline
+% Full space (a non-breaking space).
+% \end{itemize}
+%
+% \subsection{User-defined units}\label{sec:userunits}
+% \changes{v1.3.0}{2026/11/30}{Added the subsections on separator control and user-defined units.}
+% For units that the package does not provide, three commands typeset any
+% symbol as a unit:
 % \begin{itemize}
 % \item \SpecialUsageIndex{\punit}\ignorespaces
 % \cs{punit}\marg{symbol}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline
@@ -362,22 +387,53 @@
 % \texttt{hide-exponent-zero} and \texttt{exponent-decimal-comma} options
 % apply.
 %
-% The spaces selected by the \texttt{unit-space} option
-% (Section~\ref{sec:options}); each can also be given as a \meta{separator}:
+% \textbf{Recommended practice.} To use such a unit repeatedly, define a macro
+% for it that takes no arguments of its own and expands to \cs{punit},
+% \cs{punitDeg} or \cs{punitVar} with just the symbol. The optional arguments
+% written after the new macro are then read by \cs{punit} itself, so the macro
+% takes a prefix, an exponent and a separator like every unit of the package,
+% and its default space follows the \texttt{unit-space} option. For example:
+% \begin{verbatim}
+% \NewDocumentCommand\langley{}{\punit{Ly}}             % langley
+% \NewDocumentCommand\kip{}{\punit{kip}}                % kip (1000 lbf)
+% \NewDocumentCommand\wedgwood{}{\punitDeg{W}}          % degree Wedgwood
+% \NewDocumentCommand\eddington{}{\punitVar{L_{\mathrm{Edd}}}}
+% \end{verbatim}
+% Then:
+% \begin{center}
+% \begin{tabular}{ll}
+% \verb|123\langley|                 & 123\punit{Ly} \\
+% \verb|123\langley[\kilo][2]|       & 123\punit{Ly}[\kilo][2] \\
+% \verb|123\kip[][][\pFullSpace]|    & 123\punit{kip}[][][\pFullSpace] \\
+% \verb|123\wedgwood|                & 123\punitDeg{W} \\
+% \verb|123\eddington|               & 123\punitVar{L_{\mathrm{Edd}}} \\
+% \end{tabular}
+% \end{center}
+% A prefix can also be built in; this defines a kilolangley:
+% \begin{verbatim}
+% \NewDocumentCommand\kLy{}{\punit{Ly}[\kilo]}
+% \end{verbatim}
+% The first optional argument after \verb|\kLy| is then its exponent:
+% \verb|123\kLy[2]| gives 123\punit{Ly}[\kilo][2].
+%
+% Some points to note:
 % \begin{itemize}
-% \item \SpecialUsageIndex{\pThinSpace}\ignorespaces
-% \cs{pThinSpace}\newline
-% Thin space, \verb|\,| (the default unit space).
-% \item \SpecialUsageIndex{\pMediumSpace}\ignorespaces
-% \cs{pMediumSpace}\newline
-% Medium space, \verb|\:|.
-% \item \SpecialUsageIndex{\pThickSpace}\ignorespaces
-% \cs{pThickSpace}\newline
-% Thick space, \verb|\;|.
-% \item \SpecialUsageIndex{\pFullSpace}\ignorespaces
-% \cs{pFullSpace}\newline
-% Full space (a non-breaking space).
+% \item Use \cs{NewDocumentCommand} (or \cs{newcommand}) rather than \cs{def}:
+% it gives an error if the name is already in use, for example by a unit of
+% this package (see the index) or by another package. \cs{NewDocumentCommand}
+% also makes the macro robust, so it can be used in section titles and
+% captions.
+% \item Do not give the new macro optional arguments of its own that are passed
+% on to \cs{punit}, as in
+% \begin{verbatim}
+% \NewDocumentCommand\langley{O{}O{}O{\,}}{\punit{Ly}[#1][#2][#3]}
+% \end{verbatim}
+% A default \meta{separator} written into the definition fixes the space, so
+% it no longer follows the \texttt{unit-space} option.
+% \item The caution above applies to the new macro as well: write
+% \verb|\kip{}| before a bracket that is not an argument.
 % \end{itemize}
+%
 %
 % \section{Naming convention}
 % \changes{v1.3.0}{2026/11/16}{Added lower-case macro variants.}
