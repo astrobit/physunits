@@ -85,7 +85,7 @@
 %</driver>
 % \fi
 %
-% \CheckSum{2936}
+% \CheckSum{2946}
 %
 % \CharacterTable
 %  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
@@ -347,6 +347,7 @@
 % \subsection{Mass}
 % \begin{description}
 % \item[\texttt{gram}] Values: \texttt{g} ($\mathrm{g}$), \texttt{gm} ($\mathrm{gm}$). Default \texttt{g}; bare key \texttt{g}. Affects \cs{gram}.
+% \item[\texttt{poundmass}] Values: \texttt{lb} ($\mathrm{lb}$), \texttt{lbs} ($\mathrm{lbs}$). Default \texttt{lb}; bare key \texttt{lb}. Affects \cs{poundmass} and its synonyms \cs{lb} and \cs{lbs}.
 % \item[\texttt{amu}] Values: \texttt{u} ($\mathrm{u}$), \texttt{amu} ($\mathrm{amu}$), \texttt{Da} ($\mathrm{Da}$). Default \texttt{amu}; bare key \texttt{amu}. Affects \cs{dalton}.
 % \end{description}
 % \subsection{Energy, power, and energy flux}
@@ -430,11 +431,15 @@
 % \item \emph{Prefix-capable units} take all three arguments:\newline
 % \meta{unit macro}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline These are the
 % SI units and the units that are used with SI prefixes, such as the liter,
-% the electronvolt and the bit. The non-SI area and volume units (such as
-% \cs{acre}, \cs{gallon}, \cs{barrel} and \cs{cuft}) also take a prefix,
-% for the letter prefixes used with them in industry, which are given as
-% text: \verb|\cuft[MM]| gives $\cuft[MM]$ and \verb|\barrel[M]| gives
-% $\barrel[M]$.
+% the electronvolt and the bit. The non-SI area, volume, mass and force
+% units (such as \cs{acre}, \cs{gallon}, \cs{barrel}, \cs{cuft}, \cs{lb} and
+% \cs{lbf}) also take a prefix, for the letter prefixes used with them in
+% industry (such as M, MM, B and T), which are given as text:
+% \verb|\barrel[MM]| gives $\barrel[MM]$ and \verb|\lb[M]| gives $\lb[M]$.
+% The prefix is attached directly to the symbol. With a symbol of more than
+% one word, such as cu\nobreakspace ft, a space in the prefix argument may
+% read better: \verb|\cuft[M]| gives $\cuft[M]$, while \verb|\cuft[M\,]|
+% and \verb|\cuft[M\pThinSpace]| give $\cuft[M\pThinSpace]$.
 % \item \emph{Units without a prefix} take only the last two arguments:\newline
 % \meta{unit macro}\oarg{exponent}\oarg{separator}\newline These are most other
 % non-SI units, and units such as \cs{kg} whose symbol already contains a
@@ -829,32 +834,32 @@
 % \item \SpecialUsageIndex{\moonmass}\index{Mass>moonmass=\cs{moonmass}|usage}\SpecialUsageIndex{\massmoon}\index{Mass>massmoon=\cs{massmoon}|usage}\ignorespaces
 % \cs{moonmass}\oarg{exponent}\oarg{separator}\newline Moon (lunar) mass, $\moonmass[][]$. Synonym: \cs{massmoon}. Its subscript is set by the \texttt{moon-\allowbreak unit-\allowbreak subscript} option.
 % \item \SpecialUsageIndex{\carat}\SpecialUsageIndex{\ct}\index{Mass>carat=\cs{carat}|usage}\index{Mass>ct=\cs{ct}|usage}\ignorespaces
-% \cs{carat}\oarg{exponent}\oarg{separator}\newline carat, $\carat[][]$. Synonym: \cs{ct}.
+% \cs{carat}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline carat, $\carat[][][]$. Synonym: \cs{ct}.
 % \end{itemize}
 % \subsubsection{Imperial, US customary and historical units}
 % \begin{itemize}
 % \item \SpecialUsageIndex{\hyl}\index{Mass>hyl=\cs{hyl}|usage}\ignorespaces
-% \cs{hyl}\oarg{exponent}\oarg{separator}\newline hyl, $\hyl[][]$.
+% \cs{hyl}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline hyl, $\hyl[][][]$.
 % \item \SpecialUsageIndex{\slug}\index{Mass>slug=\cs{slug}|usage}\ignorespaces
-% \cs{slug}\oarg{exponent}\oarg{separator}\newline slug, $\slug[][]$.
+% \cs{slug}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline slug, $\slug[][][]$.
 % \item \SpecialUsageIndex{\TME}\index{Mass>TME=\cs{TME}|usage}\ignorespaces
-% \cs{TME}\oarg{exponent}\oarg{separator}\newline technische Masseneinheit, $\TME[][]$.
-% \item \SpecialUsageIndex{\poundmass}\SpecialUsageIndex{\lb}\index{Mass>poundmass=\cs{poundmass}|usage}\index{Mass>lb=\cs{lb}|usage}\ignorespaces
-% \cs{poundmass}\oarg{exponent}\oarg{separator}\newline pound (mass), $\poundmass[][]$. Synonym: \cs{lb}.
+% \cs{TME}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline technische Masseneinheit, $\TME[][][]$.
+% \item \SpecialUsageIndex{\poundmass}\SpecialUsageIndex{\lb}\index{Mass>poundmass=\cs{poundmass}|usage}\index{Mass>lb=\cs{lb}|usage}\SpecialUsageIndex{\lbs}\index{Mass>lbs=\cs{lbs}|usage}\ignorespaces
+% \cs{poundmass}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline pound (mass), $\poundmass[][][]$. Synonyms: \cs{lb}, \cs{lbs}. Its symbol is set by the \texttt{poundmass} option.
 % \item \SpecialUsageIndex{\grain}\index{Mass>grain=\cs{grain}|usage}\ignorespaces
-% \cs{grain}\oarg{exponent}\oarg{separator}\newline grain, $\grain[][]$.
+% \cs{grain}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline grain, $\grain[][][]$.
 % \item \SpecialUsageIndex{\hundredweight}\SpecialUsageIndex{\cwt}\index{Mass>hundredweight=\cs{hundredweight}|usage}\index{Mass>cwt=\cs{cwt}|usage}\ignorespaces
-% \cs{hundredweight}\oarg{exponent}\oarg{separator}\newline hundredweight, $\hundredweight[][]$. Synonym: \cs{cwt}.
+% \cs{hundredweight}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline hundredweight, $\hundredweight[][][]$. Synonym: \cs{cwt}.
 % \item \SpecialUsageIndex{\pennyweight}\SpecialUsageIndex{\dwt}\index{Mass>pennyweight=\cs{pennyweight}|usage}\index{Mass>dwt=\cs{dwt}|usage}\ignorespaces
-% \cs{pennyweight}\oarg{exponent}\oarg{separator}\newline pennyweight, $\pennyweight[][]$. Synonym: \cs{dwt}.
+% \cs{pennyweight}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline pennyweight, $\pennyweight[][][]$. Synonym: \cs{dwt}.
 % \item \SpecialUsageIndex{\troyounce}\index{Mass>troyounce=\cs{troyounce}|usage}\ignorespaces
-% \cs{troyounce}\oarg{exponent}\oarg{separator}\newline troy ounce, $\troyounce[][]$.
+% \cs{troyounce}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline troy ounce, $\troyounce[][][]$.
 % \item \SpecialUsageIndex{\troypound}\index{Mass>troypound=\cs{troypound}|usage}\ignorespaces
-% \cs{troypound}\oarg{exponent}\oarg{separator}\newline troy pound, $\troypound[][]$.
+% \cs{troypound}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline troy pound, $\troypound[][][]$.
 % \item \SpecialUsageIndex{\shortton}\index{Mass>shortton=\cs{shortton}|usage}\ignorespaces
-% \cs{shortton}\oarg{exponent}\oarg{separator}\newline short ton, $\shortton[][]$.
+% \cs{shortton}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline short ton, $\shortton[][][]$.
 % \item \SpecialUsageIndex{\longton}\index{Mass>longton=\cs{longton}|usage}\ignorespaces
-% \cs{longton}\oarg{exponent}\oarg{separator}\newline long ton, $\longton[][]$.
+% \cs{longton}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline long ton, $\longton[][][]$.
 % \end{itemize}
 % \subsection{Force}
 % \subsubsection{SI units}
@@ -878,9 +883,9 @@
 % \item \SpecialUsageIndex{\kgf}\index{Force>kgf=\cs{kgf}|usage}\ignorespaces
 % \cs{kgf}\oarg{exponent}\oarg{separator}\newline \cs{gramforce} with the kilo prefix, $\kgf[][]$.
 % \item \SpecialUsageIndex{\poundal}\index{Force>poundal=\cs{poundal}|usage}\ignorespaces
-% \cs{poundal}\oarg{exponent}\oarg{separator}\newline poundal, $\poundal[][]$.
+% \cs{poundal}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline poundal, $\poundal[][][]$.
 % \item \SpecialUsageIndex{\poundforce}\SpecialUsageIndex{\lbf}\index{Force>poundforce=\cs{poundforce}|usage}\index{Force>lbf=\cs{lbf}|usage}\ignorespaces
-% \cs{poundforce}\oarg{exponent}\oarg{separator}\newline pound-force, $\poundforce[][]$. Synonym: \cs{lbf}.
+% \cs{poundforce}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline pound-force, $\poundforce[][][]$. Synonym: \cs{lbf}.
 % \item \SpecialUsageIndex{\sthene}\SpecialUsageIndex{\Sthene}\index{Force>sthene=\cs{sthene}|usage}\index{Force>Sthene=\cs{Sthene}|usage}\ignorespaces
 % \cs{sthene}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline sthene, $\sthene[][][]$. Synonym: \cs{Sthene}.
 % \end{itemize}
@@ -1691,6 +1696,18 @@
     gram / unknown .code:n = { \__physunits_bad_value:nn {gram} {g~or~gm} } ,
     gram .default:n = {g},
     gram .initial:n = {g},
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\poundmass@unit}
+% \changes{v1.3.0}{2026/11/24}{Added the \texttt{poundmass} option.}
+% Key \texttt{poundmass}.
+%    \begin{macrocode}
+    poundmass .choice: ,
+    poundmass / lb .code:n = {\DeclareRobustCommand{\poundmass@unit}{lb}} ,
+    poundmass / lbs .code:n = {\DeclareRobustCommand{\poundmass@unit}{lbs}} ,
+    poundmass / unknown .code:n = { \__physunits_bad_value:nn {poundmass} {lb~or~lbs} } ,
+    poundmass .default:n = {lb},
+    poundmass .initial:n = {lb},
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\units@separator}
@@ -3207,79 +3224,81 @@
 % \begin{macro}{\carat,\ct}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{carat}, \cs{ct}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@carat{O{}O{\physunits@units@separator}}{\physunits@unit{ct}[][#1][#2]}
-\NewDocumentCommand\physunits@u@ct{O{}O{\physunits@units@separator}}{\physunits@u@carat[#1][#2]}
+\NewDocumentCommand\physunits@u@carat{O{}O{}O{\physunits@units@separator}}{\physunits@unit{ct}[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@ct{O{}O{}O{\physunits@units@separator}}{\physunits@u@carat[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \subsubsection{Imperial, US customary and historical units}
 % \begin{macro}{\hyl}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{hyl}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@hyl{O{}O{\physunits@units@separator}}{\physunits@unit{hyl}[][#1][#2]}
+\NewDocumentCommand\physunits@u@hyl{O{}O{}O{\physunits@units@separator}}{\physunits@unit{hyl}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\slug}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{slug}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@slug{O{}O{\physunits@units@separator}}{\physunits@unit{slug}[][#1][#2]}
+\NewDocumentCommand\physunits@u@slug{O{}O{}O{\physunits@units@separator}}{\physunits@unit{slug}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\TME}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{TME}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@TME{O{}O{\physunits@units@separator}}{\physunits@unit{TME}[][#1][#2]}
+\NewDocumentCommand\physunits@u@TME{O{}O{}O{\physunits@units@separator}}{\physunits@unit{TME}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
-% \begin{macro}{\poundmass,\lb}
+% \begin{macro}{\poundmass,\lb,\lbs}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{poundmass}.}
 % \changes{v1.3.0}{2026/11/24}{\cs{lb}: reimplemented with \cs{NewDocumentCommand}; added exponent and separator arguments.}
+% \changes{v1.3.0}{2026/11/24}{Added \cs{lbs}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@poundmass{O{}O{\physunits@units@separator}}{\physunits@unit{lb}[][#1][#2]}
-\NewDocumentCommand\physunits@u@lb{O{}O{\physunits@units@separator}}{\physunits@u@poundmass[#1][#2]}
+\NewDocumentCommand\physunits@u@poundmass{O{}O{}O{\physunits@units@separator}}{\physunits@unit{\poundmass@unit}[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@lb{O{}O{}O{\physunits@units@separator}}{\physunits@u@poundmass[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@lbs{O{}O{}O{\physunits@units@separator}}{\physunits@u@poundmass[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\grain}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{grain}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@grain{O{}O{\physunits@units@separator}}{\physunits@unit{gr}[][#1][#2]}
+\NewDocumentCommand\physunits@u@grain{O{}O{}O{\physunits@units@separator}}{\physunits@unit{gr}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\hundredweight,\cwt}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{hundredweight}, \cs{cwt}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@hundredweight{O{}O{\physunits@units@separator}}{\physunits@unit{cwt}[][#1][#2]}
-\NewDocumentCommand\physunits@u@cwt{O{}O{\physunits@units@separator}}{\physunits@u@hundredweight[#1][#2]}
+\NewDocumentCommand\physunits@u@hundredweight{O{}O{}O{\physunits@units@separator}}{\physunits@unit{cwt}[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@cwt{O{}O{}O{\physunits@units@separator}}{\physunits@u@hundredweight[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\pennyweight,\dwt}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{pennyweight}, \cs{dwt}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@pennyweight{O{}O{\physunits@units@separator}}{\physunits@unit{dwt}[][#1][#2]}
-\NewDocumentCommand\physunits@u@dwt{O{}O{\physunits@units@separator}}{\physunits@u@pennyweight[#1][#2]}
+\NewDocumentCommand\physunits@u@pennyweight{O{}O{}O{\physunits@units@separator}}{\physunits@unit{dwt}[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@dwt{O{}O{}O{\physunits@units@separator}}{\physunits@u@pennyweight[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\troyounce}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{troyounce}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@troyounce{O{}O{\physunits@units@separator}}{\physunits@unit{oz\nobreakspace t}[][#1][#2]}
+\NewDocumentCommand\physunits@u@troyounce{O{}O{}O{\physunits@units@separator}}{\physunits@unit{oz\nobreakspace t}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\troypound}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{troypound}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@troypound{O{}O{\physunits@units@separator}}{\physunits@unit{lb\nobreakspace t}[][#1][#2]}
+\NewDocumentCommand\physunits@u@troypound{O{}O{}O{\physunits@units@separator}}{\physunits@unit{lb\nobreakspace t}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\shortton}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{shortton}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@shortton{O{}O{\physunits@units@separator}}{\physunits@unit{short\nobreakspace ton}[][#1][#2]}
+\NewDocumentCommand\physunits@u@shortton{O{}O{}O{\physunits@units@separator}}{\physunits@unit{short\nobreakspace ton}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\longton}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{longton}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@longton{O{}O{\physunits@units@separator}}{\physunits@unit{long\nobreakspace ton}[][#1][#2]}
+\NewDocumentCommand\physunits@u@longton{O{}O{}O{\physunits@units@separator}}{\physunits@unit{long\nobreakspace ton}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \subsection{Force}
@@ -3331,15 +3350,15 @@
 % \begin{macro}{\poundal}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{poundal}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@poundal{O{}O{\physunits@units@separator}}{\physunits@unit{pdl}[][#1][#2]}
+\NewDocumentCommand\physunits@u@poundal{O{}O{}O{\physunits@units@separator}}{\physunits@unit{pdl}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\poundforce,\lbf}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{poundforce}.}
 % \changes{v1.3.0}{2026/11/24}{\cs{lbf}: reimplemented with \cs{NewDocumentCommand}; added exponent and separator arguments.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@poundforce{O{}O{\physunits@units@separator}}{\physunits@unit{lbf}[][#1][#2]}
-\NewDocumentCommand\physunits@u@lbf{O{}O{\physunits@units@separator}}{\physunits@u@poundforce[#1][#2]}
+\NewDocumentCommand\physunits@u@poundforce{O{}O{}O{\physunits@units@separator}}{\physunits@unit{lbf}[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@lbf{O{}O{}O{\physunits@units@separator}}{\physunits@u@poundforce[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\sthene,\Sthene}
@@ -4430,10 +4449,10 @@
 % Pound-force foot and pound-force inch.
 %    \begin{macrocode}
 \NewDocumentCommand\physunits@u@lbft{O{\physunits@units@separator}}{%
-    \ensuremath{\physunits@u@poundforce[][#1]\cdot\physunits@u@foot[][]}%
+    \ensuremath{\physunits@u@poundforce[][][#1]\cdot\physunits@u@foot[][]}%
 }
 \NewDocumentCommand\physunits@u@lbin{O{\physunits@units@separator}}{%
-    \ensuremath{\physunits@u@poundforce[][#1]\cdot\physunits@u@inch[][]}%
+    \ensuremath{\physunits@u@poundforce[][][#1]\cdot\physunits@u@inch[][]}%
 }
 %    \end{macrocode}
 % \end{macro}
@@ -4548,7 +4567,7 @@
     bbl, rundlet, tierces, tun, knots, Knots, kts, Gal, gacc, eotvos,
     Eotvos, gram, Gram, gm, kg, dalton, Dalton, Da, da, amu, tonne, Tonne,
     solarmass, jupitermass, earthmass, moonmass, carat, ct, hyl, slug, TME,
-    poundmass, lb, grain, hundredweight, cwt, pennyweight, dwt, troyounce,
+    poundmass, lb, lbs, grain, hundredweight, cwt, pennyweight, dwt, troyounce,
     troypound, shortton, longton, newton, Newton, N, dyne, Dyne, pond, kp,
     gramforce, kgf, poundal, poundforce, lbf, sthene, Sthene, joule, Joule,
     J, watt, Watt, electronvolt, electronVolt, ElectronVolt, eV, keV, MeV,

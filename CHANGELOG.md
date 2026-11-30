@@ -148,10 +148,17 @@ replaces the 3
 \hoppuston, \hogshead, \stuck, \barrel, \rundlet, \tierces, \tun and the
 square and cubic units) take a prefix, for industry prefixes given as text
 (e.g. \cuft[MM], \barrel[M])
+- The non-SI mass and force units (\carat, \hyl, \slug, \TME, \poundmass,
+\grain, \hundredweight, \pennyweight, \troyounce, \troypound, \shortton,
+\longton, \poundal and \poundforce, with their synonyms) take a prefix in the
+same way (e.g. \lb[MM])
+- Added \lbs as a synonym for \poundmass, and the poundmass option (lb or lbs;
+default lb), which sets the symbol of \poundmass, \lb and \lbs
 - The square and cubic units (\sqin to \cumi) also take an exponent; in the
 power forms (such as ft^3) it replaces the built-in power
 - Documentation: a table of what each LaTeX engine loads and uses; the
-prefix-capable and non-prefix units in the syntax section; the history of the
+prefix-capable and non-prefix units in the syntax section, including how to
+put a space after a text prefix (\cuft[M\,]); the history of the
 title-case and short forms; how the prefix of a combination unit applies only
 to the leading unit; the symbol, prefix, degree sign, exponent and separator
 of \punit, \punitDeg and \punitVar; and that an exponent written as an
