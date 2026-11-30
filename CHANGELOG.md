@@ -143,7 +143,11 @@ and deka replace the old amu-, space- and deka- options
 2022-06-01, l3keys2e is loaded to read the options); upgreek is no longer
 loaded
 - \micro is always an upright mu: sheared math italic mu under pdfLaTeX,
-\upmu under XeLaTeX and LuaLaTeX
+the upright text-font \textmu (TS1 encoding) in DVI mode (latex or
+dvilualatex), and \upmu under XeLaTeX and LuaLaTeX
+- LuaLaTeX in DVI mode (dvilualatex) uses the legacy math fonts, as
+pdfLaTeX does, instead of loading unicode-math, whose OpenType fonts do
+not work in DVI mode
 - Default symbol for \tnt is now "ton TNT" (was "ton of TNT")
 - \units@separator works as in v1.2: redefining it changes the space before
 (and within) every unit. The unit-space option sets it; whichever is done
@@ -176,6 +180,11 @@ typo fixes
 - makefile: xelatex runs with -interaction=nonstopmode -halt-on-error; clean
 also removes the .hd file; the install checks use $(MAKE); installcheck now
 reports the copy of physunits.sty that LaTeX will actually use
+- makefile: uses latexmk to build the documentation when it is installed,
+and otherwise runs XeLaTeX and makeindex directly (make LATEXMK= forces the
+direct build); clean also removes the latexmk files (.fls, .fdb_latexmk, .xdv)
+- makefile and readmes: the direct build now runs XeLaTeX twice before
+makeindex, so the index page numbers are correct (they were one page off)
 - makefile: the tarball and zip now depend on physunits.ins, and the zip is
 recreated rather than updated
 - README.md: corrected the list of files in the distributables and the steps

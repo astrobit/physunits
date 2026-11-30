@@ -83,7 +83,7 @@
 %</driver>
 % \fi
 %
-% \CheckSum{2689}
+% \CheckSum{2708}
 %
 % \CharacterTable
 %  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
@@ -130,7 +130,7 @@
 % \DoNotIndex{\str_case:nnF,\tl_if_blank:nF,\cs_new:Npn,\ExplSyntaxOn,\ExplSyntaxOff}
 % \DoNotIndex{\nobreakspace,\mbox,\hskip,\wd,\llap,\usebox,\sbox,\newsavebox}
 % \DoNotIndex{\pdfsave,\pdfrestore,\pdfsetmatrix,\rotatebox,\AtBeginDocument}
-% \DoNotIndex{\@ifpackageloaded,\ifPDFTeX,\ifpdf,\newif,\mkern,\circ,\cdot}
+% \DoNotIndex{\@ifpackageloaded,\ifPDFTeX,\ifpdf,\ifLuaTeX,\UseTextSymbol,\textmu,\text,\normalfont,\newif,\mkern,\circ,\cdot}
 % \DoNotIndex{\AddToHook,\DeclareDocumentCommand,\Uchar,\symup,\Omega,\mu,\upmu,\mho,\ell,\odot,\oplus,\acute,\mathring,\o}
 % \DoNotIndex{\tl,\str,\cs,\_}
 % \DoNotIndex{\SetKeys,\DeclareKeys,\DeclareUnknownKeyHandler,\ProcessKeyOptions,\ProcessKeysOptions,\IfFormatAtLeastTF}
@@ -174,8 +174,9 @@
 % has \cs{NewDocumentCommand}, hooks and expl3 built in. It loads
 % \textsf{iftex} and \textsf{graphicx}. With a format older than 2022-06-01,
 % which does not have \cs{ProcessKeyOptions}, it also loads \textsf{l3keys2e}
-% to read the package options. With Xe\TeX\ or Lua\TeX\ it also loads
-% \textsf{unicode-math}. If \textsf{amssymb} or \textsf{unicode-math} is
+% to read the package options. With Xe\TeX, or Lua\TeX\ in PDF mode, it also
+% loads \textsf{unicode-math}; in DVI mode (\texttt{latex} or
+% \texttt{dvilualatex}) it loads \textsf{amstext} for the micro sign. If \textsf{amssymb} or \textsf{unicode-math} is
 % loaded, the mho units use the font's $\mho$ glyph; otherwise they use a
 % rotated $\Omega$.
 %
@@ -433,7 +434,10 @@
 % The prefix macros can be used as the \meta{prefix} argument or on their own.
 % Under pdf\TeX\ the micro sign is an upright $\mu$ made by shearing the math
 % italic one with a horizontal shear of $-0.25$, which cancels the slant of
-% Computer Modern math italic (this needs pdf\TeX\ in PDF mode); with Xe\TeX\ and Lua\TeX\ it is \cs{upmu}.
+% Computer Modern math italic (this needs pdf\TeX\ in PDF mode). In DVI mode
+% (\texttt{latex} or \texttt{dvilualatex}) it is the upright text-font micro
+% sign, \cs{textmu}, from the TS1 encoding. With Xe\TeX\ and with Lua\TeX\ in
+% PDF mode it is \cs{upmu}.
 %
 % \begin{center}
 % \begin{tabular}{llll}
@@ -1212,17 +1216,35 @@
 %    \end{macrocode}
 % \subsection{Required packages}
 % \textsf{graphicx} provides \cs{rotatebox} for the mho fallback.
-% \textsf{unicode-math} provides \cs{upmu} and \cs{mho} with Xe\TeX\ and Lua\TeX.
-% \begin{macro}{\if@combineSlash}
-% The switch for the \texttt{combined-slash} option.
+% \textsf{unicode-math} provides \cs{upmu} and \cs{mho} with Xe\TeX\ and Lua\TeX\ in PDF mode.
+% \begin{macro}{\ifphysunits@legacy}
+% \changes{v1.3.0}{2026/11/24}{Added. Lua\TeX\ in DVI mode now uses the legacy math fonts, like pdf\TeX, instead of \textsf{unicode-math}.}
+% The switch \cs{ifphysunits@legacy} is true when the legacy (non-Unicode)
+% math fonts are used: with pdf\TeX, in PDF or DVI mode, and with Lua\TeX\ in
+% DVI mode, where the OpenType fonts that \textsf{unicode-math} needs cannot
+% be used. Otherwise (Xe\TeX, and Lua\TeX\ in PDF mode) \textsf{unicode-math}
+% is loaded. In DVI mode \textsf{amstext} is loaded for the micro sign.
 %    \begin{macrocode}
 \RequirePackage{iftex}
 \RequirePackage{graphicx}
- \ifPDFTeX
- \else
-   \RequirePackage{unicode-math}
- \fi
- 
+\newif\ifphysunits@legacy
+\ifPDFTeX
+  \physunits@legacytrue
+\else
+  \ifLuaTeX
+    \ifpdf\else\physunits@legacytrue\fi
+  \fi
+\fi
+\ifphysunits@legacy
+  \ifpdf\else\RequirePackage{amstext}\fi
+\else
+  \RequirePackage{unicode-math}
+\fi
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\if@combineSlash}
+% The switch for the \texttt{combined-slash} option.
+%    \begin{macrocode}
 \newif\if@combineSlash
 \newif\ifphysunits@astroRoman
 %    \end{macrocode}
@@ -1942,7 +1964,7 @@
 % the text font's precomposed \AA\ (U+00C5), because \cs{mathring} places the
 % ring badly there.
 %    \begin{macrocode}
-\ifPDFTeX
+\ifphysunits@legacy
   \DeclareRobustCommand{\physunits@ell}{\ell}
   \DeclareRobustCommand{\ohm@unit}{\Omega}
   \DeclareRobustCommand{\physunits@angstrom}{\mathring{A}}
@@ -2026,9 +2048,21 @@
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\micro@unit}
-% The micro sign: sheared italic $\mu$ under pdf\TeX\ in PDF mode, plain $\mu$ in DVI mode, \cs{upmu} otherwise.
+% \changes{v1.3.0}{2026/11/24}{In DVI mode (pdf\TeX\ or Lua\TeX) the micro sign is the upright text-font \cs{textmu} from the TS1 encoding instead of the italic $\mu$.}
+% The micro sign: sheared italic $\mu$ under pdf\TeX\ in PDF mode; in DVI
+% mode (pdf\TeX\ or Lua\TeX), the upright \cs{textmu} from the TS1 encoding
+% of the document's roman font, set with \cs{text} so that it scales in
+% subscripts and superscripts; \cs{upmu} otherwise.
 %    \begin{macrocode}
-\ifPDFTeX\ifpdf\DeclareRobustCommand{\micro@unit}{\physunits@slantbox{\ensuremath{\mu}}}\else\DeclareRobustCommand{\micro@unit}{\mu}\fi\else\DeclareRobustCommand{\micro@unit}{\upmu}\fi
+\ifphysunits@legacy
+  \ifpdf
+    \DeclareRobustCommand{\micro@unit}{\physunits@slantbox{\ensuremath{\mu}}}
+  \else
+    \DeclareRobustCommand{\micro@unit}{\text{\normalfont\UseTextSymbol{TS1}\textmu}}
+  \fi
+\else
+  \DeclareRobustCommand{\micro@unit}{\upmu}
+\fi
 %    \end{macrocode}
 % \end{macro}
 %

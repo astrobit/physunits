@@ -25,10 +25,12 @@ version 2006/05/20 or later.
 - A LaTeX format dated 2020-10-01 or later
 - `l3keys2e` (only with a format older than 2022-06-01)
 - `iftex` and `graphicx`
-- `unicode-math` (only with XeLaTeX or LuaLaTeX)
+- `unicode-math` (only with XeLaTeX, or LuaLaTeX in PDF mode)
+- `amstext` (only in DVI mode, with `latex` or `dvilualatex`)
 
 # Build Dependencies
 - A LaTeX distribution with `pdflatex` or `xelatex` and `makeindex`
+- `latexmk` (optional). If it is installed, the makefile uses it to run XeLaTeX and makeindex only as often as needed; otherwise it runs them directly.
 - The `amssymb` and `hyperref` packages
 
 # Files
@@ -43,16 +45,16 @@ version 2006/05/20 or later.
 
 # Building the Package
 ## Linux / Mac using make and xelatex
-1. `make`
+1. `make` (uses `latexmk` if it is installed; `make LATEXMK=` builds without it)
 
 ## Otherwise
 1. Run `latex` on `physunits.ins` to create the `.sty` file, e.g. `latex physunits.ins`.
 1. The following steps apply only if you want the documentation (recommended).
   1. Run `pdflatex` or `xelatex` on `physunits.dtx` to create the `.pdf` file, e.g. `xelatex physunits.dtx`.
+  1. Run `pdflatex` or `xelatex` on `physunits.dtx` again so the page numbers are final, e.g. `xelatex physunits.dtx`.
   1. Run `makeindex` to create the index, e.g. `makeindex -s gind.ist -o physunits.ind physunits.idx`.
   1. Run `makeindex` to create the change log, e.g. `makeindex -s gglo.ist -o physunits.gls physunits.glo`.
-  1. Run `pdflatex` or `xelatex` on `physunits.dtx` again to add the index and change log, e.g. `xelatex physunits.dtx`.
-  1. Run `pdflatex` or `xelatex` on `physunits.dtx` once more to resolve the labels, e.g. `xelatex physunits.dtx`.
+  1. Run `pdflatex` or `xelatex` on `physunits.dtx` once more to add the index and change log, e.g. `xelatex physunits.dtx`.
 
 Instructions that may help on Windows can be found at [this post on StackExchange](https://tex.stackexchange.com/questions/369921/loading-packages-with-ins-and-dtx-files).
 

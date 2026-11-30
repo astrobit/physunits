@@ -2,6 +2,12 @@ pkgname=$(patsubst %.ins,%,$(wildcard *.ins))
 TEXMFLOCAL = $(shell kpsewhich -var-value TEXMFLOCAL)
 TEXMFDIST = $(shell kpsewhich -var-value TEXMFDIST)
 LATEXFLAGS = -interaction=nonstopmode -halt-on-error
+LATEXMK := $(shell command -v latexmk 2>/dev/null)
+# latexmk settings: index style (gind.ist) and change history (.glo -> .gls, gglo.ist)
+LATEXMKRC = -e '$$makeindex = q/makeindex -s gind.ist %O -o %D %S/' \
+	-e 'add_cus_dep(q/glo/, q/gls/, 0, q/makeglo/)' \
+	-e 'sub makeglo { return system(qq/makeindex -s gglo.ist -o "$$_[0].gls" "$$_[0].glo"/) }' \
+	-e 'push @generated_exts, qw(glo gls hd)'
 
 .PHONY: all clean localinstall localuninstall localinstallcheck distinstall distuninstall distinstallcheck installcheck
 
@@ -14,12 +20,20 @@ all: $(pkgname).pdf
 %.sty: %.dtx %.ins
 	latex $(pkgname).ins
 	
+# Use latexmk if it is installed; otherwise run XeLaTeX and makeindex directly
+# (two passes so the page numbers are final before the index is made).
+# To force the direct rule, run: make LATEXMK=
 %.pdf: %.sty
+ifneq (,$(LATEXMK))
+	$(LATEXMK) -xelatex $(LATEXFLAGS) $(LATEXMKRC) $(pkgname).dtx
+	touch $@
+else
+	xelatex $(LATEXFLAGS) $(pkgname).dtx
 	xelatex $(LATEXFLAGS) $(pkgname).dtx
 	makeindex -s gind.ist -o $(pkgname).ind $(pkgname).idx
 	makeindex -s gglo.ist -o $(pkgname).gls $(pkgname).glo
 	xelatex $(LATEXFLAGS) $(pkgname).dtx
-	xelatex $(LATEXFLAGS) $(pkgname).dtx
+endif
 
 clean:
 	-rm *.pdf
@@ -37,6 +51,9 @@ clean:
 	-rm *.ind
 	-rm *.glo
 	-rm *.hd
+	-rm *.fls
+	-rm *.fdb_latexmk
+	-rm *.xdv
 	-rm $(pkgname).zip
 	-rm $(pkgname).tar
 	-rm $(pkgname).tar.gz

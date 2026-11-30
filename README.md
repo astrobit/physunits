@@ -25,10 +25,12 @@ version 2006/05/20 or later.
 - A LaTeX format dated 2020-10-01 or later
 - `l3keys2e` (only with a format older than 2022-06-01)
 - `iftex` and `graphicx`
-- `unicode-math` (only with XeLaTeX or LuaLaTeX)
+- `unicode-math` (only with XeLaTeX, or LuaLaTeX in PDF mode)
+- `amstext` (only in DVI mode, with `latex` or `dvilualatex`)
 
 # Build Dependencies
 - A LaTeX distribution with `xelatex` and `makeindex`. The makefile assumes you have TeX Live.
+- `latexmk` (optional). If it is installed, the makefile uses it to run XeLaTeX and makeindex only as often as needed; otherwise it runs them directly.
 - The `amssymb` and `hyperref` packages
 - GNU `make`
 
@@ -63,16 +65,16 @@ Each distributable file contains the following:
 ```
 ## Building
 ### Linux / Mac
-1. `make` to generate the package
+1. `make` to generate the package. It uses `latexmk` if it is installed; `make LATEXMK=` builds without it.
 ### Windows or if make doesn't work
 
 Instructions that may help on Windows can be found at [this post on StackExchange](https://tex.stackexchange.com/questions/369921/loading-packages-with-ins-and-dtx-files).
 1. Run `latex` on `physunits.ins`
 1. Run `pdflatex` or `xelatex` on `physunits.dtx`
+1. Run `pdflatex` or `xelatex` on `physunits.dtx` again so the page numbers are final
 1. Run `makeindex -s gind.ist -o physunits.ind physunits.idx`
 1. Run `makeindex -s gglo.ist -o physunits.gls physunits.glo`
 1. Run `pdflatex` or `xelatex` on `physunits.dtx` to add the index and change log
-1. Run `pdflatex` or `xelatex` on `physunits.dtx` again to get the right links and labels
 
 ## Creating distributions
 
