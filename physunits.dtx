@@ -22,7 +22,7 @@
 %<package>\NeedsTeXFormat{LaTeX2e}[2020/10/01]
 %<package>\ProvidesPackage{physunits}
 %<*package>
-    [2026/11/24 v1.3.0 Physical units package]
+    [2026/11/30 v1.3.0 Physical units package]
 %</package>
 %<*driver>
 \documentclass{ltxdoc}
@@ -83,7 +83,7 @@
 %</driver>
 % \fi
 %
-% \CheckSum{2719}
+% \CheckSum{2769}
 %
 % \CharacterTable
 %  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
@@ -138,6 +138,10 @@
 % \title{The \textsf{physunits} package\thanks{This document corresponds to
 %   \textsf{physunits}~\fileversion, dated \filedate.}}
 % \author{Brian W. Mulligan \\ \texttt{b.w.mulligan@txstate.edu}}
+% \def\PUdocdate#1/#2/#3\relax{\ifcase\number#2\or January\or February\or
+%   March\or April\or May\or June\or July\or August\or September\or
+%   October\or November\or December\fi\ \number#3, #1}
+% \date{\expandafter\PUdocdate\filedate\relax}
 %
 % \maketitle
 %
@@ -279,6 +283,9 @@
 %   keep working. It is a shortcut for listing these commands in the
 %   \texttt{disable} option (Section~\ref{sec:compat}), and like that option it
 %   only works when the package is loaded.
+% \item[\texttt{earth-unit-subscript}] Values: \texttt{symbol} ($M_{\oplus}$), \texttt{E} ($M_{\mathrm{E}}$), \texttt{Earth} ($M_{\mathrm{Earth}}$). Default \texttt{symbol}; bare key \texttt{symbol}. Affects \cs{earthmass} and \cs{earthradius}.
+% \item[\texttt{solar-unit-subscript}] Values: \texttt{symbol} ($M_{\odot}$), \texttt{S} ($M_{\mathrm{S}}$), \texttt{Sun} ($M_{\mathrm{Sun}}$). Default \texttt{symbol}; bare key \texttt{symbol}. Affects \cs{solarmass}, \cs{solarradius} and \cs{solarluminosity}.
+% \item[\texttt{moon-unit-subscript}] Values: \texttt{symbol} ($M_{\mbox{\scriptsize\usefont{U}{wasy}{m}{n}\char36}}$), \texttt{L} ($M_{\mathrm{L}}$), \texttt{Lunar} ($M_{\mathrm{Lunar}}$), \texttt{Moon} ($M_{\mathrm{Moon}}$). Default \texttt{L}; bare key \texttt{L}. Affects \cs{moonmass} and \cs{moonradius}. The symbol is \cs{leftmoon} from the \textsf{wasysym} package, which must be loaded (before or after physunits); without it a warning is given and L is used.
 % \end{description}
 % \subsection{Area}
 % \begin{description}
@@ -547,13 +554,13 @@
 % \item \SpecialUsageIndex{\lightyear}\SpecialUsageIndex{\ly}\index{Length>lightyear=\cs{lightyear}|usage}\index{Length>ly=\cs{ly}|usage}\ignorespaces
 % \cs{lightyear}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline light-year, $\lightyear[][][]$. Synonym: \cs{ly}.
 % \item \SpecialUsageIndex{\solarradius}\index{Length>solarradius=\cs{solarradius}|usage}\SpecialUsageIndex{\radiussolar}\index{Length>radiussolar=\cs{radiussolar}|usage}\ignorespaces
-% \cs{solarradius}\oarg{exponent}\oarg{separator}\newline solar radius, $\solarradius[][]$. Synonym: \cs{radiussolar}.
+% \cs{solarradius}\oarg{exponent}\oarg{separator}\newline solar radius, $\solarradius[][]$. Synonym: \cs{radiussolar}. Its subscript is set by the \texttt{solar-\allowbreak unit-\allowbreak subscript} option.
 % \item \SpecialUsageIndex{\jupiterradius}\index{Length>jupiterradius=\cs{jupiterradius}|usage}\SpecialUsageIndex{\radiusjupiter}\index{Length>radiusjupiter=\cs{radiusjupiter}|usage}\ignorespaces
 % \cs{jupiterradius}\oarg{exponent}\oarg{separator}\newline Jupiter radius, $\jupiterradius[][]$. Synonym: \cs{radiusjupiter}.
 % \item \SpecialUsageIndex{\earthradius}\index{Length>earthradius=\cs{earthradius}|usage}\SpecialUsageIndex{\radiusearth}\index{Length>radiusearth=\cs{radiusearth}|usage}\ignorespaces
-% \cs{earthradius}\oarg{exponent}\oarg{separator}\newline Earth radius, $\earthradius[][]$. Synonym: \cs{radiusearth}.
+% \cs{earthradius}\oarg{exponent}\oarg{separator}\newline Earth radius, $\earthradius[][]$. Synonym: \cs{radiusearth}. Its subscript is set by the \texttt{earth-\allowbreak unit-\allowbreak subscript} option.
 % \item \SpecialUsageIndex{\moonradius}\index{Length>moonradius=\cs{moonradius}|usage}\SpecialUsageIndex{\radiusmoon}\index{Length>radiusmoon=\cs{radiusmoon}|usage}\ignorespaces
-% \cs{moonradius}\oarg{exponent}\oarg{separator}\newline Moon (lunar) radius, $\moonradius[][]$. Synonym: \cs{radiusmoon}.
+% \cs{moonradius}\oarg{exponent}\oarg{separator}\newline Moon (lunar) radius, $\moonradius[][]$. Synonym: \cs{radiusmoon}. Its subscript is set by the \texttt{moon-\allowbreak unit-\allowbreak subscript} option.
 % \item \SpecialUsageIndex{\nauticalmile}\SpecialUsageIndex{\nmile}\index{Length>nauticalmile=\cs{nauticalmile}|usage}\index{Length>nmile=\cs{nmile}|usage}\ignorespaces
 % \cs{nauticalmile}\oarg{exponent}\oarg{separator}\newline nautical mile, $\nauticalmile[][]$. Synonym: \cs{nmile}.
 % \item \SpecialUsageIndex{\angstrom}\SpecialUsageIndex{\Angstrom}\index{Length>angstrom=\cs{angstrom}|usage}\index{Length>Angstrom=\cs{Angstrom}|usage}\ignorespaces
@@ -726,13 +733,13 @@
 % \item \SpecialUsageIndex{\tonne}\SpecialUsageIndex{\Tonne}\index{Mass>tonne=\cs{tonne}|usage}\index{Mass>Tonne=\cs{Tonne}|usage}\ignorespaces
 % \cs{tonne}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline tonne, $\tonne[][][]$. Synonym: \cs{Tonne}.
 % \item \SpecialUsageIndex{\solarmass}\index{Mass>solarmass=\cs{solarmass}|usage}\SpecialUsageIndex{\masssolar}\index{Mass>masssolar=\cs{masssolar}|usage}\ignorespaces
-% \cs{solarmass}\oarg{exponent}\oarg{separator}\newline solar mass, $\solarmass[][]$. Synonym: \cs{masssolar}.
+% \cs{solarmass}\oarg{exponent}\oarg{separator}\newline solar mass, $\solarmass[][]$. Synonym: \cs{masssolar}. Its subscript is set by the \texttt{solar-\allowbreak unit-\allowbreak subscript} option.
 % \item \SpecialUsageIndex{\jupitermass}\index{Mass>jupitermass=\cs{jupitermass}|usage}\SpecialUsageIndex{\massjupiter}\index{Mass>massjupiter=\cs{massjupiter}|usage}\ignorespaces
 % \cs{jupitermass}\oarg{exponent}\oarg{separator}\newline Jupiter mass, $\jupitermass[][]$. Synonym: \cs{massjupiter}.
 % \item \SpecialUsageIndex{\earthmass}\index{Mass>earthmass=\cs{earthmass}|usage}\SpecialUsageIndex{\massearth}\index{Mass>massearth=\cs{massearth}|usage}\ignorespaces
-% \cs{earthmass}\oarg{exponent}\oarg{separator}\newline Earth mass, $\earthmass[][]$. Synonym: \cs{massearth}.
+% \cs{earthmass}\oarg{exponent}\oarg{separator}\newline Earth mass, $\earthmass[][]$. Synonym: \cs{massearth}. Its subscript is set by the \texttt{earth-\allowbreak unit-\allowbreak subscript} option.
 % \item \SpecialUsageIndex{\moonmass}\index{Mass>moonmass=\cs{moonmass}|usage}\SpecialUsageIndex{\massmoon}\index{Mass>massmoon=\cs{massmoon}|usage}\ignorespaces
-% \cs{moonmass}\oarg{exponent}\oarg{separator}\newline Moon (lunar) mass, $\moonmass[][]$. Synonym: \cs{massmoon}.
+% \cs{moonmass}\oarg{exponent}\oarg{separator}\newline Moon (lunar) mass, $\moonmass[][]$. Synonym: \cs{massmoon}. Its subscript is set by the \texttt{moon-\allowbreak unit-\allowbreak subscript} option.
 % \item \SpecialUsageIndex{\carat}\SpecialUsageIndex{\ct}\index{Mass>carat=\cs{carat}|usage}\index{Mass>ct=\cs{ct}|usage}\ignorespaces
 % \cs{carat}\oarg{exponent}\oarg{separator}\newline carat, $\carat[][]$. Synonym: \cs{ct}.
 % \end{itemize}
@@ -818,7 +825,7 @@
 % \item \SpecialUsageIndex{\solarfluxunit}\SpecialUsageIndex{\sfu}\index{Energy, power, and energy flux>solarfluxunit=\cs{solarfluxunit}|usage}\index{Energy, power, and energy flux>sfu=\cs{sfu}|usage}\ignorespaces
 % \cs{solarfluxunit}\oarg{exponent}\oarg{separator}\newline solar flux unit, $\solarfluxunit[][]$. Synonym: \cs{sfu}.
 % \item \SpecialUsageIndex{\solarluminosity}\index{Energy, power, and energy flux>solarluminosity=\cs{solarluminosity}|usage}\SpecialUsageIndex{\luminositysolar}\index{Energy, power, and energy flux>luminositysolar=\cs{luminositysolar}|usage}\ignorespaces
-% \cs{solarluminosity}\oarg{exponent}\oarg{separator}\newline solar luminosity, $\solarluminosity[][]$. Synonym: \cs{luminositysolar}. The \texttt{disable-astro-mass-radii} option leaves it undefined.
+% \cs{solarluminosity}\oarg{exponent}\oarg{separator}\newline solar luminosity, $\solarluminosity[][]$. Synonym: \cs{luminositysolar}. Its subscript is set by the \texttt{solar-\allowbreak unit-\allowbreak subscript} option. The \texttt{disable-astro-mass-radii} option leaves it undefined.
 % \end{itemize}
 % \subsubsection{Imperial, US customary and historical units}
 % \begin{itemize}
@@ -1397,6 +1404,36 @@
       } ,
     astro-units-roman .default:n = {true} ,
 %    \end{macrocode}
+% \begin{macro}{\physunits@earth@sub,\physunits@solar@sub,\physunits@moon@sub}
+% \changes{v1.3.0}{2026/11/24}{Added the \texttt{earth-unit-subscript}, \texttt{solar-unit-subscript} and \texttt{moon-unit-subscript} options.}
+% Keys \texttt{earth-unit-subscript}, \texttt{solar-unit-subscript} and
+% \texttt{moon-unit-subscript}: each defines the subscript used by the
+% astronomical masses, radii and luminosity of that body.
+%    \begin{macrocode}
+    earth-unit-subscript .choice: ,
+    earth-unit-subscript / symbol .code:n = {\DeclareRobustCommand{\physunits@earth@sub}{\oplus}} ,
+    earth-unit-subscript / E .code:n = {\DeclareRobustCommand{\physunits@earth@sub}{\mathrm{E}}} ,
+    earth-unit-subscript / Earth .code:n = {\DeclareRobustCommand{\physunits@earth@sub}{\mathrm{Earth}}} ,
+    earth-unit-subscript / unknown .code:n = { \__physunits_bad_value:nn {earth-unit-subscript} {symbol,~E,~or~Earth} } ,
+    earth-unit-subscript .default:n = {symbol},
+    earth-unit-subscript .initial:n = {symbol},
+    solar-unit-subscript .choice: ,
+    solar-unit-subscript / symbol .code:n = {\DeclareRobustCommand{\physunits@solar@sub}{\odot}} ,
+    solar-unit-subscript / S .code:n = {\DeclareRobustCommand{\physunits@solar@sub}{\mathrm{S}}} ,
+    solar-unit-subscript / Sun .code:n = {\DeclareRobustCommand{\physunits@solar@sub}{\mathrm{Sun}}} ,
+    solar-unit-subscript / unknown .code:n = { \__physunits_bad_value:nn {solar-unit-subscript} {symbol,~S,~or~Sun} } ,
+    solar-unit-subscript .default:n = {symbol},
+    solar-unit-subscript .initial:n = {symbol},
+    moon-unit-subscript .choice: ,
+    moon-unit-subscript / symbol .code:n = {\DeclareRobustCommand{\physunits@moon@sub}{\physunits@leftmoon}} ,
+    moon-unit-subscript / L .code:n = {\DeclareRobustCommand{\physunits@moon@sub}{\mathrm{L}}} ,
+    moon-unit-subscript / Lunar .code:n = {\DeclareRobustCommand{\physunits@moon@sub}{\mathrm{Lunar}}} ,
+    moon-unit-subscript / Moon .code:n = {\DeclareRobustCommand{\physunits@moon@sub}{\mathrm{Moon}}} ,
+    moon-unit-subscript / unknown .code:n = { \__physunits_bad_value:nn {moon-unit-subscript} {symbol,~L,~Lunar,~or~Moon} } ,
+    moon-unit-subscript .default:n = {L},
+    moon-unit-subscript .initial:n = {L},
+%    \end{macrocode}
+% \end{macro}
 % \begin{macro}{\basepair}
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{basepair} option.}
 % Key \texttt{basepair}. With \texttt{mixed}, \cs{basepair} prints bp
@@ -1982,6 +2019,32 @@
 \NewDocumentCommand\physunits@astro{m}{\ifphysunits@astroRoman\mathrm{#1}\else#1\fi}
 %    \end{macrocode}
 % \end{macro}
+% \begin{macro}{\physunits@leftmoon}
+% \changes{v1.3.0}{2026/11/24}{Added \cs{physunits@leftmoon} for the \texttt{symbol} value of \texttt{moon-unit-subscript}.}
+% The \cs{leftmoon} glyph of \textsf{wasysym}, taken from its math symbol font
+% (\cs{symwasy}) so that it has the size of a subscript; \textsf{wasysym}'s own
+% \cs{leftmoon} is a text-size box. If \textsf{wasysym} is not loaded, a
+% warning is given once and L is used. The test is made when the unit is
+% used, so \textsf{wasysym} can be loaded before or after physunits.
+%    \begin{macrocode}
+\msg_new:nnn { physunits } { no-wasysym }
+  { The~moon~symbol~needs~the~wasysym~package;~using~L~instead. }
+\bool_new:N \g__physunits_moon_warned_bool
+\DeclareRobustCommand{\physunits@leftmoon}
+  {
+    \cs_if_exist:NTF \symwasy
+      { \mathchar \numexpr \symwasy * 256 + 36 \relax }
+      {
+        \bool_if:NF \g__physunits_moon_warned_bool
+          {
+            \msg_warning:nn { physunits } { no-wasysym }
+            \bool_gset_true:N \g__physunits_moon_warned_bool
+          }
+        \mathrm{L}
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
 % \begin{macro}{\physunits@permille}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{physunits@permille}.}
 % The per mille sign, taken from the text font.
@@ -2369,8 +2432,9 @@
 % \changes{v1.3.0}{2026/11/24}{Added \cs{solarradius}.}
 % \changes{v1.3.0}{2026/11/24}{\cs{solarradius}: not defined with the \texttt{disable-astro-mass-radii} option (now done by the publishing step).}
 % \changes{v1.3.0}{2026/11/24}{\cs{solarradius}: letter set in roman with the \texttt{astro-units-roman} option.}
+% \changes{v1.3.0}{2026/11/24}{\cs{solarradius}: subscript set by the \texttt{solar-unit-subscript} option.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@solarradius{O{}O{\physunits@units@separator}}{\physunits@variableUnit{\physunits@astro{R}_{\odot}}[][#1][#2]}
+\NewDocumentCommand\physunits@u@solarradius{O{}O{\physunits@units@separator}}{\physunits@variableUnit{\physunits@astro{R}_{\physunits@solar@sub}}[][#1][#2]}
 \NewDocumentCommand\physunits@u@radiussolar{O{}O{\physunits@units@separator}}{\physunits@u@solarradius[#1][#2]}
 %    \end{macrocode}
 % \end{macro}
@@ -2389,8 +2453,9 @@
 % \changes{v1.3.0}{2026/11/24}{Added \cs{earthradius}.}
 % \changes{v1.3.0}{2026/11/24}{\cs{earthradius}: not defined with the \texttt{disable-astro-mass-radii} option (now done by the publishing step).}
 % \changes{v1.3.0}{2026/11/24}{\cs{earthradius}: letter set in roman with the \texttt{astro-units-roman} option.}
+% \changes{v1.3.0}{2026/11/24}{\cs{earthradius}: subscript set by the \texttt{earth-unit-subscript} option.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@earthradius{O{}O{\physunits@units@separator}}{\physunits@variableUnit{\physunits@astro{R}_{\oplus}}[][#1][#2]}
+\NewDocumentCommand\physunits@u@earthradius{O{}O{\physunits@units@separator}}{\physunits@variableUnit{\physunits@astro{R}_{\physunits@earth@sub}}[][#1][#2]}
 \NewDocumentCommand\physunits@u@radiusearth{O{}O{\physunits@units@separator}}{\physunits@u@earthradius[#1][#2]}
 %    \end{macrocode}
 % \end{macro}
@@ -2399,8 +2464,9 @@
 % \changes{v1.3.0}{2026/11/24}{Added \cs{moonradius}.}
 % \changes{v1.3.0}{2026/11/24}{\cs{moonradius}: not defined with the \texttt{disable-astro-mass-radii} option (now done by the publishing step).}
 % \changes{v1.3.0}{2026/11/24}{\cs{moonradius}: letter set in roman with the \texttt{astro-units-roman} option.}
+% \changes{v1.3.0}{2026/11/24}{\cs{moonradius}: subscript set by the \texttt{moon-unit-subscript} option.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@moonradius{O{}O{\physunits@units@separator}}{\physunits@variableUnit{\physunits@astro{R}_{\mathrm{L}}}[][#1][#2]}
+\NewDocumentCommand\physunits@u@moonradius{O{}O{\physunits@units@separator}}{\physunits@variableUnit{\physunits@astro{R}_{\physunits@moon@sub}}[][#1][#2]}
 \NewDocumentCommand\physunits@u@radiusmoon{O{}O{\physunits@units@separator}}{\physunits@u@moonradius[#1][#2]}
 %    \end{macrocode}
 % \end{macro}
@@ -2838,8 +2904,9 @@
 % \changes{v1.3.0}{2026/11/24}{Added \cs{solarmass}.}
 % \changes{v1.3.0}{2026/11/24}{\cs{solarmass}: not defined with the \texttt{disable-astro-mass-radii} option (now done by the publishing step).}
 % \changes{v1.3.0}{2026/11/24}{\cs{solarmass}: letter set in roman with the \texttt{astro-units-roman} option.}
+% \changes{v1.3.0}{2026/11/24}{\cs{solarmass}: subscript set by the \texttt{solar-unit-subscript} option.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@solarmass{O{}O{\physunits@units@separator}}{\physunits@variableUnit{\physunits@astro{M}_{\odot}}[][#1][#2]}
+\NewDocumentCommand\physunits@u@solarmass{O{}O{\physunits@units@separator}}{\physunits@variableUnit{\physunits@astro{M}_{\physunits@solar@sub}}[][#1][#2]}
 \NewDocumentCommand\physunits@u@masssolar{O{}O{\physunits@units@separator}}{\physunits@u@solarmass[#1][#2]}
 %    \end{macrocode}
 % \end{macro}
@@ -2858,8 +2925,9 @@
 % \changes{v1.3.0}{2026/11/24}{Added \cs{earthmass}.}
 % \changes{v1.3.0}{2026/11/24}{\cs{earthmass}: not defined with the \texttt{disable-astro-mass-radii} option (now done by the publishing step).}
 % \changes{v1.3.0}{2026/11/24}{\cs{earthmass}: letter set in roman with the \texttt{astro-units-roman} option.}
+% \changes{v1.3.0}{2026/11/24}{\cs{earthmass}: subscript set by the \texttt{earth-unit-subscript} option.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@earthmass{O{}O{\physunits@units@separator}}{\physunits@variableUnit{\physunits@astro{M}_{\oplus}}[][#1][#2]}
+\NewDocumentCommand\physunits@u@earthmass{O{}O{\physunits@units@separator}}{\physunits@variableUnit{\physunits@astro{M}_{\physunits@earth@sub}}[][#1][#2]}
 \NewDocumentCommand\physunits@u@massearth{O{}O{\physunits@units@separator}}{\physunits@u@earthmass[#1][#2]}
 %    \end{macrocode}
 % \end{macro}
@@ -2868,8 +2936,9 @@
 % \changes{v1.3.0}{2026/11/24}{Added \cs{moonmass}.}
 % \changes{v1.3.0}{2026/11/24}{\cs{moonmass}: not defined with the \texttt{disable-astro-mass-radii} option (now done by the publishing step).}
 % \changes{v1.3.0}{2026/11/24}{\cs{moonmass}: letter set in roman with the \texttt{astro-units-roman} option.}
+% \changes{v1.3.0}{2026/11/24}{\cs{moonmass}: subscript set by the \texttt{moon-unit-subscript} option.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@moonmass{O{}O{\physunits@units@separator}}{\physunits@variableUnit{\physunits@astro{M}_{\mathrm{L}}}[][#1][#2]}
+\NewDocumentCommand\physunits@u@moonmass{O{}O{\physunits@units@separator}}{\physunits@variableUnit{\physunits@astro{M}_{\physunits@moon@sub}}[][#1][#2]}
 \NewDocumentCommand\physunits@u@massmoon{O{}O{\physunits@units@separator}}{\physunits@u@moonmass[#1][#2]}
 %    \end{macrocode}
 % \end{macro}
@@ -3106,8 +3175,9 @@
 % \begin{macro}{\solarluminosity,\luminositysolar}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{luminositysolar}.}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{solarluminosity}.}
+% \changes{v1.3.0}{2026/11/24}{\cs{solarluminosity}: subscript set by the \texttt{solar-unit-subscript} option.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@solarluminosity{O{}O{\physunits@units@separator}}{\physunits@variableUnit{\physunits@astro{L}_{\odot}}[][#1][#2]}
+\NewDocumentCommand\physunits@u@solarluminosity{O{}O{\physunits@units@separator}}{\physunits@variableUnit{\physunits@astro{L}_{\physunits@solar@sub}}[][#1][#2]}
 \NewDocumentCommand\physunits@u@luminositysolar{O{}O{\physunits@units@separator}}{\physunits@u@solarluminosity[#1][#2]}
 %    \end{macrocode}
 % \end{macro}

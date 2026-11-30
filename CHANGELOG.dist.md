@@ -65,7 +65,7 @@ spelling for backward compatability.
 - Added centigrade macro. 
 ### Changes
 - Fixed some versioning comments
-## [1.3.0] - 2026/11/24
+## [1.3.0] - 2026/11/30
 ### Added
 - Added section for volume
 - Added macros for liter (liter and l)
@@ -132,6 +132,12 @@ disabled command still work
 synonyms of the astronomical units; disable-astro-mass-radii covers them too
 - Added the astro-units-roman option, which sets the letter of the
 astronomical masses, radii and solar luminosity in roman (as MNRAS requires)
+- Added the earth-unit-subscript (symbol, E or Earth; default symbol),
+solar-unit-subscript (symbol, S or Sun; default symbol) and
+moon-unit-subscript (symbol, L, Lunar or Moon; default L) options, which
+set the subscript of the Earth, solar and lunar masses, radii and the solar
+luminosity. The moon symbol is \leftmoon from wasysym, which must be
+loaded; without it a warning is given and L is used
 ### Changed
 - All unit macros reimplemented with \NewDocumentCommand; each takes
 optional prefix, exponent and separator arguments, in that order. Units that
