@@ -135,6 +135,25 @@ disabled command still work
 - Added \cupunit (with a cup option: c., C., or cup) and \KLOC (synonym of
 \kloc), and \loc and \LOC (line of code), whose prefix can be any text, e.g.
 \loc[K] for KLOC or \loc[\mega] for MLOC
+- Added \revolution (rev), with synonym \rev
+- Added \standardcubicmeter, \actualcubicmeter and \normalcubicmeter (with
+metre synonyms) and the cubic-meter-symbol option (m3 for Sm^3, Am^3, Nm^3;
+CM for SCM, ACM, NCM); they take a prefix, and in the m3 form an exponent
+replaces the 3
+- Added the cf, Scf and Acf values of the cuft option
+- The non-SI area and volume units (\acre, the gallons, \quart, \pint,
+\fluidounce, \tablespoon, \teaspoon, \cupunit, \teu, \feu, \hoppus,
+\hoppuston, \hogshead, \stuck, \barrel, \rundlet, \tierces, \tun and the
+square and cubic units) take a prefix, for industry prefixes given as text
+(e.g. \cuft[MM], \barrel[M])
+- The square and cubic units (\sqin to \cumi) also take an exponent; in the
+power forms (such as ft^3) it replaces the built-in power
+- Documentation: a table of what each LaTeX engine loads and uses; the
+prefix-capable and non-prefix units in the syntax section; the history of the
+title-case and short forms; how the prefix of a combination unit applies only
+to the leading unit; the symbol, prefix, degree sign, exponent and separator
+of \punit, \punitDeg and \punitVar; and that an exponent written as an
+expression (such as 1+0) is printed as written
 - Added the gallon option (gal, imp-gal or US-gal; default gal), which sets
 the symbol of \gallon and \gal
 - Added \masssolar, \massjupiter, \massearth, \massmoon, \radiussolar,

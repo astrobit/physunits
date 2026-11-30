@@ -102,7 +102,7 @@
   \TestOption{moon-unit-subscript}{{symbol}{L}{Lunar}{Moon}}{{\moonmass}{\moonradius}}%
   \TestOption{acre}{{ac}{acre}}{{\acre}}%
   \TestOption{sqin}{{sqin}{in2}}{{\sqin}}%
-  \TestOption{sqft}{{sqft}{ft2}}{{\sqft}}%
+  \TestOption{sqft}{{sqft}{ft2}}{{\sqft}{\sqft[k]}{\sqft[][-2]}}%
   \TestOption{sqyd}{{sqyd}{yd2}}{{\sqyd}}%
   \TestOption{sqmi}{{sqmi}{mi2}}{{\sqmi}}%
   \TestOption{liter}{{l}{L}{ell}}{{\liter}{\litre}{\liter[\milli]}{\molar}}%
@@ -112,9 +112,10 @@
   \TestOption{cup}{{c}{C}{cup}}{{\cupunit}}%
   \TestOption{gallon}{{gal}{imp-gal}{US-gal}}{{\gallon}{\gal}{\imperialgallon}{\USgallon}}%
   \TestOption{cuin}{{cuin}{in3}}{{\cuin}}%
-  \TestOption{cuft}{{cuft}{ft3}}{{\cuft}}%
+  \TestOption{cuft}{{cuft}{ft3}{cf}{Scf}{Acf}}{{\cuft}{\cuft[M]}{\cuft[][-1]}{\cuft[MM][-3]}}%
   \TestOption{cuyd}{{cuyd}{yd3}}{{\cuyd}}%
   \TestOption{cumi}{{cumi}{mi3}}{{\cumi}}%
+  \TestOption{cubic-meter-symbol}{{m3}{CM}}{{\standardcubicmeter}{\actualcubicmeter[M]}{\normalcubicmeter[][-1]}{\normalcubicmetre[MM][-3]}}%
   \TestOption{hoppus}{{hft}{cube}{hcuft}}{{\hoppus}}%
   \TestOption{tmcft}{{tmcft}{TMC}{tmc}}{{\tmcft}}%
   \TestOption{teu}{{teu}{TEU}}{{\teu}}%
@@ -198,7 +199,8 @@
 % A cell that shows code rather than a result (for column headings).
 \cs_new_protected:Npn \putest_head_cell:n #1
   { \hbox_to_wd:nn { \l_putest_cell_dim } { #1 \hss } }
-% A heading cell showing code as typed, which may break after a ] or a }.
+% A heading cell showing code as typed, which may break after a ] or a },
+% or between a command name and a [.
 \tl_new:N \l_putest_head_tl
 \cs_new_protected:Npn \putest_head_code:n #1
   {
@@ -206,6 +208,7 @@
     % drop the space that \tl_to_str:n puts after a command name
     \regex_replace_all:nnN { (\\[A-Za-z]+) \s } { \1 } \l_putest_head_tl
     \regex_replace_all:nnN { [\]\}] } { \0 \c{allowbreak} } \l_putest_head_tl
+    \regex_replace_all:nnN { ([A-Za-z]) \[ } { \1 \c{allowbreak} [ } \l_putest_head_tl
     \parbox [b] { \l_putest_cell_dim }
       { \raggedright \ttfamily \l_putest_head_tl }
   }
@@ -391,9 +394,10 @@
   {
     \par \addvspace { 1ex }
     \group_begin:
-    \footnotesize \bfseries
-    \putest_labels:nn { \texttt{#1} } { }
-    \tl_map_inline:nn {#3} { \putest_head_cell:n { \putest_code:n {##1} } }
+    \footnotesize
+    \putest_labels:nn { \bfseries \texttt{#1} } { }
+    \scriptsize
+    \tl_map_inline:nn {#3} { \putest_head_code:n {##1} }
     \par
     \group_end:
     \nopagebreak

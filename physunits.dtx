@@ -66,6 +66,8 @@
     \def\pfill{}\def\hdpindex##1##2{}%
     \expandafter\def\expandafter\GlossaryParms\expandafter{\GlossaryParms
       \rightskip\z@ plus 1fil\parfillskip\z@ plus 1fil\relax}%
+    % Start a new page unless a good part of the page is left.
+    \par\vskip\z@\@plus.25\textheight\penalty-200\vskip\z@\@plus-.25\textheight
     \PrintChanges\endgroup}
   \long\def\MaybeStop#1{%
     \gdef\Finale{\egroup #1\check@checksum}%
@@ -83,7 +85,7 @@
 %</driver>
 % \fi
 %
-% \CheckSum{2880}
+% \CheckSum{2936}
 %
 % \CharacterTable
 %  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
@@ -151,7 +153,8 @@
 % \section{Introduction}
 %
 % This package provides short macros for a wide range of physical units: the
-% SI base and derived units, all of the SI prefixes, cgs and Gaussian units,
+% SI base and derived units, all of the SI prefixes and some historical
+% prefixes, cgs and Gaussian units,
 % astronomical units, and many imperial, US customary and historical units.
 % Each unit macro enforces math mode and sets the unit in upright (roman)
 % type, preceded by a small space that separates it from the number, so
@@ -184,6 +187,31 @@
 % loaded, the mho units use the font's $\mho$ glyph; otherwise they use a
 % rotated $\Omega$.
 %
+% The table summarizes what is loaded and how the engine-dependent symbols are
+% made for each way of running \LaTeX. All of them also load \textsf{iftex}
+% and \textsf{graphicx}, and \textsf{l3keys2e} with a format older than
+% 2022-06-01.
+% \begin{center}
+% \small
+% \begin{tabular}{@{}lllll@{}}
+% \hline
+% Command & Output & Also loads & Math fonts & Micro sign \\
+% \hline
+% \texttt{pdflatex}    & PDF & ---                    & legacy (\TeX\ math fonts) & sheared math $\mu$ \\
+% \texttt{latex}       & DVI & \textsf{amstext}       & legacy                    & text \cs{textmu} (TS1) \\
+% \texttt{xelatex}     & PDF & \textsf{unicode-math}  & OpenType (Unicode)        & \cs{upmu} \\
+% \texttt{lualatex}    & PDF & \textsf{unicode-math}  & OpenType (Unicode)        & \cs{upmu} \\
+% \texttt{dvilualatex} & DVI & \textsf{amstext}       & legacy                    & text \cs{textmu} (TS1) \\
+% \hline
+% \end{tabular}
+% \end{center}
+% With the legacy fonts the angstrom is $\mathring{A}$ and R\'e (\cs{reaumur})
+% uses \cs{acute}; with \textsf{unicode-math} they use the precomposed
+% characters \AA\ and \'e. The rotated-$\Omega$ mho (when neither
+% \textsf{amssymb} nor \textsf{unicode-math} is loaded) is made with
+% \textsf{graphicx}, which in DVI mode needs a driver that supports rotation,
+% such as \texttt{dvips} or \texttt{dvipdfmx}.
+%
 % Typesetting this documentation also needs \textsf{amssymb} and
 % \textsf{hyperref}.
 %
@@ -210,7 +238,7 @@
 % command can be disabled, converted the option handling to expl3 keys, and
 % merged the new commands into the .dtx file used to generate the package.
 % It also wrote much of the documentation (the unit descriptions, index
-% entries and change log), revised the readme files, changelogs and makefiles,
+% entries and change log), revised the readme files, changelogs and makefiles, wrote the test document,
 % and helped research the license of the shear code taken from Stack
 % Exchange. The author reviewed all AI-generated code and text, made the
 % design decisions, and is responsible for the content of the package.
@@ -307,9 +335,10 @@
 % \item[\texttt{cup}] Values: \texttt{c} ($\mathrm{c.}$), \texttt{C} ($\mathrm{C.}$), \texttt{cup} ($\mathrm{cup}$). Default \texttt{c}; bare key \texttt{c}. Affects \cs{cupunit}.
 % \item[\texttt{gallon}] Values: \texttt{gal} ($\mathrm{gal}$), \texttt{imp-gal} ($\mathrm{imp\nobreakspace gal}$), \texttt{US-gal} ($\mathrm{US\nobreakspace gal}$). Default \texttt{gal}; bare key \texttt{gal}. Affects \cs{gallon} and its synonym \cs{gal}; \cs{imperialgallon} and \cs{USgallon} always show their own symbols.
 % \item[\texttt{cuin}] Values: \texttt{cuin} ($\mathrm{cu\nobreakspace in}$), \texttt{in3} ($\mathrm{in}^{3}$). Default \texttt{cuin}; bare key \texttt{cuin}. Affects \cs{cuin}.
-% \item[\texttt{cuft}] Values: \texttt{cuft} ($\mathrm{cu\nobreakspace ft}$), \texttt{ft3} ($\mathrm{ft}^{3}$). Default \texttt{cuft}; bare key \texttt{cuft}. Affects \cs{cuft}.
+% \item[\texttt{cuft}] Values: \texttt{cuft} ($\mathrm{cu\nobreakspace ft}$), \texttt{ft3} ($\mathrm{ft}^{3}$), \texttt{cf} ($\mathrm{cf}$), \texttt{Scf} ($\mathrm{Scf}$, standard cubic foot), \texttt{Acf} ($\mathrm{Acf}$, actual cubic foot). Default \texttt{cuft}; bare key \texttt{cuft}. Affects \cs{cuft}.
 % \item[\texttt{cuyd}] Values: \texttt{cuyd} ($\mathrm{cu\nobreakspace yd}$), \texttt{yd3} ($\mathrm{yd}^{3}$). Default \texttt{cuyd}; bare key \texttt{cuyd}. Affects \cs{cuyd}.
 % \item[\texttt{cumi}] Values: \texttt{cumi} ($\mathrm{cu\nobreakspace mi}$), \texttt{mi3} ($\mathrm{mi}^{3}$). Default \texttt{cumi}; bare key \texttt{cumi}. Affects \cs{cumi}.
+% \item[\texttt{cubic-meter-symbol}] Values: \texttt{m3} ($\mathrm{Sm}^{3}$, $\mathrm{Am}^{3}$, $\mathrm{Nm}^{3}$), \texttt{CM} ($\mathrm{SCM}$, $\mathrm{ACM}$, $\mathrm{NCM}$). Default \texttt{m3}; bare key \texttt{m3}. Affects \cs{standardcubicmeter}, \cs{actualcubicmeter} and \cs{normalcubicmeter}.
 % \item[\texttt{hoppus}] Values: \texttt{hft} ($\mathrm{h\nobreakspace ft}$), \texttt{cube} ($\mathrm{hoppus\nobreakspace cube}$), \texttt{hcuft} ($\mathrm{h\nobreakspace cu\nobreakspace ft}$). Default \texttt{hft}; bare key \texttt{hft}. Affects \cs{hoppus}.
 % \item[\texttt{tmcft}] Values: \texttt{tmcft} ($\mathrm{tmc\nobreakspace ft}$), \texttt{TMC} ($\mathrm{TMC}$), \texttt{tmc} ($\mathrm{tmc}$). Default \texttt{tmcft}; bare key \texttt{tmcft}. Affects \cs{tmcft}.
 % \item[\texttt{teu}] Values: \texttt{teu} ($\mathrm{teu}$), \texttt{TEU} ($\mathrm{TEU}$). Default \texttt{teu}; bare key \texttt{teu}. Affects \cs{teu}.
@@ -381,7 +410,9 @@
 % 3\meter[\kilo][0]); the \texttt{hide-exponent-one} and
 % \texttt{hide-exponent-zero} options turn this off, and the
 % \texttt{exponent-decimal-comma} option sets whether a comma counts as a
-% decimal comma. The \meta{separator} replaces the space before the unit; an empty
+% decimal comma. Only an exponent written as a number is recognized: an
+% expression that equals 1 or 0, such as \texttt{1+0}, \texttt{0+1} or
+% \texttt{2-2}, is printed as written. The \meta{separator} replaces the space before the unit; an empty
 % separator removes it. For example:
 % \begin{center}
 % \begin{tabular}{ll}
@@ -393,10 +424,25 @@
 % \end{tabular}
 % \end{center}
 %
-% Units that are not used with SI prefixes (most non-SI units, and units such
-% as \cs{kg} whose symbol already contains a prefix) take only the last two
-% arguments: \meta{unit macro}\oarg{exponent}\oarg{separator}. Each entry in
-% Section~\ref{sec:units} shows which form applies.
+% The units fall into groups by the arguments they take, and each entry in
+% Section~\ref{sec:units} shows which form applies:
+% \begin{itemize}
+% \item \emph{Prefix-capable units} take all three arguments:\newline
+% \meta{unit macro}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline These are the
+% SI units and the units that are used with SI prefixes, such as the liter,
+% the electronvolt and the bit. The non-SI area and volume units (such as
+% \cs{acre}, \cs{gallon}, \cs{barrel} and \cs{cuft}) also take a prefix,
+% for the letter prefixes used with them in industry, which are given as
+% text: \verb|\cuft[MM]| gives $\cuft[MM]$ and \verb|\barrel[M]| gives
+% $\barrel[M]$.
+% \item \emph{Units without a prefix} take only the last two arguments:\newline
+% \meta{unit macro}\oarg{exponent}\oarg{separator}\newline These are most other
+% non-SI units, and units such as \cs{kg} whose symbol already contains a
+% prefix.
+% \item The \emph{combination units} (Section~\ref{sec:combination}) take a
+% \oarg{separator}, and some also a \oarg{prefix} for the leading unit; they
+% take no exponent.
+% \end{itemize}
 %
 % \textbf{Caution:} because the arguments are optional and come after the
 % macro, a unit directly followed by a bracket treats that bracket as an
@@ -420,6 +466,18 @@
 % symbols such as $M_\odot$). For example, \verb|123\punitVar{M_\odot}| gives
 % 123\punitVar{M_\odot}.
 % \end{itemize}
+% In all three, the \meta{symbol} can be any material that is valid in math
+% mode, including subscripts, superscripts and other math expressions, e.g.\
+% \verb|\punit{m_e c^2}| gives \punit{m_e c^2}. With \cs{punit} and
+% \cs{punitDeg} it is set in math roman (\cs{mathrm}), so letters are upright;
+% with \cs{punitVar} it is set as ordinary math, so letters are italic unless
+% you change them. The \meta{prefix} is always set in roman. With
+% \cs{punitDeg}, the space before the degree sign follows the
+% \texttt{degree-space} option, as for \cs{celsius}. The \meta{exponent} and
+% \meta{separator} work as for every other unit: the default space is set by
+% the \texttt{unit-space} option, and the \texttt{hide-exponent-one},
+% \texttt{hide-exponent-zero} and \texttt{exponent-decimal-comma} options
+% apply.
 %
 % The spaces selected by the \texttt{unit-space} option; each can also be
 % given as a \meta{separator}:
@@ -440,12 +498,22 @@
 %
 % \section{Naming convention}
 % \changes{v1.3.0}{2026/11/16}{Added lower-case macro variants.}
+% \changes{v1.3.0}{2026/11/24}{Explained the title-case and short forms.}
 %
 % Each unit has a macro named after the unit in lower case, e.g.\
-% \cs{coulomb}, and usually a title-case synonym, e.g.\ \cs{Coulomb}. Many
-% also have a short form matching the symbol, such as \cs{m}, \cs{s} and \cs{N}. Where the natural name clashes with an existing
-% command, a different name is used; these cases are noted with each unit.
-% Before v1.3.0 only the title-case and symbol forms existed.
+% \cs{coulomb}. Before v1.3.0 the units were provided only in title case,
+% e.g.\ \cs{Coulomb}, and as symbol forms; those title-case macros are kept
+% as synonyms. Most units added in v1.3.0 have no title-case form, unless the
+% unit is named after a person (e.g.\ \cs{Rydberg}, \cs{Einstein}) or its
+% symbol is written in mixed case (e.g.\ \cs{Btu}).
+%
+% Many units also have a short form matching the symbol, such as \cs{m},
+% \cs{s} and \cs{N}. Not every unit has one: many of the semi-SI, non-SI and
+% historical units have no single-letter or symbol macro, because the letter is
+% already used by \LaTeX\ or by another unit, or would be ambiguous (for
+% example, there is no \cs{D} for the diopter or the debye). Where the natural
+% name of a unit clashes with an existing command, a different name is used;
+% these cases are noted with each unit.
 %
 % \section{Prefixes}\label{sec:prefixmacros}
 % \changes{v1.3.0}{2026/07/16}{Added SI prefix macros and the prefix macro section.}
@@ -497,6 +565,8 @@
 % \cs{arcsecond}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline arcsecond, $\arcsecond[][][]$.
 % \item \SpecialUsageIndex{\arcminute}\index{Angles>arcminute=\cs{arcminute}|usage}\ignorespaces
 % \cs{arcminute}\oarg{exponent}\oarg{separator}\newline arcminute, $\arcminute[][]$. Its symbol is set by the \texttt{arcmin} option.
+% \item \SpecialUsageIndex{\revolution}\SpecialUsageIndex{\rev}\index{Angles>revolution=\cs{revolution}|usage}\index{Angles>rev=\cs{rev}|usage}\ignorespaces
+% \cs{revolution}\oarg{exponent}\oarg{separator}\newline revolution (one full turn, $2\pi$~rad), $\revolution[][]$. Synonym: \cs{rev}.
 % \end{itemize}
 % \subsection{Amount of substance}
 % \subsubsection{SI units}
@@ -649,15 +719,15 @@
 % \subsubsection{Imperial, US customary and historical units}
 % \begin{itemize}
 % \item \SpecialUsageIndex{\acre}\index{Area>acre=\cs{acre}|usage}\ignorespaces
-% \cs{acre}\oarg{exponent}\oarg{separator}\newline acre, $\acre[][]$. Its symbol is set by the \texttt{acre} option.
+% \cs{acre}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline acre, $\acre[][][]$. Its symbol is set by the \texttt{acre} option.
 % \item \SpecialUsageIndex{\sqin}\index{Area>sqin=\cs{sqin}|usage}\ignorespaces
-% \cs{sqin}\oarg{separator}\newline square inch, $\sqin[]$. Its form is set by the \texttt{sqin} option.
+% \cs{sqin}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline square inch, $\sqin[][][]$. Its form is set by the \texttt{sqin} option. In the power form (in$^2$) an \meta{exponent} replaces the 2.
 % \item \SpecialUsageIndex{\sqft}\index{Area>sqft=\cs{sqft}|usage}\ignorespaces
-% \cs{sqft}\oarg{separator}\newline square foot, $\sqft[]$. Its form is set by the \texttt{sqft} option.
+% \cs{sqft}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline square foot, $\sqft[][][]$. Its form is set by the \texttt{sqft} option. In the power form (ft$^2$) an \meta{exponent} replaces the 2.
 % \item \SpecialUsageIndex{\sqyd}\index{Area>sqyd=\cs{sqyd}|usage}\ignorespaces
-% \cs{sqyd}\oarg{separator}\newline square yard, $\sqyd[]$. Its form is set by the \texttt{sqyd} option.
+% \cs{sqyd}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline square yard, $\sqyd[][][]$. Its form is set by the \texttt{sqyd} option. In the power form (yd$^2$) an \meta{exponent} replaces the 2.
 % \item \SpecialUsageIndex{\sqmi}\index{Area>sqmi=\cs{sqmi}|usage}\ignorespaces
-% \cs{sqmi}\oarg{separator}\newline square mile, $\sqmi[]$. Its form is set by the \texttt{sqmi} option.
+% \cs{sqmi}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline square mile, $\sqmi[][][]$. Its form is set by the \texttt{sqmi} option. In the power form (mi$^2$) an \meta{exponent} replaces the 2.
 % \end{itemize}
 % \subsection{Volume}
 % \subsubsection{cgs and semi-SI units}
@@ -666,57 +736,63 @@
 % \cs{liter}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline liter, $\liter[][][]$. Synonym: \cs{litre}. Its symbol is set by the \texttt{liter} option. There are no \cs{l} or \cs{L} macros, because both are existing text commands.
 % \item \SpecialUsageIndex{\stere}\index{Volume>stere=\cs{stere}|usage}\ignorespaces
 % \cs{stere}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline stere, $\stere[][][]$.
+% \item \SpecialUsageIndex{\standardcubicmeter}\SpecialUsageIndex{\standardcubicmetre}\index{Volume>standardcubicmeter=\cs{standardcubicmeter}|usage}\index{Volume>standardcubicmetre=\cs{standardcubicmetre}|usage}\ignorespaces
+% \cs{standardcubicmeter}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline standard cubic meter (gas volume at standard conditions), $\standardcubicmeter[][][]$. Synonym: \cs{standardcubicmetre}. Its symbol is set by the \texttt{cubic-meter-symbol} option. In the Sm$^3$ form an \meta{exponent} replaces the 3. Industry prefixes are given as text, e.g.\ \verb|\standardcubicmeter[M]| gives $\standardcubicmeter[M]$ (million standard cubic meters).
+% \item \SpecialUsageIndex{\actualcubicmeter}\SpecialUsageIndex{\actualcubicmetre}\index{Volume>actualcubicmeter=\cs{actualcubicmeter}|usage}\index{Volume>actualcubicmetre=\cs{actualcubicmetre}|usage}\ignorespaces
+% \cs{actualcubicmeter}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline actual cubic meter (gas volume at operating conditions), $\actualcubicmeter[][][]$. Synonym: \cs{actualcubicmetre}. Its symbol is set by the \texttt{cubic-meter-symbol} option. In the Am$^3$ form an \meta{exponent} replaces the 3.
+% \item \SpecialUsageIndex{\normalcubicmeter}\SpecialUsageIndex{\normalcubicmetre}\index{Volume>normalcubicmeter=\cs{normalcubicmeter}|usage}\index{Volume>normalcubicmetre=\cs{normalcubicmetre}|usage}\ignorespaces
+% \cs{normalcubicmeter}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline normal cubic meter (gas volume at normal conditions), $\normalcubicmeter[][][]$. Synonym: \cs{normalcubicmetre}. Its symbol is set by the \texttt{cubic-meter-symbol} option. In the Nm$^3$ form an \meta{exponent} replaces the 3. Not to be confused with \cs{Nm}, the newton meter.
 % \end{itemize}
 % \subsubsection{Imperial, US customary and historical units}
 % \begin{itemize}
 % \item \SpecialUsageIndex{\gallon}\index{Volume>gallon=\cs{gallon}|usage}\SpecialUsageIndex{\gal}\index{Volume>gal=\cs{gal}|usage}\ignorespaces
-% \cs{gallon}\oarg{exponent}\oarg{separator}\newline gallon, $\gallon[][]$. Synonym: \cs{gal}. Its symbol is set by the \texttt{gallon} option.
+% \cs{gallon}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline gallon, $\gallon[][][]$. Synonym: \cs{gal}. Its symbol is set by the \texttt{gallon} option.
 % \item \SpecialUsageIndex{\imperialgallon}\index{Volume>imperialgallon=\cs{imperialgallon}|usage}\SpecialUsageIndex{\impgal}\index{Volume>impgal=\cs{impgal}|usage}\ignorespaces
-% \cs{imperialgallon}\oarg{exponent}\oarg{separator}\newline imperial gallon, $\imperialgallon[][]$. Synonym: \cs{impgal}.
+% \cs{imperialgallon}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline imperial gallon, $\imperialgallon[][][]$. Synonym: \cs{impgal}.
 % \item \SpecialUsageIndex{\USgallon}\index{Volume>USgallon=\cs{USgallon}|usage}\SpecialUsageIndex{\usgal}\index{Volume>usgal=\cs{usgal}|usage}\ignorespaces
-% \cs{USgallon}\oarg{exponent}\oarg{separator}\newline US gallon, $\USgallon[][]$. Synonym: \cs{usgal}.
+% \cs{USgallon}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline US gallon, $\USgallon[][][]$. Synonym: \cs{usgal}.
 % \item \SpecialUsageIndex{\quart}\index{Volume>quart=\cs{quart}|usage}\ignorespaces
-% \cs{quart}\oarg{exponent}\oarg{separator}\newline quart, $\quart[][]$.
+% \cs{quart}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline quart, $\quart[][][]$.
 % \item \SpecialUsageIndex{\pint}\index{Volume>pint=\cs{pint}|usage}\ignorespaces
-% \cs{pint}\oarg{exponent}\oarg{separator}\newline pint, $\pint[][]$. Its symbol is set by the \texttt{pint} option.
+% \cs{pint}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline pint, $\pint[][][]$. Its symbol is set by the \texttt{pint} option.
 % \item \SpecialUsageIndex{\fluidounce}\index{Volume>fluidounce=\cs{fluidounce}|usage}\SpecialUsageIndex{\floz}\index{Volume>floz=\cs{floz}|usage}\ignorespaces
-% \cs{fluidounce}\oarg{exponent}\oarg{separator}\newline fluid ounce, $\fluidounce[][]$. Synonym: \cs{floz}. Its symbol is set by the \texttt{fluid-ounce} option.
+% \cs{fluidounce}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline fluid ounce, $\fluidounce[][][]$. Synonym: \cs{floz}. Its symbol is set by the \texttt{fluid-ounce} option.
 % \item \SpecialUsageIndex{\tablespoon}\SpecialUsageIndex{\tbsp}\index{Volume>tablespoon=\cs{tablespoon}|usage}\index{Volume>tbsp=\cs{tbsp}|usage}\ignorespaces
-% \cs{tablespoon}\oarg{exponent}\oarg{separator}\newline tablespoon, $\tablespoon[][]$. Synonym: \cs{tbsp}. Its symbol is set by the \texttt{tablespoon} option.
+% \cs{tablespoon}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline tablespoon, $\tablespoon[][][]$. Synonym: \cs{tbsp}. Its symbol is set by the \texttt{tablespoon} option.
 % \item \SpecialUsageIndex{\teaspoon}\SpecialUsageIndex{\tsp}\index{Volume>teaspoon=\cs{teaspoon}|usage}\index{Volume>tsp=\cs{tsp}|usage}\ignorespaces
-% \cs{teaspoon}\oarg{exponent}\oarg{separator}\newline teaspoon, $\teaspoon[][]$. Synonym: \cs{tsp}.
+% \cs{teaspoon}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline teaspoon, $\teaspoon[][][]$. Synonym: \cs{tsp}.
 % \item \SpecialUsageIndex{\cupunit}\index{Volume>cupunit=\cs{cupunit}|usage}\ignorespaces
-% \cs{cupunit}\oarg{exponent}\oarg{separator}\newline cup, $\cupunit[][]$. Its symbol is set by the \texttt{cup} option. Named \cs{cupunit} because \cs{cup} is the set-union symbol.
+% \cs{cupunit}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline cup, $\cupunit[][][]$. Its symbol is set by the \texttt{cup} option. Named \cs{cupunit} because \cs{cup} is the set-union symbol.
 % \item \SpecialUsageIndex{\teu}\index{Volume>teu=\cs{teu}|usage}\ignorespaces
-% \cs{teu}\oarg{exponent}\oarg{separator}\newline twenty-foot equivalent unit, $\teu[][]$. Its symbol is set by the \texttt{teu} option.
+% \cs{teu}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline twenty-foot equivalent unit, $\teu[][][]$. Its symbol is set by the \texttt{teu} option.
 % \item \SpecialUsageIndex{\feu}\index{Volume>feu=\cs{feu}|usage}\ignorespaces
-% \cs{feu}\oarg{exponent}\oarg{separator}\newline forty-foot equivalent unit, $\feu[][]$. Its symbol is set by the \texttt{feu} option.
+% \cs{feu}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline forty-foot equivalent unit, $\feu[][][]$. Its symbol is set by the \texttt{feu} option.
 % \item \SpecialUsageIndex{\hoppus}\index{Volume>hoppus=\cs{hoppus}|usage}\SpecialUsageIndex{\hft}\index{Volume>hft=\cs{hft}|usage}\ignorespaces
-% \cs{hoppus}\oarg{exponent}\oarg{separator}\newline hoppus foot, $\hoppus[][]$. Synonym: \cs{hft}. Its symbol is set by the \texttt{hoppus} option.
+% \cs{hoppus}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline hoppus foot, $\hoppus[][][]$. Synonym: \cs{hft}. Its symbol is set by the \texttt{hoppus} option.
 % \item \SpecialUsageIndex{\hoppuston}\index{Volume>hoppuston=\cs{hoppuston}|usage}\SpecialUsageIndex{\htn}\index{Volume>htn=\cs{htn}|usage}\ignorespaces
-% \cs{hoppuston}\oarg{exponent}\oarg{separator}\newline hoppus ton, $\hoppuston[][]$. Synonym: \cs{htn}.
+% \cs{hoppuston}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline hoppus ton, $\hoppuston[][][]$. Synonym: \cs{htn}.
 % \item \SpecialUsageIndex{\tmcft}\index{Volume>tmcft=\cs{tmcft}|usage}\ignorespaces
 % \cs{tmcft}\oarg{exponent}\oarg{separator}\newline thousand million cubic feet, $\tmcft[][]$. Its symbol is set by the \texttt{tmcft} option.
 % \item \SpecialUsageIndex{\hogshead}\index{Volume>hogshead=\cs{hogshead}|usage}\SpecialUsageIndex{\hhd}\index{Volume>hhd=\cs{hhd}|usage}\ignorespaces
-% \cs{hogshead}\oarg{exponent}\oarg{separator}\newline hogshead, $\hogshead[][]$. Synonym: \cs{hhd}.
+% \cs{hogshead}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline hogshead, $\hogshead[][][]$. Synonym: \cs{hhd}.
 % \item \SpecialUsageIndex{\stuck}\index{Volume>stuck=\cs{stuck}|usage}\ignorespaces
-% \cs{stuck}\oarg{exponent}\oarg{separator}\newline stuck, $\stuck[][]$.
+% \cs{stuck}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline stuck, $\stuck[][][]$.
 % \item \SpecialUsageIndex{\barrel}\index{Volume>barrel=\cs{barrel}|usage}\SpecialUsageIndex{\bbl}\index{Volume>bbl=\cs{bbl}|usage}\ignorespaces
-% \cs{barrel}\oarg{exponent}\oarg{separator}\newline barrel, $\barrel[][]$. Synonym: \cs{bbl}.
+% \cs{barrel}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline barrel, $\barrel[][][]$. Synonym: \cs{bbl}.
 % \item \SpecialUsageIndex{\rundlet}\index{Volume>rundlet=\cs{rundlet}|usage}\ignorespaces
-% \cs{rundlet}\oarg{exponent}\oarg{separator}\newline rundlet, $\rundlet[][]$.
+% \cs{rundlet}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline rundlet, $\rundlet[][][]$.
 % \item \SpecialUsageIndex{\tierces}\index{Volume>tierces=\cs{tierces}|usage}\ignorespaces
-% \cs{tierces}\oarg{exponent}\oarg{separator}\newline tierce, $\tierces[][]$.
+% \cs{tierces}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline tierce, $\tierces[][][]$.
 % \item \SpecialUsageIndex{\tun}\index{Volume>tun=\cs{tun}|usage}\ignorespaces
-% \cs{tun}\oarg{exponent}\oarg{separator}\newline tun, $\tun[][]$.
+% \cs{tun}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline tun, $\tun[][][]$.
 % \item \SpecialUsageIndex{\cuin}\index{Volume>cuin=\cs{cuin}|usage}\ignorespaces
-% \cs{cuin}\oarg{separator}\newline cubic inch, $\cuin[]$. Its form is set by the \texttt{cuin} option.
+% \cs{cuin}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline cubic inch, $\cuin[][][]$. Its form is set by the \texttt{cuin} option. In the power form (in$^3$) an \meta{exponent} replaces the 3.
 % \item \SpecialUsageIndex{\cuft}\index{Volume>cuft=\cs{cuft}|usage}\ignorespaces
-% \cs{cuft}\oarg{separator}\newline cubic foot, $\cuft[]$. Its form is set by the \texttt{cuft} option.
+% \cs{cuft}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline cubic foot, $\cuft[][][]$. Its form is set by the \texttt{cuft} option. In the power form (ft$^3$) an \meta{exponent} replaces the 3.
 % \item \SpecialUsageIndex{\cuyd}\index{Volume>cuyd=\cs{cuyd}|usage}\ignorespaces
-% \cs{cuyd}\oarg{separator}\newline cubic yard, $\cuyd[]$. Its form is set by the \texttt{cuyd} option.
+% \cs{cuyd}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline cubic yard, $\cuyd[][][]$. Its form is set by the \texttt{cuyd} option. In the power form (yd$^3$) an \meta{exponent} replaces the 3.
 % \item \SpecialUsageIndex{\cumi}\index{Volume>cumi=\cs{cumi}|usage}\ignorespaces
-% \cs{cumi}\oarg{separator}\newline cubic mile, $\cumi[]$. Its form is set by the \texttt{cumi} option.
+% \cs{cumi}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline cubic mile, $\cumi[][][]$. Its form is set by the \texttt{cumi} option. In the power form (mi$^3$) an \meta{exponent} replaces the 3.
 % \end{itemize}
 % \subsection{Speed and acceleration}
 % \subsubsection{cgs and semi-SI units}
@@ -1177,7 +1253,7 @@
 % \cs{ppb}\oarg{exponent}\oarg{separator}\newline parts per billion, $\ppb[][]$.
 % \end{itemize}
 % \subsection{Combination units}\label{sec:combination}
-% Each takes an optional \meta{separator}, the space before the unit, as its last argument. \cs{mps}, \cs{mpss}, \cs{Nm}, \cs{watthour}, \cs{amperehour}, \cs{molar}, \cs{bps} and \cs{Bps} also take a \oarg{prefix} first, for the meter, newton, watt, ampere, mole, bit or byte. The per-unit forms follow the \texttt{combined-slash} option; the products (\cs{Nm}, \cs{lbft}, \cs{lbin}, and by default \cs{watthour} and \cs{amperehour}) are written with a centered dot. \cs{Nm} is the newton meter; use \cs{numbermetric} for the metric yarn count.
+% Each takes an optional \meta{separator}, the space before the unit, as its last argument. \cs{mps}, \cs{mpss}, \cs{Nm}, \cs{watthour}, \cs{amperehour}, \cs{molar}, \cs{bps} and \cs{Bps} also take a \oarg{prefix} first, for the meter, newton, watt, ampere, mole, bit or byte. The prefix applies only to that leading unit, not to the second one: \verb|\mps[\kilo]| gives $\mps[\kilo]$ (kilometer per second, not kilometer per kilosecond), and \verb|\Nm[\kilo]| gives $\Nm[\kilo]$. The per-unit forms follow the \texttt{combined-slash} option; the products (\cs{Nm}, \cs{lbft}, \cs{lbin}, and by default \cs{watthour} and \cs{amperehour}) are written with a centered dot. \cs{Nm} is the newton meter; use \cs{numbermetric} for the metric yarn count.
 % \begin{itemize}
 % \item \SpecialUsageIndex{\kmps}\index{Combination units>kmps=\cs{kmps}|usage}\ignorespaces
 % \cs{kmps}\oarg{separator}\newline kilometer per second, $\kmps$.
@@ -1751,8 +1827,8 @@
 % Key \texttt{sqin}.
 %    \begin{macrocode}
     sqin .choice: ,
-    sqin / sqin .code:n = {\DeclareDocumentCommand{\physunits@u@sqin}{O{\physunits@units@separator}}{\physunits@unit{sq\nobreakspace in}[][][##1]}} ,
-    sqin / in2 .code:n = {\DeclareDocumentCommand{\physunits@u@sqin}{O{\physunits@units@separator}}{\physunits@u@inch[2][##1]}} ,
+    sqin / sqin .code:n = {\DeclareDocumentCommand{\physunits@u@sqin}{O{}O{}O{\physunits@units@separator}}{\physunits@unit{sq\nobreakspace in}[##1][##2][##3]}} ,
+    sqin / in2 .code:n = {\DeclareDocumentCommand{\physunits@u@sqin}{O{}O{}O{\physunits@units@separator}}{\__physunits_power_unit:nnnnn{in}{2}{##1}{##2}{##3}}} ,
     sqin / unknown .code:n = { \__physunits_bad_value:nn {sqin} {sqin~or~in2} } ,
     sqin .default:n = {sqin},
     sqin .initial:n = {sqin},
@@ -1764,8 +1840,8 @@
 % Key \texttt{sqft}.
 %    \begin{macrocode}
     sqft .choice: ,
-    sqft / sqft .code:n = {\DeclareDocumentCommand{\physunits@u@sqft}{O{\physunits@units@separator}}{\physunits@unit{sq\nobreakspace ft}[][][##1]}} ,
-    sqft / ft2 .code:n = {\DeclareDocumentCommand{\physunits@u@sqft}{O{\physunits@units@separator}}{\physunits@u@foot[2][##1]}} ,
+    sqft / sqft .code:n = {\DeclareDocumentCommand{\physunits@u@sqft}{O{}O{}O{\physunits@units@separator}}{\physunits@unit{sq\nobreakspace ft}[##1][##2][##3]}} ,
+    sqft / ft2 .code:n = {\DeclareDocumentCommand{\physunits@u@sqft}{O{}O{}O{\physunits@units@separator}}{\__physunits_power_unit:nnnnn{ft}{2}{##1}{##2}{##3}}} ,
     sqft / unknown .code:n = { \__physunits_bad_value:nn {sqft} {sqft~or~ft2} } ,
     sqft .default:n = {sqft},
     sqft .initial:n = {sqft},
@@ -1777,8 +1853,8 @@
 % Key \texttt{sqyd}.
 %    \begin{macrocode}
     sqyd .choice: ,
-    sqyd / sqyd .code:n = {\DeclareDocumentCommand{\physunits@u@sqyd}{O{\physunits@units@separator}}{\physunits@unit{sq\nobreakspace yd}[][][##1]}} ,
-    sqyd / yd2 .code:n = {\DeclareDocumentCommand{\physunits@u@sqyd}{O{\physunits@units@separator}}{\physunits@u@yard[2][##1]}} ,
+    sqyd / sqyd .code:n = {\DeclareDocumentCommand{\physunits@u@sqyd}{O{}O{}O{\physunits@units@separator}}{\physunits@unit{sq\nobreakspace yd}[##1][##2][##3]}} ,
+    sqyd / yd2 .code:n = {\DeclareDocumentCommand{\physunits@u@sqyd}{O{}O{}O{\physunits@units@separator}}{\__physunits_power_unit:nnnnn{yd}{2}{##1}{##2}{##3}}} ,
     sqyd / unknown .code:n = { \__physunits_bad_value:nn {sqyd} {sqyd~or~yd2} } ,
     sqyd .default:n = {sqyd},
     sqyd .initial:n = {sqyd},
@@ -1790,8 +1866,8 @@
 % Key \texttt{sqmi}.
 %    \begin{macrocode}
     sqmi .choice: ,
-    sqmi / sqmi .code:n = {\DeclareDocumentCommand{\physunits@u@sqmi}{O{\physunits@units@separator}}{\physunits@unit{sq\nobreakspace mi}[][][##1]}} ,
-    sqmi / mi2 .code:n = {\DeclareDocumentCommand{\physunits@u@sqmi}{O{\physunits@units@separator}}{\physunits@u@mile[2][##1]}} ,
+    sqmi / sqmi .code:n = {\DeclareDocumentCommand{\physunits@u@sqmi}{O{}O{}O{\physunits@units@separator}}{\physunits@unit{sq\nobreakspace mi}[##1][##2][##3]}} ,
+    sqmi / mi2 .code:n = {\DeclareDocumentCommand{\physunits@u@sqmi}{O{}O{}O{\physunits@units@separator}}{\__physunits_power_unit:nnnnn{mi}{2}{##1}{##2}{##3}}} ,
     sqmi / unknown .code:n = { \__physunits_bad_value:nn {sqmi} {sqmi~or~mi2} } ,
     sqmi .default:n = {sqmi},
     sqmi .initial:n = {sqmi},
@@ -1803,8 +1879,8 @@
 % Key \texttt{cuin}.
 %    \begin{macrocode}
     cuin .choice: ,
-    cuin / cuin .code:n = {\DeclareDocumentCommand{\physunits@u@cuin}{O{\physunits@units@separator}}{\physunits@unit{cu\nobreakspace in}[][][##1]}} ,
-    cuin / in3 .code:n = {\DeclareDocumentCommand{\physunits@u@cuin}{O{\physunits@units@separator}}{\physunits@u@inch[3][##1]}} ,
+    cuin / cuin .code:n = {\DeclareDocumentCommand{\physunits@u@cuin}{O{}O{}O{\physunits@units@separator}}{\physunits@unit{cu\nobreakspace in}[##1][##2][##3]}} ,
+    cuin / in3 .code:n = {\DeclareDocumentCommand{\physunits@u@cuin}{O{}O{}O{\physunits@units@separator}}{\__physunits_power_unit:nnnnn{in}{3}{##1}{##2}{##3}}} ,
     cuin / unknown .code:n = { \__physunits_bad_value:nn {cuin} {cuin~or~in3} } ,
     cuin .default:n = {cuin},
     cuin .initial:n = {cuin},
@@ -1813,12 +1889,16 @@
 % \begin{macro}{\cuft}
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{cuft} option.}
 % \changes{v1.3.0}{2026/11/24}{\cs{cuft}: added a separator argument.}
+% \changes{v1.3.0}{2026/11/24}{Added the \texttt{cf}, \texttt{Scf} and \texttt{Acf} values of the \texttt{cuft} option.}
 % Key \texttt{cuft}.
 %    \begin{macrocode}
     cuft .choice: ,
-    cuft / cuft .code:n = {\DeclareDocumentCommand{\physunits@u@cuft}{O{\physunits@units@separator}}{\physunits@unit{cu\nobreakspace ft}[][][##1]}} ,
-    cuft / ft3 .code:n = {\DeclareDocumentCommand{\physunits@u@cuft}{O{\physunits@units@separator}}{\physunits@u@foot[3][##1]}} ,
-    cuft / unknown .code:n = { \__physunits_bad_value:nn {cuft} {cuft~or~ft3} } ,
+    cuft / cuft .code:n = {\DeclareDocumentCommand{\physunits@u@cuft}{O{}O{}O{\physunits@units@separator}}{\physunits@unit{cu\nobreakspace ft}[##1][##2][##3]}} ,
+    cuft / ft3 .code:n = {\DeclareDocumentCommand{\physunits@u@cuft}{O{}O{}O{\physunits@units@separator}}{\__physunits_power_unit:nnnnn{ft}{3}{##1}{##2}{##3}}} ,
+    cuft / cf .code:n = {\DeclareDocumentCommand{\physunits@u@cuft}{O{}O{}O{\physunits@units@separator}}{\physunits@unit{cf}[##1][##2][##3]}} ,
+    cuft / Scf .code:n = {\DeclareDocumentCommand{\physunits@u@cuft}{O{}O{}O{\physunits@units@separator}}{\physunits@unit{Scf}[##1][##2][##3]}} ,
+    cuft / Acf .code:n = {\DeclareDocumentCommand{\physunits@u@cuft}{O{}O{}O{\physunits@units@separator}}{\physunits@unit{Acf}[##1][##2][##3]}} ,
+    cuft / unknown .code:n = { \__physunits_bad_value:nn {cuft} {cuft,~ft3,~cf,~Scf,~or~Acf} } ,
     cuft .default:n = {cuft},
     cuft .initial:n = {cuft},
 %    \end{macrocode}
@@ -1829,8 +1909,8 @@
 % Key \texttt{cuyd}.
 %    \begin{macrocode}
     cuyd .choice: ,
-    cuyd / cuyd .code:n = {\DeclareDocumentCommand{\physunits@u@cuyd}{O{\physunits@units@separator}}{\physunits@unit{cu\nobreakspace yd}[][][##1]}} ,
-    cuyd / yd3 .code:n = {\DeclareDocumentCommand{\physunits@u@cuyd}{O{\physunits@units@separator}}{\physunits@u@yard[3][##1]}} ,
+    cuyd / cuyd .code:n = {\DeclareDocumentCommand{\physunits@u@cuyd}{O{}O{}O{\physunits@units@separator}}{\physunits@unit{cu\nobreakspace yd}[##1][##2][##3]}} ,
+    cuyd / yd3 .code:n = {\DeclareDocumentCommand{\physunits@u@cuyd}{O{}O{}O{\physunits@units@separator}}{\__physunits_power_unit:nnnnn{yd}{3}{##1}{##2}{##3}}} ,
     cuyd / unknown .code:n = { \__physunits_bad_value:nn {cuyd} {cuyd~or~yd3} } ,
     cuyd .default:n = {cuyd},
     cuyd .initial:n = {cuyd},
@@ -1842,11 +1922,34 @@
 % Key \texttt{cumi}.
 %    \begin{macrocode}
     cumi .choice: ,
-    cumi / cumi .code:n = {\DeclareDocumentCommand{\physunits@u@cumi}{O{\physunits@units@separator}}{\physunits@unit{cu\nobreakspace mi}[][][##1]}} ,
-    cumi / mi3 .code:n = {\DeclareDocumentCommand{\physunits@u@cumi}{O{\physunits@units@separator}}{\physunits@u@mile[3][##1]}} ,
+    cumi / cumi .code:n = {\DeclareDocumentCommand{\physunits@u@cumi}{O{}O{}O{\physunits@units@separator}}{\physunits@unit{cu\nobreakspace mi}[##1][##2][##3]}} ,
+    cumi / mi3 .code:n = {\DeclareDocumentCommand{\physunits@u@cumi}{O{}O{}O{\physunits@units@separator}}{\__physunits_power_unit:nnnnn{mi}{3}{##1}{##2}{##3}}} ,
     cumi / unknown .code:n = { \__physunits_bad_value:nn {cumi} {cumi~or~mi3} } ,
     cumi .default:n = {cumi},
     cumi .initial:n = {cumi},
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\physunits@conditionm}
+% \changes{v1.3.0}{2026/11/24}{Added the \texttt{cubic-meter-symbol} option.}
+% Key \texttt{cubic-meter-symbol}. It defines
+% \cs{physunits@conditionm}\marg{letter}\marg{prefix}\marg{exponent}\marg{separator},
+% which sets the standard, actual and normal cubic meters: \meta{letter}m$^3$
+% (an \meta{exponent} replaces the 3) or \meta{letter}CM.
+%    \begin{macrocode}
+    cubic-meter-symbol .choice: ,
+    cubic-meter-symbol / m3 .code:n =
+      {
+        \cs_set_protected:Npn \physunits@conditionm ##1##2##3##4
+          { \__physunits_power_unit:nnnnn { ##1m } {3} {##2} {##3} {##4} }
+      } ,
+    cubic-meter-symbol / CM .code:n =
+      {
+        \cs_set_protected:Npn \physunits@conditionm ##1##2##3##4
+          { \physunits@unit { ##1CM } [##2] [##3] [##4] }
+      } ,
+    cubic-meter-symbol / unknown .code:n = { \__physunits_bad_value:nn {cubic-meter-symbol} {m3~or~CM} } ,
+    cubic-meter-symbol .default:n = {m3},
+    cubic-meter-symbol .initial:n = {m3},
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\hoppus@unit}
@@ -2250,6 +2353,8 @@
 % \subsection{Unit constructors}
 % \begin{macro}{\physunits@mhoprefix}
 % The expl3 helpers \verb|\__physunits_exp:n| and \verb|\__physunits_prefix:n| add an exponent or prefix only when the argument is not blank; \cs{physunits@mhoprefix} adds the mho gap after a non-blank prefix.
+% \verb|\__physunits_power_unit:nnnnn|\marg{symbol}\marg{power}\marg{prefix}\marg{exponent}\marg{separator} sets the power forms of the square and cubic units, such as ft$^3$: the \meta{power} is used unless an \meta{exponent} is given, which replaces it.
+% \changes{v1.3.0}{2026/11/24}{Added a helper for the power forms of the square and cubic units.}
 % \verb|\__physunits_exp:n| also leaves out an exponent equal to 1 when
 % \verb|\l__physunits_hide_one_bool| is true (the \texttt{hide-exponent-one}
 % option), and \verb|\__physunits_unless_zero:nn| typesets its second argument
@@ -2315,6 +2420,12 @@
       {#2}
   }
 \cs_new:Npn \__physunits_prefix:n #1 { \tl_if_blank:nF {#1} { \mathrm{#1} } }
+\cs_new_protected:Npn \__physunits_power_unit:nnnnn #1#2#3#4#5
+  {
+    \tl_if_blank:nTF {#4}
+      { \physunits@unit {#1} [#3] [#2] [#5] }
+      { \physunits@unit {#1} [#3] [#4] [#5] }
+  }
 \cs_new:Npn \physunits@mhoprefix #1 { \tl_if_blank:nF {#1} { #1 \physunits@mho@gap } }
 %    \end{macrocode}
 % \end{macro}
@@ -2387,6 +2498,13 @@
 % \changes{v1.3.0}{2026/11/24}{Added \cs{arcminute}.}
 %    \begin{macrocode}
 \NewDocumentCommand\physunits@u@arcminute{O{}O{\physunits@units@separator}}{\physunits@unit{\arcmin@unit}[][#1][#2]}
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\revolution,\rev}
+% \changes{v1.3.0}{2026/11/24}{Added \cs{revolution}, \cs{rev}.}
+%    \begin{macrocode}
+\NewDocumentCommand\physunits@u@revolution{O{}O{\physunits@units@separator}}{\physunits@unit{rev}[][#1][#2]}
+\NewDocumentCommand\physunits@u@rev{O{}O{\physunits@units@separator}}{\physunits@u@revolution[#1][#2]}
 %    \end{macrocode}
 % \end{macro}
 % \subsection{Amount of substance}
@@ -2807,7 +2925,7 @@
 % \begin{macro}{\acre}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{acre}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@acre{O{}O{\physunits@units@separator}}{\physunits@unit{\acre@unit}[][#1][#2]}
+\NewDocumentCommand\physunits@u@acre{O{}O{}O{\physunits@units@separator}}{\physunits@unit{\acre@unit}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \subsection{Volume}
@@ -2825,98 +2943,109 @@
 \NewDocumentCommand\physunits@u@stere{O{}O{}O{\physunits@units@separator}}{\physunits@unit{St}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
+% \begin{macro}{\standardcubicmeter,\standardcubicmetre,\actualcubicmeter,\actualcubicmetre,\normalcubicmeter,\normalcubicmetre}
+% \changes{v1.3.0}{2026/11/24}{Added \cs{standardcubicmeter}, \cs{actualcubicmeter}, \cs{normalcubicmeter} and their \texttt{metre} synonyms.}
+%    \begin{macrocode}
+\NewDocumentCommand\physunits@u@standardcubicmeter{O{}O{}O{\physunits@units@separator}}{\physunits@conditionm{S}{#1}{#2}{#3}}
+\NewDocumentCommand\physunits@u@standardcubicmetre{O{}O{}O{\physunits@units@separator}}{\physunits@u@standardcubicmeter[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@actualcubicmeter{O{}O{}O{\physunits@units@separator}}{\physunits@conditionm{A}{#1}{#2}{#3}}
+\NewDocumentCommand\physunits@u@actualcubicmetre{O{}O{}O{\physunits@units@separator}}{\physunits@u@actualcubicmeter[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@normalcubicmeter{O{}O{}O{\physunits@units@separator}}{\physunits@conditionm{N}{#1}{#2}{#3}}
+\NewDocumentCommand\physunits@u@normalcubicmetre{O{}O{}O{\physunits@units@separator}}{\physunits@u@normalcubicmeter[#1][#2][#3]}
+%    \end{macrocode}
+% \end{macro}
 % \subsubsection{Imperial, US customary and historical units}
 % \begin{macro}{\gallon,\gal}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{gallon}.}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{gal}.}
 % \changes{v1.3.0}{2026/11/24}{\cs{gallon}: symbol set by the \texttt{gallon} option.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@gallon{O{}O{\physunits@units@separator}}{\physunits@unit{\gallon@unit}[][#1][#2]}
-\NewDocumentCommand\physunits@u@gal{O{}O{\physunits@units@separator}}{\physunits@u@gallon[#1][#2]}
+\NewDocumentCommand\physunits@u@gallon{O{}O{}O{\physunits@units@separator}}{\physunits@unit{\gallon@unit}[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@gal{O{}O{}O{\physunits@units@separator}}{\physunits@u@gallon[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\imperialgallon,\impgal}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{impgal}.}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{imperialgallon}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@imperialgallon{O{}O{\physunits@units@separator}}{\physunits@unit{imp\nobreakspace gal}[][#1][#2]}
-\NewDocumentCommand\physunits@u@impgal{O{}O{\physunits@units@separator}}{\physunits@u@imperialgallon[#1][#2]}
+\NewDocumentCommand\physunits@u@imperialgallon{O{}O{}O{\physunits@units@separator}}{\physunits@unit{imp\nobreakspace gal}[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@impgal{O{}O{}O{\physunits@units@separator}}{\physunits@u@imperialgallon[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\USgallon,\usgal}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{usgal}.}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{USgallon}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@USgallon{O{}O{\physunits@units@separator}}{\physunits@unit{US\nobreakspace gal}[][#1][#2]}
-\NewDocumentCommand\physunits@u@usgal{O{}O{\physunits@units@separator}}{\physunits@u@USgallon[#1][#2]}
+\NewDocumentCommand\physunits@u@USgallon{O{}O{}O{\physunits@units@separator}}{\physunits@unit{US\nobreakspace gal}[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@usgal{O{}O{}O{\physunits@units@separator}}{\physunits@u@USgallon[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\quart}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{quart}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@quart{O{}O{\physunits@units@separator}}{\physunits@unit{qt}[][#1][#2]}
+\NewDocumentCommand\physunits@u@quart{O{}O{}O{\physunits@units@separator}}{\physunits@unit{qt}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\pint}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{pint}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@pint{O{}O{\physunits@units@separator}}{\physunits@unit{\pint@unit}[][#1][#2]}
+\NewDocumentCommand\physunits@u@pint{O{}O{}O{\physunits@units@separator}}{\physunits@unit{\pint@unit}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\fluidounce,\floz}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{floz}.}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{fluidounce}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@fluidounce{O{}O{\physunits@units@separator}}{\physunits@unit{\floz@unit}[][#1][#2]}
-\NewDocumentCommand\physunits@u@floz{O{}O{\physunits@units@separator}}{\physunits@u@fluidounce[#1][#2]}
+\NewDocumentCommand\physunits@u@fluidounce{O{}O{}O{\physunits@units@separator}}{\physunits@unit{\floz@unit}[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@floz{O{}O{}O{\physunits@units@separator}}{\physunits@u@fluidounce[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\tablespoon,\tbsp}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{tablespoon}, \cs{tbsp}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@tablespoon{O{}O{\physunits@units@separator}}{\physunits@unit{\tbsp@unit}[][#1][#2]}
-\NewDocumentCommand\physunits@u@tbsp{O{}O{\physunits@units@separator}}{\physunits@u@tablespoon[#1][#2]}
+\NewDocumentCommand\physunits@u@tablespoon{O{}O{}O{\physunits@units@separator}}{\physunits@unit{\tbsp@unit}[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@tbsp{O{}O{}O{\physunits@units@separator}}{\physunits@u@tablespoon[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\teaspoon,\tsp}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{teaspoon}, \cs{tsp}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@teaspoon{O{}O{\physunits@units@separator}}{\physunits@unit{tsp.}[][#1][#2]}
-\NewDocumentCommand\physunits@u@tsp{O{}O{\physunits@units@separator}}{\physunits@u@teaspoon[#1][#2]}
+\NewDocumentCommand\physunits@u@teaspoon{O{}O{}O{\physunits@units@separator}}{\physunits@unit{tsp.}[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@tsp{O{}O{}O{\physunits@units@separator}}{\physunits@u@teaspoon[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\cupunit}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{cupunit}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@cupunit{O{}O{\physunits@units@separator}}{\physunits@unit{\cupunit@unit}[][#1][#2]}
+\NewDocumentCommand\physunits@u@cupunit{O{}O{}O{\physunits@units@separator}}{\physunits@unit{\cupunit@unit}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\teu}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{teu}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@teu{O{}O{\physunits@units@separator}}{\physunits@unit{\teu@unit}[][#1][#2]}
+\NewDocumentCommand\physunits@u@teu{O{}O{}O{\physunits@units@separator}}{\physunits@unit{\teu@unit}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\feu}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{feu}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@feu{O{}O{\physunits@units@separator}}{\physunits@unit{\feu@unit}[][#1][#2]}
+\NewDocumentCommand\physunits@u@feu{O{}O{}O{\physunits@units@separator}}{\physunits@unit{\feu@unit}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\hoppus,\hft}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{hft}.}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{hoppus}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@hoppus{O{}O{\physunits@units@separator}}{\physunits@unit{\hoppus@unit}[][#1][#2]}
-\NewDocumentCommand\physunits@u@hft{O{}O{\physunits@units@separator}}{\physunits@u@hoppus[#1][#2]}
+\NewDocumentCommand\physunits@u@hoppus{O{}O{}O{\physunits@units@separator}}{\physunits@unit{\hoppus@unit}[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@hft{O{}O{}O{\physunits@units@separator}}{\physunits@u@hoppus[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\hoppuston,\htn}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{htn}.}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{hoppuston}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@hoppuston{O{}O{\physunits@units@separator}}{\physunits@unit{HT}[][#1][#2]}
-\NewDocumentCommand\physunits@u@htn{O{}O{\physunits@units@separator}}{\physunits@u@hoppuston[#1][#2]}
+\NewDocumentCommand\physunits@u@hoppuston{O{}O{}O{\physunits@units@separator}}{\physunits@unit{HT}[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@htn{O{}O{}O{\physunits@units@separator}}{\physunits@u@hoppuston[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\tmcft}
@@ -2929,40 +3058,40 @@
 % \changes{v1.3.0}{2026/11/24}{Added \cs{hhd}.}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{hogshead}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@hogshead{O{}O{\physunits@units@separator}}{\physunits@unit{hhd}[][#1][#2]}
-\NewDocumentCommand\physunits@u@hhd{O{}O{\physunits@units@separator}}{\physunits@u@hogshead[#1][#2]}
+\NewDocumentCommand\physunits@u@hogshead{O{}O{}O{\physunits@units@separator}}{\physunits@unit{hhd}[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@hhd{O{}O{}O{\physunits@units@separator}}{\physunits@u@hogshead[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\stuck}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{stuck}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@stuck{O{}O{\physunits@units@separator}}{\physunits@unit{stuck}[][#1][#2]}
+\NewDocumentCommand\physunits@u@stuck{O{}O{}O{\physunits@units@separator}}{\physunits@unit{stuck}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\barrel,\bbl}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{bbl}.}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{barrel}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@barrel{O{}O{\physunits@units@separator}}{\physunits@unit{bbl}[][#1][#2]}
-\NewDocumentCommand\physunits@u@bbl{O{}O{\physunits@units@separator}}{\physunits@u@barrel[#1][#2]}
+\NewDocumentCommand\physunits@u@barrel{O{}O{}O{\physunits@units@separator}}{\physunits@unit{bbl}[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@bbl{O{}O{}O{\physunits@units@separator}}{\physunits@u@barrel[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\rundlet}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{rundlet}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@rundlet{O{}O{\physunits@units@separator}}{\physunits@unit{rundlet}[][#1][#2]}
+\NewDocumentCommand\physunits@u@rundlet{O{}O{}O{\physunits@units@separator}}{\physunits@unit{rundlet}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\tierces}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{tierces}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@tierces{O{}O{\physunits@units@separator}}{\physunits@unit{tierces}[][#1][#2]}
+\NewDocumentCommand\physunits@u@tierces{O{}O{}O{\physunits@units@separator}}{\physunits@unit{tierces}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\tun}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{tun}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@tun{O{}O{\physunits@units@separator}}{\physunits@unit{tun}[][#1][#2]}
+\NewDocumentCommand\physunits@u@tun{O{}O{}O{\physunits@units@separator}}{\physunits@unit{tun}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \subsection{Speed and acceleration}
@@ -4401,7 +4530,7 @@
 \clist_map_inline:nn
   {
     hartree, basepair, sqin, sqft, sqyd, sqmi, cuin, cuft, cuyd, cumi,
-    punit, punitDeg, punitVar, radian, rad, steradian, arcsecond, arcminute,
+    punit, punitDeg, punitVar, radian, rad, steradian, arcsecond, arcminute, revolution, rev,
     mole, Mole, mol, second, Second, s, Sec, minute, Minute, Min, hour,
     Hour, h, Day, Year, y, svedberg, shake, annum, galacticyear, sol, jiffy,
     hertz, Hertz, Hz, meter, metre, m, fermi, Fermi, km, cm, nm,
@@ -4411,7 +4540,9 @@
     inch, twip, thou, barleycorn, hand, link, fathom, rod, perch, pole, lug,
     chain, furlong, fur, cable, league, diopter, dioptre, kayser, Kayser,
     shed, outhouse, barn, are, decare, dekare, hectare, Hectare, acre,
-    liter, litre, stere, gallon, gal, imperialgallon, impgal, USgallon, usgal,
+    liter, litre, stere, standardcubicmeter, standardcubicmetre,
+    actualcubicmeter, actualcubicmetre, normalcubicmeter, normalcubicmetre,
+    gallon, gal, imperialgallon, impgal, USgallon, usgal,
     quart, pint, fluidounce, floz, tablespoon, tbsp, teaspoon, tsp, teu,
     feu, hoppus, hft, hoppuston, htn, tmcft, hogshead, hhd, stuck, barrel,
     bbl, rundlet, tierces, tun, knots, Knots, kts, Gal, gacc, eotvos,
