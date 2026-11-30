@@ -78,18 +78,30 @@ Instructions that may help on Windows can be found at [this post on StackExchang
 1. Run `pdflatex` or `xelatex` on `physunits.dtx` to add the index and change log
 
 ## Testing
-`physunits-test.tex` typesets every unit with every combination of the
-optional arguments, `<value><unit>[<prefix>][<exponent>][<separator>]`:
-every prefix command plus a user prefix (`k`) and a blank prefix; a blank
-exponent, 2 and -1; and the default separator, a blank one, `\pThinSpace`,
-`\pMediumSpace`, `\pThickSpace`, `\pFullSpace`, `~` and `\nobreakspace`. The
-units and their arguments are read from the package, so new units are included
-automatically. The result is about 500 landscape pages (over 180,000 cases).
+`physunits-test.tex` tests the package in five parts:
+1. every prefix command, with a few kinds of unit;
+1. every separator form (the default, a blank one, `\pThinSpace`,
+`\pMediumSpace`, `\pThickSpace`, `\pFullSpace`, `~`, `\nobreakspace`, `\,`
+and `\ `), with each kind of unit (ordinary, degree and variable), and the
+width of each space;
+1. exponents equal to 1 (such as `1`, `+1`, `1.0`, `1,0`) and 0, and other
+exponents, with each kind of unit, with the defaults and with each of
+`hide-exponent-one`, `hide-exponent-zero` and `exponent-decimal-comma` turned
+off;
+1. every unit, with one example of each combination of its optional
+arguments (for example `\meter`, `\meter[\kilo]`, `\meter[][2]`,
+`\meter[\kilo][2][\pThinSpace]`);
+1. each value of the options that change a unit's symbol, with the units each
+option affects.
+
+The units and their arguments in part 4 are read from the package, so new
+units are included automatically; the option table in part 5 is kept by hand.
+The result is about 20 landscape pages.
 
 ### Linux / Mac
 1. `make test` builds `physunits.sty` if needed, then `physunits-test.pdf`
-with XeLaTeX (using `latexmk` if it is installed). The build takes about two
-minutes.
+with XeLaTeX (using `latexmk` if it is installed). The build takes a few
+seconds.
 
 ### Windows or if make doesn't work
 1. Run `latex` on `physunits.ins`

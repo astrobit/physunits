@@ -83,7 +83,7 @@
 %</driver>
 % \fi
 %
-% \CheckSum{2874}
+% \CheckSum{2880}
 %
 % \CharacterTable
 %  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
@@ -2056,23 +2056,27 @@
 %    \end{macrocode}
 % \end{macro}
 % \subsection{Spacing and symbols}
-% \begin{macro}{\physunits@ell,\ohm@unit,\physunits@angstrom}
+% \begin{macro}{\physunits@ell,\ohm@unit,\physunits@angstrom,\physunits@eacute}
 % \changes{v1.3.0}{2026/11/24}{Fixed the \texttt{ell} value of the \texttt{liter} option, which printed nothing under Xe\LaTeX\ and Lua\LaTeX.}
 % \changes{v1.3.0}{2026/11/24}{Fixed the ohm units, which printed nothing under Xe\LaTeX\ and Lua\LaTeX, and the misplaced ring on the angstrom.}
+% \changes{v1.3.0}{2026/11/24}{Added \cs{physunits@eacute} for \cs{reaumur}, whose accent was set beside the e under Xe\LaTeX\ and Lua\LaTeX.}
 % Symbols that need care under \textsf{unicode-math}, where \cs{mathrm}
 % switches to the text font. The text font has no $\ell$ or math $\Omega$, so
 % these are taken upright from the math font with \cs{symup}. The angstrom uses
 % the text font's precomposed \AA\ (U+00C5), because \cs{mathring} places the
-% ring badly there.
+% ring badly there; for the same reason the \'e of R\'e (\cs{reaumur}) is the
+% precomposed \'e (U+00E9) instead of \cs{acute}.
 %    \begin{macrocode}
 \ifphysunits@legacy
   \DeclareRobustCommand{\physunits@ell}{\ell}
   \DeclareRobustCommand{\ohm@unit}{\Omega}
   \DeclareRobustCommand{\physunits@angstrom}{\mathring{A}}
+  \DeclareRobustCommand{\physunits@eacute}{\acute{e}}
 \else
   \DeclareRobustCommand{\physunits@ell}{\symup{\ell}}
   \DeclareRobustCommand{\ohm@unit}{\symup{\Omega}}
   \DeclareRobustCommand{\physunits@angstrom}{\Uchar"00C5}
+  \DeclareRobustCommand{\physunits@eacute}{\Uchar"00E9}
 \fi
 %    \end{macrocode}
 % \end{macro}
@@ -3713,7 +3717,7 @@
 % \begin{macro}{\reaumur,\Reaumur}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{reaumur}, \cs{Reaumur}.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@reaumur{O{}O{\physunits@degree@separator}}{\physunits@degreeUnit{R\acute{e}}[][#1][#2]}
+\NewDocumentCommand\physunits@u@reaumur{O{}O{\physunits@degree@separator}}{\physunits@degreeUnit{R\physunits@eacute}[][#1][#2]}
 \NewDocumentCommand\physunits@u@Reaumur{O{}O{\physunits@degree@separator}}{\physunits@u@reaumur[#1][#2]}
 %    \end{macrocode}
 % \end{macro}

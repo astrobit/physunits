@@ -1,13 +1,22 @@
 % physunits-test.tex
 %
-% Test document for the physunits package: typesets every unit with every
-% combination of the optional prefix, exponent and separator arguments,
+% Test document for the physunits package. It typesets
 %
-%   <value><unit>[<prefix>][<exponent>][<separator>]
+%  1. every prefix command once, with a few kinds of unit;
+%  2. every separator form once, with each of the three kinds of unit
+%     (ordinary, degree and variable), and the width of each space;
+%  3. exponents equal to 1 (hidden) or 0 (the unit is hidden), and other
+%     exponents, with each kind of unit and with the options that control
+%     this;
+%  4. every unit, with one example of each combination of its optional
+%     arguments (blank, \kilo, 2 and \pThinSpace);
+%  5. each value of the options that change a unit's symbol, with the units
+%     each option affects.
 %
-% The list of units is taken from the package itself (every command it
-% publishes), and the arguments each unit takes are read from its definition,
-% so new units are tested without changing this file. Build it with
+% The list of units in part 4 is taken from the package itself (every command
+% it publishes), and the arguments each unit takes are read from its
+% definition, so new units are tested without changing this file. The option
+% table in part 5 is kept by hand. Build it with
 %
 %   make test
 %
@@ -28,56 +37,144 @@
 % kernels it comes from xparse.
 \usepackage{xparse}
 \usepackage{physunits}
+% For the symbol value of moon-unit-subscript.
+\usepackage{wasysym}
 
 % ---------------------------------------------------------------------------
 % Test values. Each list is a sequence of braced items; {} is a blank argument.
 % They are defined before \ExplSyntaxOn so that ~ is the usual tie.
 % ---------------------------------------------------------------------------
 \newcommand\TestValue{123}
-% All prefix commands of the package, plus a user-specified prefix (k).
-\newcommand\TestPrefixes{%
-  {}{k}%
-  {\quetta}{\ronna}{\yotta}{\zetta}{\exa}{\peta}{\tera}{\giga}%
-  {\hebdo}{\mega}{\myria}{\kilo}{\hecto}{\deka}{\deca}%
-  {\deci}{\centi}{\milli}{\micro}{\nano}{\pico}{\femto}{\atto}%
-  {\zepto}{\yocto}{\ronto}{\quecto}}
-\newcommand\TestExponents{{}{2}{-1}}
-% Separators given as an argument. The default (no separator argument) is
-% always tested as well, in the first column.
+% Every prefix command of the package (part 1).
+\newcommand\TestAllPrefixes{%
+  {\quetta}{\ronna}{\yotta}{\zetta}{\exa}{\peta}{\tera}{\giga}{\hebdo}%
+  {\mega}{\myria}{\kilo}{\hecto}{\deka}{\deca}{\deci}{\centi}{\milli}%
+  {\micro}{\nano}{\pico}{\femto}{\atto}{\zepto}{\yocto}{\ronto}{\quecto}}
+% The units used to show the prefixes, with the value in front.
+\newcommand\TestPrefixUnits{%
+  {\meter}{\gram}{\celsius}{\punit{Pl}}{\punitDeg{Pl}}{\punitVar{X}}}
+% Part 2: separators. The first column of each row gives the separator as the
+% last optional argument; {} is a blank separator. The default (no separator
+% argument) is tested in the first row.
 \newcommand\TestSeparators{%
-  {}{\pThinSpace}{\pMediumSpace}{\pThickSpace}{\pFullSpace}{~}{\nobreakspace}}
+  {}{\pThinSpace}{\pMediumSpace}{\pThickSpace}{\pFullSpace}{~}{\nobreakspace}{\,}{\ }}
+% Part 4: the optional arguments of each unit, one example of each
+% combination. Each item is the code typeset after the unit; {} is the unit
+% alone. Units with three optional arguments use two rows.
+\newcommand\TestVariantsA{%
+  {}{[]}{[][]}{[][][]}{[\kilo]}{[\kilo][]}{[\kilo][][]}{[][2]}}
+\newcommand\TestVariantsB{%
+  {[][2][]}{[\kilo][2]}{[\kilo][2][]}{[][][\pThinSpace]}{[\kilo][][\pThinSpace]}%
+  {[][2][\pThinSpace]}{[\kilo][2][\pThinSpace]}}
+% Units with [exponent][separator].
+\newcommand\TestVariantsOO{%
+  {}{[]}{[][]}{[2]}{[2][]}{[][\pThinSpace]}{[2][\pThinSpace]}}
+% Combination units with [prefix][separator].
+\newcommand\TestVariantsPO{%
+  {}{[]}{[][]}{[\kilo]}{[\kilo][]}{[][\pThinSpace]}{[\kilo][\pThinSpace]}}
+% Units with a [separator] only.
+\newcommand\TestVariantsO{{}{[]}{[\pThinSpace]}}
 % The mandatory argument used for commands that take one (\punit and similar).
 \newcommand\TestMandatory{Pl}
+% Combination units whose two optional arguments are [prefix][separator]
+% rather than [exponent][separator].
+\newcommand\TestPrefixSepUnits{mps, mpss, Nm, bps, Bps, molar, watthour,
+  Watthour, WattHour, Wh, amperehour, Amperehour, AmpereHour, Ah}
+
+% Part 5: \TestOption{key}{values}{units}. Each value is a braced item; each
+% unit is the code typeset after the value, as a braced item.
+\newcommand\TestOptions{%
+  \TestOption{unit-space}{{thin}{medium}{thick}{full}}{{\meter}{\celsius[\milli]}{\solarmass}}%
+  \TestOption{degree-space}{{standard}{none}}{{\celsius}{\fahrenheit}{\celsius[\milli]}{\punitDeg{Pl}}}%
+  \TestOption{deka}{{da}{Da}{D}{dk}}{{\meter[\deka]}{\meter[\deca]}{\decare}}%
+  \TestOption{arcmin}{{am}{arcmin}}{{\arcminute}}%
+  \TestOption{minute}{{m}{min}{Min}{tick}}{{\minute}{\Minute}{\rpm}}%
+  \TestOption{hour}{{h}{H}{hr}{Hr}}{{\hour}{\Hour}{\kmph}{\miph}}%
+  \TestOption{day}{{d}{D}{day}{Day}}{{\Day}}%
+  \TestOption{year}{{y}{Y}{yr}{Yr}}{{\Year}}%
+  \TestOption{au}{{au}{AU}{a.u.}{A.U.}}{{\astronomicalunit}{\au}}%
+  \TestOption{thou}{{thou}{mil}}{{\thou}}%
+  \TestOption{hand}{{h}{hh}}{{\hand}}%
+  \TestOption{link}{{l}{li}{lin}}{{\link}}%
+  \TestOption{astro-units-roman}{{false}{true}}{{\solarmass}{\earthradius}{\jupitermass}{\solarluminosity}{\moonmass}}%
+  \TestOption{earth-unit-subscript}{{symbol}{E}{Earth}}{{\earthmass}{\earthradius}}%
+  \TestOption{solar-unit-subscript}{{symbol}{S}{Sun}}{{\solarmass}{\solarradius}{\solarluminosity}}%
+  \TestOption{moon-unit-subscript}{{symbol}{L}{Lunar}{Moon}}{{\moonmass}{\moonradius}}%
+  \TestOption{acre}{{ac}{acre}}{{\acre}}%
+  \TestOption{sqin}{{sqin}{in2}}{{\sqin}}%
+  \TestOption{sqft}{{sqft}{ft2}}{{\sqft}}%
+  \TestOption{sqyd}{{sqyd}{yd2}}{{\sqyd}}%
+  \TestOption{sqmi}{{sqmi}{mi2}}{{\sqmi}}%
+  \TestOption{liter}{{l}{L}{ell}}{{\liter}{\litre}{\liter[\milli]}{\molar}}%
+  \TestOption{pint}{{p}{pt}}{{\pint}}%
+  \TestOption{fluid-ounce}{{fl-oz}{fl.-oz}{oz.-fl}}{{\fluidounce}{\floz}}%
+  \TestOption{tablespoon}{{tbsp}{Tbsp}{Tb}{T}}{{\tablespoon}{\tbsp}}%
+  \TestOption{cup}{{c}{C}{cup}}{{\cupunit}}%
+  \TestOption{gallon}{{gal}{imp-gal}{US-gal}}{{\gallon}{\gal}{\imperialgallon}{\USgallon}}%
+  \TestOption{cuin}{{cuin}{in3}}{{\cuin}}%
+  \TestOption{cuft}{{cuft}{ft3}}{{\cuft}}%
+  \TestOption{cuyd}{{cuyd}{yd3}}{{\cuyd}}%
+  \TestOption{cumi}{{cumi}{mi3}}{{\cumi}}%
+  \TestOption{hoppus}{{hft}{cube}{hcuft}}{{\hoppus}}%
+  \TestOption{tmcft}{{tmcft}{TMC}{tmc}}{{\tmcft}}%
+  \TestOption{teu}{{teu}{TEU}}{{\teu}}%
+  \TestOption{feu}{{feu}{FEU}}{{\feu}}%
+  \TestOption{gram}{{g}{gm}}{{\gram}{\gram[\milli]}}%
+  \TestOption{amu}{{u}{amu}{Da}}{{\dalton}{\amu}}%
+  \TestOption{kcal}{{kcal}{Cal}}{{\kcal}}%
+  \TestOption{Cal}{{kcal}{Cal}}{{\Calorie}{\Cal}}%
+  \TestOption{btu}{{Btu}{BTU}}{{\Btu}}%
+  \TestOption{tonTNT}{{ton-TNT}{t-TNT}}{{\tnt}}%
+  \TestOption{hartree}{{Eh}{Ha}}{{\hartree}{\Hartree}{\hartree[\milli]}}%
+  \TestOption{enzymeunit}{{U}{IU}}{{\enzymeunit}}%
+  \TestOption{denier}{{den}{D}}{{\denier}}%
+  \TestOption{basepair}{{bp}{b}{mixed}}{{\basepair}{\basepair[\kilo]}}%
+  \TestOption{tonneCOtwoeq}{{e}{-eq}}{{\tonneCOtwoeq}}%
+  \TestOption{percent}{{symbol}{percent}{per-cent}}{{\percent}}%
+  \TestOption{combined-slash}{{false}{true}}{{\kmps}{\mps}{\mpss}{\kmph}{\rpm}{\molar}{\bps}}%
+  \TestOption{Wh}{{cdot}{Wh}}{{\watthour}{\Wh}{\watthour[\kilo]}}%
+  \TestOption{Ah}{{cdot}{Ah}}{{\amperehour}{\Ah}{\amperehour[\milli]}}%
+}
+
+% Part 3: exponents equal to 1 or 0, and other exponents that must be printed.
+\newcommand\TestHideExponents{%
+  {}{2}{1}{+1}{ 1 }{01}{1.}{1.0}{1.000}{1,0}{ +1,00 }%
+  {0}{+0}{-0}{ 0 }{00}{0.0}{.0}{0,0}{-0,00}%
+  {-1}{10}{1.01}{0,01}{1,0,0}{\frac{1}{2}}}
+% The settings compared in part 4.
+\newcommand\TestHideSettings{%
+  {}{hide-exponent-one=false}{hide-exponent-zero=false}{exponent-decimal-comma=false}}
 
 \ExplSyntaxOn
 \dim_new:N \l_putest_cell_dim
 \dim_new:N \l_putest_labela_dim
 \dim_new:N \l_putest_labelb_dim
-\dim_set:Nn \l_putest_cell_dim { 2.75cm }
-\dim_set:Nn \l_putest_labela_dim { 2.0cm }
+\dim_set:Nn \l_putest_cell_dim { 2.65cm }
+\dim_set:Nn \l_putest_labela_dim { 2.8cm }
 \dim_set:Nn \l_putest_labelb_dim { 1.2cm }
 \int_new:N \g_putest_cases_int
-\int_new:N \g_putest_units_int
 \int_new:N \g_putest_overflow_int
 \seq_new:N \g_putest_overflow_seq
 \dim_new:N \g_putest_max_dim
 \tl_new:N \g_putest_max_tl
 \clist_new:N \l_putest_skip_clist
+\clist_new:N \l_putest_prefixsep_clist
 \seq_new:N \g_putest_other_seq
 \seq_new:N \g_putest_ooo_seq
 \seq_new:N \g_putest_oo_seq
+\seq_new:N \g_putest_po_seq
 \seq_new:N \g_putest_o_seq
 \seq_new:N \g_putest_mooo_seq
 \str_new:N \l_putest_spec_str
 \box_new:N \l_putest_box
-\tl_new:N \l_putest_call_tl
 
 % --- Printing code as text --------------------------------------------------
-% \putest_code:n {tokens} prints the tokens as typed, e.g. \kilo, ~ or [].
 \cs_new:Npn \putest_str:n #1
   { \tl_if_blank:nTF {#1} { } { \tl_to_str:n {#1} } }
 \cs_new_protected:Npn \putest_code:n #1
   { \texttt { \putest_str:n {#1} } }
+\cs_new_protected:Npn \putest_code_or_blank:n #1
+  { \tl_if_blank:nTF {#1} { \texttt{[]} } { \putest_code:n {#1} } }
 
 % --- One table cell ---------------------------------------------------------
 % #1 the code to typeset, #2 its description for the summary.
@@ -98,6 +195,20 @@
       }
       { \hbox_to_wd:nn { \l_putest_cell_dim } { \box_use:N \l_putest_box \hss } }
   }
+% A cell that shows code rather than a result (for column headings).
+\cs_new_protected:Npn \putest_head_cell:n #1
+  { \hbox_to_wd:nn { \l_putest_cell_dim } { #1 \hss } }
+% A heading cell showing code as typed, which may break after a ] or a }.
+\tl_new:N \l_putest_head_tl
+\cs_new_protected:Npn \putest_head_code:n #1
+  {
+    \tl_set:Nx \l_putest_head_tl { \tl_to_str:n {#1} }
+    % drop the space that \tl_to_str:n puts after a command name
+    \regex_replace_all:nnN { (\\[A-Za-z]+) \s } { \1 } \l_putest_head_tl
+    \regex_replace_all:nnN { [\]\}] } { \0 \c{allowbreak} } \l_putest_head_tl
+    \parbox [b] { \l_putest_cell_dim }
+      { \raggedright \ttfamily \l_putest_head_tl }
+  }
 
 % --- Row labels and column headings -----------------------------------------
 \cs_new_protected:Npn \putest_labels:nn #1#2
@@ -106,117 +217,137 @@
     \hbox_to_wd:nn { \l_putest_labela_dim } { #1 \hss }
     \hbox_to_wd:nn { \l_putest_labelb_dim } { #2 \hss }
   }
-% #1 #2: headings of the two label columns.
-\cs_new_protected:Npn \putest_header:nn #1#2
+% --- Part 1: the prefixes ---------------------------------------------------
+\cs_new_protected:Npn \putest_prefixes:
   {
     \par \addvspace { 0.5ex }
     \group_begin:
     \footnotesize \bfseries
-    \putest_labels:nn {#1} {#2}
-    \hbox_to_wd:nn { \l_putest_cell_dim } { (none) \hss }
-    \tl_map_inline:Nn \TestSeparators
+    \putest_labels:nn { prefix } { }
+    \tl_map_inline:Nn \TestPrefixUnits { \putest_head_cell:n { \putest_code:n {##1} } }
+    \par
+    \group_end:
+    \tl_map_inline:Nn \TestAllPrefixes
       {
-        \hbox_to_wd:nn { \l_putest_cell_dim }
-          { \tl_if_blank:nTF {##1} { \texttt{[]} } { \putest_code:n {##1} } \hss }
+        \putest_labels:nn { \putest_code:n {##1} } { }
+        \tl_map_inline:Nn \TestPrefixUnits
+          {
+            \putest_cell:nn { \TestValue ####1 [##1] }
+              { \putest_str:n {####1} [ \putest_str:n {##1} ] }
+          }
+        \par
+      }
+  }
+
+% --- Part 2: separators ----------------------------------------------------
+% Each row is one separator: the units with it as their last optional
+% argument, the space itself between two rules, and its width.
+\cs_new_protected:Npn \putest_sep_row:nn #1#2
+  {
+    % #1 label, #2 separator ({} blank), or \q_no_value for the default
+    \putest_labels:nn {#1} { }
+    \quark_if_no_value:nTF {#2}
+      {
+        \putest_cell:nn { \TestValue \meter[\kilo][2] } { \c_backslash_str meter[\c_backslash_str kilo][2] }
+        \putest_cell:nn { \TestValue \celsius } { \c_backslash_str celsius }
+        \putest_cell:nn { \TestValue \celsius[\milli] } { \c_backslash_str celsius[\c_backslash_str milli] }
+        \putest_cell:nn { \TestValue \solarmass[2] } { \c_backslash_str solarmass[2] }
+        \putest_cell:nn { \TestValue \punitVar{X}[\kilo] } { \c_backslash_str punitVar }
+        \putest_head_cell:n { }
+        \putest_head_cell:n { }
+      }
+      {
+        \putest_cell:nn { \TestValue \meter[\kilo][2][#2] }
+          { \c_backslash_str meter[\c_backslash_str kilo][2][ \putest_str:n {#2} ] }
+        \putest_cell:nn { \TestValue \celsius[][][#2] }
+          { \c_backslash_str celsius[][][ \putest_str:n {#2} ] }
+        \putest_cell:nn { \TestValue \celsius[\milli][][#2] }
+          { \c_backslash_str celsius[\c_backslash_str milli][][ \putest_str:n {#2} ] }
+        \putest_cell:nn { \TestValue \solarmass[2][#2] }
+          { \c_backslash_str solarmass[2][ \putest_str:n {#2} ] }
+        \putest_cell:nn { \TestValue \punitVar{X}[\kilo][][#2] }
+          { \c_backslash_str punitVar[ \putest_str:n {#2} ] }
+        \putest_head_cell:n { \vrule height 1.5ex depth 0pt #2 \vrule height 1.5ex depth 0pt }
+        \hbox_set:Nn \l_putest_box {#2}
+        \putest_head_cell:n
+          { \dim_to_decimal_in_unit:nn { \box_wd:N \l_putest_box } { 1pt } \,pt }
+      }
+    \par
+  }
+\NewDocumentCommand \TestSeparatorTable { }
+  {
+    \par \addvspace { 0.5ex }
+    \group_begin:
+    \footnotesize
+    \putest_labels:nn { \bfseries separator } { }
+    \putest_head_code:n { \meter[\kilo][2] }
+    \putest_head_code:n { \celsius[][] }
+    \putest_head_code:n { \celsius[\milli][] }
+    \putest_head_code:n { \solarmass[2] }
+    \putest_head_code:n { \punitVar{X}[\kilo][] }
+    \putest_head_cell:n { \bfseries the~ space }
+    \putest_head_cell:n { \bfseries width }
+    \par
+    \group_end:
+    \putest_sep_row:nn { (none) } { \q_no_value }
+    \tl_map_inline:Nn \TestSeparators
+      { \putest_sep_row:nn { \putest_code_or_blank:n {##1} } {##1} }
+  }
+
+% --- Part 4: every unit -----------------------------------------------------
+% Column headings: the code of each variant, small enough to fit a cell.
+\cs_new_protected:Npn \putest_variant_header:nN #1#2
+  {
+    % #1 heading of the label column, #2 the list of variants
+    \par \addvspace { 0.5ex }
+    \group_begin:
+    \footnotesize
+    \putest_labels:nn { \bfseries #1 } { }
+    \tl_map_inline:Nn #2
+      {
+        \tl_if_blank:nTF {##1}
+          { \putest_head_cell:n { (unit~ alone) } }
+          { \putest_head_code:n {##1} }
       }
     \par
     \group_end:
     \nopagebreak
   }
-\cs_new_protected:Npn \putest_heading:nn #1#2
+% One row: #1 call (the unit, with any mandatory argument), #2 its name as
+% text, #3 the list of variants, #4 the label.
+\cs_new_protected:Npn \putest_variant_row:nnNn #1#2#3#4
   {
-    \int_gincr:N \g_putest_units_int
-    \subsection* { \texttt { \textbackslash #1 } \quad
-      \normalfont\small #2 }
-    \nopagebreak
-  }
-
-% --- Cells for one row ------------------------------------------------------
-% #1 call (the unit, with any mandatory argument), #2 its name as text,
-% #3 prefix, #4 exponent. The row has the default separator, then each one
-% in \TestSeparators. With a blank prefix and exponent the default-separator
-% cell uses the unit with no optional arguments at all.
-\cs_new_protected:Npn \putest_cells_ooo:nnnn #1#2#3#4
-  {
-    \bool_lazy_and:nnTF { \tl_if_blank_p:n {#3} } { \tl_if_blank_p:n {#4} }
-      { \putest_cell:nn { \TestValue #1 } { #2 } }
-      {
-        \putest_cell:nn { \TestValue #1 [#3] [#4] }
-          { #2 [ \putest_str:n {#3} ] [ \putest_str:n {#4} ] }
-      }
-    \tl_map_inline:Nn \TestSeparators
-      {
-        \putest_cell:nn { \TestValue #1 [#3] [#4] [##1] }
-          { #2 [ \putest_str:n {#3} ] [ \putest_str:n {#4} ] [ \putest_str:n {##1} ] }
-      }
+    \putest_labels:nn {#4} { }
+    \tl_map_inline:Nn #3
+      { \putest_cell:nn { \TestValue #1 ##1 } { #2 \putest_str:n {##1} } }
     \par
   }
-\cs_new_protected:Npn \putest_cells_oo:nnn #1#2#3
+% Units with three optional arguments: two rows.
+\cs_new_protected:Npn \putest_unit_ooo:nn #1#2
   {
-    \tl_if_blank:nTF {#3}
-      { \putest_cell:nn { \TestValue #1 } { #2 } }
-      { \putest_cell:nn { \TestValue #1 [#3] } { #2 [ \putest_str:n {#3} ] } }
-    \tl_map_inline:Nn \TestSeparators
-      {
-        \putest_cell:nn { \TestValue #1 [#3] [##1] }
-          { #2 [ \putest_str:n {#3} ] [ \putest_str:n {##1} ] }
-      }
-    \par
-  }
-\cs_new_protected:Npn \putest_cells_o:nn #1#2
-  {
-    \putest_cell:nn { \TestValue #1 } { #2 }
-    \tl_map_inline:Nn \TestSeparators
-      {
-        \putest_cell:nn { \TestValue #1 [##1] }
-          { #2 [ \putest_str:n {##1} ] }
-      }
-    \par
-  }
-
-% --- Units with [prefix][exponent][separator] -------------------------------
-% #1 call, #2 name as text, #3 name for the heading.
-\cs_new_protected:Npn \putest_unit_ooo:nnn #1#2#3
-  {
-    \putest_heading:nn {#3} { [prefix] [exponent] [separator] }
-    \tl_map_inline:Nn \TestExponents
-      {
-        \putest_header:nn { prefix }
-          { exp~ \tl_if_blank:nTF {##1} { [] } { ##1 } }
-        \tl_map_inline:Nn \TestPrefixes
-          {
-            \putest_labels:nn
-              { \tl_if_blank:nTF {####1} { \texttt{[]} } { \putest_code:n {####1} } }
-              { \tl_if_blank:nTF {##1} { \texttt{[]} } { ##1 } }
-            \putest_cells_ooo:nnnn {#1} {#2} {####1} {##1}
-          }
-      }
+    \putest_variant_row:nnNn {#1} {#2} \TestVariantsA { \texttt {#2} }
+    \putest_variant_row:nnNn {#1} {#2} \TestVariantsB { }
   }
 \cs_new_protected:Npn \putest_unit_ooo:n #1
+  { \exp_args:Nc \putest_unit_ooo:nn {#1} { \c_backslash_str #1 } }
+\cs_new_protected:Npn \putest_unit_mooo:n #1
+  { \exp_args:Nco \putest_unit_mooo:Nn {#1} \TestMandatory }
+\cs_new_protected:Npn \putest_unit_mooo:Nn #1#2
   {
-    \exp_args:Nc \putest_unit_ooo:nnn {#1}
-      { \c_backslash_str #1 } {#1}
+    \putest_unit_ooo:nn { #1 {#2} }
+      { \c_backslash_str \cs_to_str:N #1 \c_left_brace_str #2 \c_right_brace_str }
   }
-
-% --- Units with [exponent][separator] and with [separator] ------------------
-\cs_new_protected:Npn \putest_unit_oo:n #1
+\cs_new_protected:Npn \putest_unit_list:nN #1#2
   {
-    \tl_map_inline:Nn \TestExponents
-      {
-        \putest_labels:nn
-          { \texttt { \c_backslash_str #1 } }
-          { \tl_if_blank:nTF {##1} { \texttt{[]} } { ##1 } }
-        \exp_args:Nc \putest_cells_oo:nnn {#1} { \c_backslash_str #1 } {##1}
-      }
+    \exp_args:Nc \putest_variant_row:nnNn {#1} { \c_backslash_str #1 } #2
+      { \texttt { \c_backslash_str #1 } }
   }
-\cs_new_protected:Npn \putest_unit_o:n #1
-  {
-    \putest_labels:nn { \texttt { \c_backslash_str #1 } } { }
-    \exp_args:Nc \putest_cells_o:nn {#1} { \c_backslash_str #1 }
-  }
+\cs_new_protected:Npn \putest_unit_oo:n #1 { \putest_unit_list:nN {#1} \TestVariantsOO }
+\cs_new_protected:Npn \putest_unit_po:n #1 { \putest_unit_list:nN {#1} \TestVariantsPO }
+\cs_new_protected:Npn \putest_unit_o:n #1 { \putest_unit_list:nN {#1} \TestVariantsO }
 
 % --- Sorting the published commands by their arguments ----------------------
-% Prefix and space commands are skipped: they are the test values.
+% Prefix and space commands are skipped: they are test values.
 \cs_new_protected:Npn \putest_skip_items:N #1
   {
     \tl_map_inline:Nn #1
@@ -227,8 +358,9 @@
   }
 \cs_new_protected:Npn \putest_classify:
   {
-    \putest_skip_items:N \TestPrefixes
+    \putest_skip_items:N \TestAllPrefixes
     \putest_skip_items:N \TestSeparators
+    \clist_set:No \l_putest_prefixsep_clist { \TestPrefixSepUnits }
     \clist_map_inline:Nn \g__physunits_published_clist
       {
         \exp_args:NNx \clist_if_in:NnF \l_putest_skip_clist { \tl_to_str:n {##1} }
@@ -239,7 +371,12 @@
             \exp_args:NV \str_case:nnF \l_putest_spec_str
               {
                 { OOO } { \seq_gput_right:Nn \g_putest_ooo_seq {##1} }
-                { OO }  { \seq_gput_right:Nn \g_putest_oo_seq {##1} }
+                { OO }
+                  {
+                    \clist_if_in:NnTF \l_putest_prefixsep_clist {##1}
+                      { \seq_gput_right:Nn \g_putest_po_seq {##1} }
+                      { \seq_gput_right:Nn \g_putest_oo_seq {##1} }
+                  }
                 { O }   { \seq_gput_right:Nn \g_putest_o_seq {##1} }
                 { mOOO } { \seq_gput_right:Nn \g_putest_mooo_seq {##1} }
               }
@@ -248,39 +385,118 @@
       }
   }
 
+% --- Part 5: options for alternative symbols --------------------------------
+% #1 key, #2 values, #3 units (code typeset after the value).
+\NewDocumentCommand \TestOption { m m m }
+  {
+    \par \addvspace { 1ex }
+    \group_begin:
+    \footnotesize \bfseries
+    \putest_labels:nn { \texttt{#1} } { }
+    \tl_map_inline:nn {#3} { \putest_head_cell:n { \putest_code:n {##1} } }
+    \par
+    \group_end:
+    \nopagebreak
+    \tl_map_inline:nn {#2}
+      {
+        \group_begin:
+        \physunitssetup { #1 = ##1 }
+        \putest_labels:nn { \hspace{1em} \texttt{##1} } { }
+        \tl_map_inline:nn {#3}
+          { \putest_cell:nn { \TestValue ####1 } { #1 = ##1 :~ \putest_str:n {####1} } }
+        \par
+        \group_end:
+      }
+  }
+
+% --- Part 3: exponents equal to 1 or 0 --------------------------------------
+% Each row is one exponent; each setting has three columns: an ordinary unit
+% with a prefix, a degree unit, and an astronomical unit.
+\dim_new:N \l_putest_hide_dim
+\dim_set:Nn \l_putest_hide_dim { 1.75cm }
+\cs_new_protected:Npn \putest_hide_cells:nn #1#2
+  {
+    % #1 setting, #2 exponent
+    \group_begin:
+    \tl_if_blank:nF {#1} { \physunitssetup {#1} }
+    \dim_set_eq:NN \l_putest_cell_dim \l_putest_hide_dim
+    \putest_cell:nn { \TestValue \meter [\kilo] [#2] }
+      { #1 :~ \c_backslash_str meter[\c_backslash_str kilo][ \tl_to_str:n {#2} ] }
+    \putest_cell:nn { \TestValue \celsius [] [#2] }
+      { #1 :~ \c_backslash_str celsius[][ \tl_to_str:n {#2} ] }
+    \putest_cell:nn { \TestValue \solarmass [#2] }
+      { #1 :~ \c_backslash_str solarmass[ \tl_to_str:n {#2} ] }
+    \group_end:
+  }
+\NewDocumentCommand \TestHide { }
+  {
+    \par \addvspace { 0.5ex }
+    \group_begin:
+    \footnotesize \bfseries
+    \dim_set_eq:NN \l_putest_cell_dim \l_putest_hide_dim
+    \putest_labels:nn { } { }
+    \tl_map_inline:Nn \TestHideSettings
+      {
+        \hbox_to_wd:nn { 3 \l_putest_hide_dim }
+          { \tl_if_blank:nTF {##1} { (defaults) } { \texttt{##1} } \hss }
+      }
+    \par
+    \putest_labels:nn { exponent } { }
+    \scriptsize
+    \tl_map_inline:Nn \TestHideSettings
+      {
+        \putest_head_cell:n { \texttt{\textbackslash meter[\textbackslash kilo]} }
+        \putest_head_cell:n { \texttt{\textbackslash celsius[]} }
+        \putest_head_cell:n { \texttt{\textbackslash solarmass} }
+      }
+    \par
+    \group_end:
+    \tl_map_inline:Nn \TestHideExponents
+      {
+        \putest_labels:nn { \texttt { [ \tl_to_str:n {##1} ] } } { }
+        \tl_map_inline:Nn \TestHideSettings { \putest_hide_cells:nn {####1} {##1} }
+        \par
+      }
+  }
+
 % --- The parts of the document ----------------------------------------------
 \NewDocumentCommand \TestClassify { } { \putest_classify: }
-\NewDocumentCommand \TestCount { m }
-  { \seq_count:c { g_putest_#1_seq } }
+\NewDocumentCommand \TestCount { m } { \seq_count:c { g_putest_#1_seq } }
+\NewDocumentCommand \TestPrefixTable { } { \putest_prefixes: }
 \NewDocumentCommand \TestOOO { }
-  { \seq_map_function:NN \g_putest_ooo_seq \putest_unit_ooo:n }
-\NewDocumentCommand \TestMandatoryUnits { }
-  { \seq_map_function:NN \g_putest_mooo_seq \putest_unit_mooo:n }
-\cs_new_protected:Npn \putest_unit_mooo:n #1
-  { \exp_args:Nco \putest_unit_mooo:Nn {#1} \TestMandatory }
-\cs_new_protected:Npn \putest_unit_mooo:Nn #1#2
   {
-    \putest_unit_ooo:nnn { #1 {#2} }
-      { \c_backslash_str \cs_to_str:N #1 \c_left_brace_str #2 \c_right_brace_str }
-      { \cs_to_str:N #1 \{ #2 \} }
+    \putest_variant_header:nN { unit } \TestVariantsA
+    \putest_variant_header:nN { } \TestVariantsB
+    \seq_map_function:NN \g_putest_ooo_seq \putest_unit_ooo:n
+  }
+\NewDocumentCommand \TestMandatoryUnits { }
+  {
+    \putest_variant_header:nN { command } \TestVariantsA
+    \putest_variant_header:nN { } \TestVariantsB
+    \seq_map_function:NN \g_putest_mooo_seq \putest_unit_mooo:n
   }
 \NewDocumentCommand \TestOO { }
   {
-    \putest_header:nn { unit } { exp }
+    \putest_variant_header:nN { unit } \TestVariantsOO
     \seq_map_function:NN \g_putest_oo_seq \putest_unit_oo:n
+  }
+\NewDocumentCommand \TestPO { }
+  {
+    \putest_variant_header:nN { unit } \TestVariantsPO
+    \seq_map_function:NN \g_putest_po_seq \putest_unit_po:n
   }
 \NewDocumentCommand \TestO { }
   {
-    \putest_header:nn { unit } { }
+    \putest_variant_header:nN { unit } \TestVariantsO
     \seq_map_function:NN \g_putest_o_seq \putest_unit_o:n
   }
 \NewDocumentCommand \TestSummary { }
   {
     \typeout { }
-    \typeout { physunits~ test:~ \int_use:N \g_putest_units_int \c_space_tl
-      units/blocks,~ \int_use:N \g_putest_cases_int \c_space_tl cases,~
-      \int_use:N \g_putest_overflow_int \c_space_tl wider~ than~ a~ cell,~
-      \int_eval:n { \seq_count:N \g_putest_other_seq } \c_space_tl not~ tested. }
+    \typeout { physunits~ test:~ \int_use:N \g_putest_cases_int \c_space_tl
+      cases,~ \int_use:N \g_putest_overflow_int \c_space_tl wider~ than~ a~ cell,~
+      \int_eval:n { \seq_count:N \g_putest_other_seq } \c_space_tl
+      commands~ not~ tested. }
     \typeout { }
     \begin{description}
       \item[Cases~ typeset] \int_use:N \g_putest_cases_int
@@ -307,42 +523,60 @@
   physunits \csname ver@physunits.sty\endcsname
 \end{center}
 
-This document typesets every unit of the physunits package with every
-combination of the optional arguments:
-\begin{center}
-\verb|<value><unit>[<prefix>][<exponent>][<separator>]|
-\end{center}
-The list of units
-comes from the package, and the arguments of each unit are read from its
-definition. The value is \TestValue.
-\begin{itemize}
-  \item Prefixes: blank, a user prefix (\texttt{k}), and every prefix command.
-  \item Exponents: blank, 2 and $-1$.
-  \item Separators: none given (the default), blank (\texttt{[]}),
-    \verb|\pThinSpace|, \verb|\pMediumSpace|, \verb|\pThickSpace|,
-    \verb|\pFullSpace|, \verb|~| and \verb|\nobreakspace|. With a blank prefix
-    and exponent, the first column uses the unit with no optional arguments.
-\end{itemize}
-Units that take a prefix: \TestCount{ooo}; commands with a mandatory
-argument (tested with \texttt{\{\TestMandatory\}}): \TestCount{mooo}; units
-without a prefix: \TestCount{oo}; units with only a separator argument:
-\TestCount{o}.
+This document tests the physunits package. The value is \TestValue.
+\begin{enumerate}
+  \item Every prefix command, with a few kinds of unit.
+  \item Every separator form, with each kind of unit (ordinary, degree and
+    variable), and the width of each space.
+  \item Exponents equal to 1 (not printed) and to 0 (the unit is not
+    printed), and other exponents, with each kind of unit and with the
+    options that control this.
+  \item Every unit, with one example of each combination of its optional
+    arguments. The units and their arguments are read from the package: units
+    that take a prefix, \TestCount{ooo}; commands with a mandatory argument
+    (tested with \texttt{\{\TestMandatory\}}), \TestCount{mooo}; units with
+    an exponent and no prefix, \TestCount{oo}; combination units with a prefix
+    and no exponent, \TestCount{po}; units with only a separator argument,
+    \TestCount{o}.
+  \item Each value of the options that change a unit's symbol, with the
+    units the option affects.
+\end{enumerate}
 Results wider than a cell are drawn in red and listed in the summary at the
 end. To find a unit, search for its name, e.g.\ \verb|\meter|.
 
-
 \small
-\section{Units with prefix, exponent and separator}
+\section{Prefixes}
+\TestPrefixTable
+
+\section{Separators}
+\TestSeparatorTable
+
+\section{Exponents}
+With the defaults, an exponent equal to 1 is not printed and a unit with an
+exponent equal to 0 is not printed at all. Each other column turns off one
+of the options.
+\TestHide
+
+\section{Units}
+\subsection{Units with prefix, exponent and separator}
 \TestOOO
 
-\section{Commands with a mandatory argument}
+\subsection{Commands with a mandatory argument}
 \TestMandatoryUnits
 
-\section{Units with exponent and separator}
+\subsection{Units with exponent and separator}
 \TestOO
 
-\section{Units with a separator only}
+\subsection{Combination units with prefix and separator}
+\TestPO
+
+\subsection{Units with a separator only}
 \TestO
+
+\section{Options for alternative symbols}
+Each row sets the option to the value shown (in a group) and typesets the
+units it affects.
+\TestOptions
 
 \section{Summary}
 \TestSummary

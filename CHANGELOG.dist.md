@@ -182,6 +182,8 @@ before the unit), as their last argument
 XeLaTeX and LuaLaTeX
 - Fixed \Angstrom under XeLaTeX and LuaLaTeX, where unicode-math replaced it
 with its own symbol, and the placement of the ring on the angstrom symbol
+- Fixed the accent of R\'e (\reaumur) under XeLaTeX and LuaLaTeX, which was
+set beside the e instead of above it
 - disable-astro-mass-radii also leaves \solarluminosity undefined
 - Units are defined under internal names and refer to each other by those
 names; the public commands are defined at the end of the package. A clash

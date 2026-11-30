@@ -184,6 +184,8 @@ before the unit), as their last argument
 XeLaTeX and LuaLaTeX
 - Fixed \Angstrom under XeLaTeX and LuaLaTeX, where unicode-math replaced it
 with its own symbol, and the placement of the ring on the angstrom symbol
+- Fixed the accent of R\'e (\reaumur) under XeLaTeX and LuaLaTeX, which was
+set beside the e instead of above it
 - disable-astro-mass-radii also leaves \solarluminosity undefined
 - Units are defined under internal names and refer to each other by those
 names; the public commands are defined at the end of the package. A clash
@@ -210,6 +212,7 @@ makeindex, so the index page numbers are correct (they were one page off)
 recreated rather than updated
 - README.md: corrected the list of files in the distributables and the steps
 for creating a distribution by hand
-- Added physunits-test.tex, a test document that typesets every unit with
-every combination of prefix, exponent and separator, and a make test target
-that builds it (not part of the distribution)
+- Added physunits-test.tex, a test document that typesets every prefix, every
+separator, the hidden exponents 1 and 0, every unit with each combination of
+its optional arguments, and every value of the options for alternative
+symbols, and a make test target that builds it (not part of the distribution)
