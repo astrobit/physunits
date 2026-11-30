@@ -83,7 +83,7 @@
 %</driver>
 % \fi
 %
-% \CheckSum{2779}
+% \CheckSum{2808}
 %
 % \CharacterTable
 %  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
@@ -249,11 +249,13 @@
 % unknown values give a warning and are otherwise ignored.
 % \end{itemize}
 %
-% \subsection{Spacing and prefixes}
+% \subsection{Spacing, prefixes and exponents}
 % \begin{description}
 % \item[\texttt{unit-space}] Values: \texttt{thin} (\cs{pThinSpace}), \texttt{medium} (\cs{pMediumSpace}), \texttt{thick} (\cs{pThickSpace}), \texttt{full} (\cs{pFullSpace}). Default \texttt{thin}; bare key \texttt{thin}. Affects the space before every unit, which it sets by defining \cs{units@separator}. Redefining \cs{units@separator} directly, as in v1.2, also works; whichever is done last takes effect.
 % \item[\texttt{degree-space}] Values: \texttt{standard} (the unit space, 123\celsius), \texttt{none} (no space, {\physunitssetup{degree-space=none}123\celsius}). Default \texttt{standard}; bare key \texttt{standard}. Affects the space before the degree units, such as \cs{celsius}. A degree unit with a prefix (m\textdegree C) always uses the unit space, unless a \meta{separator} is given.
 % \item[\texttt{deka}] Values: \texttt{da} ($\mathrm{da}$), \texttt{Da} ($\mathrm{Da}$), \texttt{D} ($\mathrm{D}$), \texttt{dk} ($\mathrm{dk}$). Default \texttt{da}; bare key \texttt{da}. Affects \cs{deka} and \cs{deca} (but not \cs{decare}, which is always daa).
+% \item[\texttt{hide-exponent-one}] Boolean, default \texttt{true}; bare key \texttt{true}. When true, an exponent of \texttt{1} is not printed: \verb|3\meter[][1]| gives 3\meter[][1]. When false it is printed, {\physunitssetup{hide-exponent-one=false}3\meter[][1]}.
+% \item[\texttt{hide-exponent-zero}] Boolean, default \texttt{true}; bare key \texttt{true}. When true, a unit with an exponent of \texttt{0} is not printed at all, together with its prefix and space: \verb|3\meter[\kilo][0]| gives 3\meter[\kilo][0]. When false it is printed, {\physunitssetup{hide-exponent-zero=false}3\meter[\kilo][0]}.
 % \end{description}
 % \subsection{Angles}
 % \begin{description}
@@ -370,7 +372,11 @@
 % The \meta{prefix} is set in roman type in front of the unit symbol; use one
 % of the prefix macros of Section~\ref{sec:prefixmacros} or plain letters.
 % The \meta{exponent} is set as a superscript, and an empty exponent prints
-% nothing. The \meta{separator} replaces the space before the unit; an empty
+% nothing. An exponent of \texttt{1} is not printed (\verb|3\meter[][1]| gives
+% 3\meter[][1]), and a unit with an exponent of \texttt{0} is not printed at
+% all, together with its space (\verb|3\meter[\kilo][0]| gives
+% 3\meter[\kilo][0]); the \texttt{hide-exponent-one} and
+% \texttt{hide-exponent-zero} options turn this off. The \meta{separator} replaces the space before the unit; an empty
 % separator removes it. For example:
 % \begin{center}
 % \begin{tabular}{ll}
@@ -1302,6 +1308,14 @@
 \cs_new_protected:Npn \__physunits_bad_value:nnn #1#2#3
   { \msg_warning:nnnnn { physunits } { unknown-value } {#1} {#2} {#3} }
 %    \end{macrocode}
+% The booleans of the \texttt{hide-exponent-one} and \texttt{hide-exponent-zero}
+% options; both are true by default.
+%    \begin{macrocode}
+\bool_new:N \l__physunits_hide_one_bool
+\bool_set_true:N \l__physunits_hide_one_bool
+\bool_new:N \l__physunits_hide_zero_bool
+\bool_set_true:N \l__physunits_hide_zero_bool
+%    \end{macrocode}
 %    \begin{macrocode}
 \keys_define:nn { physunits }
   {
@@ -1935,6 +1949,24 @@
       } ,
     combined-slash .default:n = {true} ,
 %    \end{macrocode}
+% \changes{v1.3.0}{2026/11/24}{Added the \texttt{hide-exponent-one} and \texttt{hide-exponent-zero} options.}
+% Keys \texttt{hide-exponent-one} and \texttt{hide-exponent-zero}.
+%    \begin{macrocode}
+    hide-exponent-one .code:n =
+      {
+        \str_if_eq:nnTF {#1} {false}
+          { \bool_set_false:N \l__physunits_hide_one_bool }
+          { \bool_set_true:N \l__physunits_hide_one_bool }
+      } ,
+    hide-exponent-one .default:n = {true} ,
+    hide-exponent-zero .code:n =
+      {
+        \str_if_eq:nnTF {#1} {false}
+          { \bool_set_false:N \l__physunits_hide_zero_bool }
+          { \bool_set_true:N \l__physunits_hide_zero_bool }
+      } ,
+    hide-exponent-zero .default:n = {true} ,
+%    \end{macrocode}
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{disable-astro-mass-radii} option.}
 % Key \texttt{disable-astro-mass-radii}.
 %    \begin{macrocode}
@@ -2196,13 +2228,34 @@
 % \subsection{Unit constructors}
 % \begin{macro}{\physunits@mhoprefix}
 % The expl3 helpers \verb|\__physunits_exp:n| and \verb|\__physunits_prefix:n| add an exponent or prefix only when the argument is not blank; \cs{physunits@mhoprefix} adds the mho gap after a non-blank prefix.
+% \verb|\__physunits_exp:n| also leaves out an exponent of 1 when
+% \verb|\l__physunits_hide_one_bool| is true (the \texttt{hide-exponent-one}
+% option), and \verb|\__physunits_unless_zero:nn| typesets its second argument
+% (the whole unit, with its separator) only if the exponent, its first
+% argument, is not 0 or \verb|\l__physunits_hide_zero_bool| (the
+% \texttt{hide-exponent-zero} option) is false. The exponent must be exactly
+% \texttt{1} or \texttt{0}; other forms, such as \texttt{+1} or \texttt{1.0},
+% are printed.
 %    \begin{macrocode}
-\cs_new:Npn \__physunits_exp:n #1 { \tl_if_blank:nF {#1} { ^{#1} } }
+\cs_new:Npn \__physunits_exp:n #1
+  {
+    \tl_if_blank:nF {#1}
+      {
+        \bool_lazy_and:nnF { \l__physunits_hide_one_bool } { \str_if_eq_p:nn {#1} {1} }
+          { ^{#1} }
+      }
+  }
+\cs_new:Npn \__physunits_unless_zero:nn #1#2
+  {
+    \bool_lazy_and:nnF { \l__physunits_hide_zero_bool } { \str_if_eq_p:nn {#1} {0} }
+      {#2}
+  }
 \cs_new:Npn \__physunits_prefix:n #1 { \tl_if_blank:nF {#1} { \mathrm{#1} } }
 \cs_new:Npn \physunits@mhoprefix #1 { \tl_if_blank:nF {#1} { #1 \physunits@mho@gap } }
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\physunits@unit,\physunits@degreeUnit,\physunits@variableUnit}
+% \changes{v1.3.0}{2026/11/24}{An exponent of 1 is not printed, and a unit with an exponent of 0 is not printed at all, unless the \texttt{hide-exponent-one} or \texttt{hide-exponent-zero} option is false.}
 % \changes{v1.3.0}{2026/11/24}{\cs{physunits@degreeUnit}: the prefix is set before the degree sign (m\textdegree C), as the SI writes it.}
 % \changes{v1.3.0}{2026/11/24}{The degree units and \cs{punitDeg} default to the degree separator, so the \texttt{degree-space} option takes effect.}
 % \changes{v1.3.0}{2026/11/24}{\cs{physunits@degreeUnit}: with a prefix and no explicit separator, the unit space is used instead of the degree space, so that the \texttt{none} value of \texttt{degree-space} does not join the value and the prefix.}
@@ -2219,9 +2272,9 @@
       { \tl_if_blank:nTF {#1} { \physunits@degree@separator } { \physunits@units@separator } }
       {#2}
   }
-\NewDocumentCommand\physunits@unit{mO{}O{}O{\physunits@units@separator}}{\ensuremath{#4\mathrm{#2#1}\__physunits_exp:n{#3}}}
-\NewDocumentCommand\physunits@degreeUnit{mO{}O{}O{\physunits@degree@separator}}{\ensuremath{\__physunits_degree_sep:nn{#2}{#4}\__physunits_prefix:n{#2}{}^{\circ}\mathrm{#1}\__physunits_exp:n{#3}}}
-\NewDocumentCommand\physunits@variableUnit{mO{}O{}O{\physunits@units@separator}}{\ensuremath{#4\__physunits_prefix:n{#2}#1\__physunits_exp:n{#3}}}
+\NewDocumentCommand\physunits@unit{mO{}O{}O{\physunits@units@separator}}{\__physunits_unless_zero:nn{#3}{\ensuremath{#4\mathrm{#2#1}\__physunits_exp:n{#3}}}}
+\NewDocumentCommand\physunits@degreeUnit{mO{}O{}O{\physunits@degree@separator}}{\__physunits_unless_zero:nn{#3}{\ensuremath{\__physunits_degree_sep:nn{#2}{#4}\__physunits_prefix:n{#2}{}^{\circ}\mathrm{#1}\__physunits_exp:n{#3}}}}
+\NewDocumentCommand\physunits@variableUnit{mO{}O{}O{\physunits@units@separator}}{\__physunits_unless_zero:nn{#3}{\ensuremath{#4\__physunits_prefix:n{#2}#1\__physunits_exp:n{#3}}}}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\physunits@units@separator}

@@ -86,6 +86,9 @@ grouped by quantity
 au, gram, liter, kcal, Cal, btu, tonTNT, amu, and the imperial area, volume
 and length units, among others), combined-slash for the combination units,
 and degree-space
+- Added the hide-exponent-one and hide-exponent-zero options (both default
+true): an exponent of 1 is not printed, and a unit with an exponent of 0 is
+not printed at all, together with its prefix and space
 - Added named spacing macros (\pThinSpace, \pMediumSpace, \pThickSpace,
 \pFullSpace)
 - Added mho units (\mhounit, \statmho and \abmho, with synonyms \Mho,
@@ -143,6 +146,9 @@ set the subscript of the Earth, solar and lunar masses, radii and the solar
 luminosity. The moon symbol is \leftmoon from wasysym, which must be
 loaded; without it a warning is given and L is used
 ### Changed
+- An exponent of 1 is no longer printed (\meter[][1] gives m, not m^1), and a
+unit with an exponent of 0 is no longer printed (3\meter[][0] gives 3); use
+hide-exponent-one=false and hide-exponent-zero=false for the v1.2 behavior
 - All unit macros reimplemented with \NewDocumentCommand; each takes
 optional prefix, exponent and separator arguments, in that order. Units that
 do not take SI prefixes (e.g. \Min, \h) no longer accept a prefix
