@@ -83,7 +83,7 @@
 %</driver>
 % \fi
 %
-% \CheckSum{2773}
+% \CheckSum{2783}
 %
 % \CharacterTable
 %  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
@@ -302,6 +302,7 @@
 % \item[\texttt{fluid-ounce}] Values: \texttt{fl-oz} ($\mathrm{fl\nobreakspace oz}$), \texttt{fl.-oz} ($\mathrm{fl.\nobreakspace oz}$), \texttt{oz.-fl} ($\mathrm{oz.\nobreakspace fl}$). Default \texttt{fl-oz}; bare key \texttt{fl-oz}. Affects \cs{fluidounce}.
 % \item[\texttt{tablespoon}] Values: \texttt{tbsp} ($\mathrm{tbsp.}$), \texttt{Tbsp} ($\mathrm{Tbsp.}$), \texttt{Tb} ($\mathrm{Tb.}$), \texttt{T} ($\mathrm{T.}$). Default \texttt{tbsp}; bare key \texttt{tbsp}. Affects \cs{tablespoon}.
 % \item[\texttt{cup}] Values: \texttt{c} ($\mathrm{c.}$), \texttt{C} ($\mathrm{C.}$), \texttt{cup} ($\mathrm{cup}$). Default \texttt{c}; bare key \texttt{c}. Affects \cs{cupunit}.
+% \item[\texttt{gallon}] Values: \texttt{gal} ($\mathrm{gal}$), \texttt{imp-gal} ($\mathrm{imp\nobreakspace gal}$), \texttt{US-gal} ($\mathrm{US\nobreakspace gal}$). Default \texttt{gal}; bare key \texttt{gal}. Affects \cs{gallon} and its synonym \cs{gal}; \cs{imperialgallon} and \cs{USgallon} always show their own symbols.
 % \item[\texttt{cuin}] Values: \texttt{cuin} ($\mathrm{cu\nobreakspace in}$), \texttt{in3} ($\mathrm{in}^{3}$). Default \texttt{cuin}; bare key \texttt{cuin}. Affects \cs{cuin}.
 % \item[\texttt{cuft}] Values: \texttt{cuft} ($\mathrm{cu\nobreakspace ft}$), \texttt{ft3} ($\mathrm{ft}^{3}$). Default \texttt{cuft}; bare key \texttt{cuft}. Affects \cs{cuft}.
 % \item[\texttt{cuyd}] Values: \texttt{cuyd} ($\mathrm{cu\nobreakspace yd}$), \texttt{yd3} ($\mathrm{yd}^{3}$). Default \texttt{cuyd}; bare key \texttt{cuyd}. Affects \cs{cuyd}.
@@ -658,7 +659,7 @@
 % \subsubsection{Imperial, US customary and historical units}
 % \begin{itemize}
 % \item \SpecialUsageIndex{\gallon}\index{Volume>gallon=\cs{gallon}|usage}\SpecialUsageIndex{\gal}\index{Volume>gal=\cs{gal}|usage}\ignorespaces
-% \cs{gallon}\oarg{exponent}\oarg{separator}\newline gallon, $\gallon[][]$. Synonym: \cs{gal}.
+% \cs{gallon}\oarg{exponent}\oarg{separator}\newline gallon, $\gallon[][]$. Synonym: \cs{gal}. Its symbol is set by the \texttt{gallon} option.
 % \item \SpecialUsageIndex{\imperialgallon}\index{Volume>imperialgallon=\cs{imperialgallon}|usage}\SpecialUsageIndex{\impgal}\index{Volume>impgal=\cs{impgal}|usage}\ignorespaces
 % \cs{imperialgallon}\oarg{exponent}\oarg{separator}\newline imperial gallon, $\imperialgallon[][]$. Synonym: \cs{impgal}.
 % \item \SpecialUsageIndex{\USgallon}\index{Volume>USgallon=\cs{USgallon}|usage}\SpecialUsageIndex{\usgal}\index{Volume>usgal=\cs{usgal}|usage}\ignorespaces
@@ -1499,6 +1500,19 @@
     cup / unknown .code:n = { \__physunits_bad_value:nn {cup} {c,~C,~or~cup} } ,
     cup .default:n = {c},
     cup .initial:n = {c},
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\gallon@unit}
+% \changes{v1.3.0}{2026/11/24}{Added the \texttt{gallon} option.}
+% Key \texttt{gallon}.
+%    \begin{macrocode}
+    gallon .choice: ,
+    gallon / gal .code:n = {\DeclareRobustCommand{\gallon@unit}{gal}} ,
+    gallon / imp-gal .code:n = {\DeclareRobustCommand{\gallon@unit}{imp\nobreakspace gal}} ,
+    gallon / US-gal .code:n = {\DeclareRobustCommand{\gallon@unit}{US\nobreakspace gal}} ,
+    gallon / unknown .code:n = { \__physunits_bad_value:nn {gallon} {gal,~imp-gal,~or~US-gal} } ,
+    gallon .default:n = {gal},
+    gallon .initial:n = {gal},
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\liter@unit}
@@ -2699,8 +2713,9 @@
 % \begin{macro}{\gallon,\gal}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{gallon}.}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{gal}.}
+% \changes{v1.3.0}{2026/11/24}{\cs{gallon}: symbol set by the \texttt{gallon} option.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@gallon{O{}O{\physunits@units@separator}}{\physunits@unit{gal}[][#1][#2]}
+\NewDocumentCommand\physunits@u@gallon{O{}O{\physunits@units@separator}}{\physunits@unit{\gallon@unit}[][#1][#2]}
 \NewDocumentCommand\physunits@u@gal{O{}O{\physunits@units@separator}}{\physunits@u@gallon[#1][#2]}
 %    \end{macrocode}
 % \end{macro}

@@ -127,6 +127,8 @@ disabled command still work
 - Added \cupunit (with a cup option: c., C., or cup) and \KLOC (synonym of
 \kloc), and \loc and \LOC (line of code), whose prefix can be any text, e.g.
 \loc[K] for KLOC or \loc[\mega] for MLOC
+- Added the gallon option (gal, imp-gal or US-gal; default gal), which sets
+the symbol of \gallon and \gal
 - Added \masssolar, \massjupiter, \massearth, \massmoon, \radiussolar,
 \radiusjupiter, \radiusearth, \radiusmoon and \luminositysolar as
 synonyms of the astronomical units; disable-astro-mass-radii covers them too
