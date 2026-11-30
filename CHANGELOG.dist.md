@@ -86,7 +86,8 @@ and length units, among others), combined-slash for the combination units,
 and degree-space
 - Added named spacing macros (\pThinSpace, \pMediumSpace, \pThickSpace,
 \pFullSpace)
-- Added mho units (\mhounit and others), using the font's mho glyph when amssymb or unicode-math is
+- Added mho units (\mhounit, \statmho and \abmho, with synonyms \Mho,
+\statMho and \abMho), using the font's mho glyph when amssymb or unicode-math is
 loaded and a rotated Omega otherwise, with a small gap after a prefix
 - Added a table of contents, a section on where to obtain the package, a
 license section, an AI usage statement, and attribution for the shear code

@@ -83,7 +83,7 @@
 %</driver>
 % \fi
 %
-% \CheckSum{2677}
+% \CheckSum{2689}
 %
 % \CharacterTable
 %  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
@@ -189,15 +189,6 @@
 % The author would like to thank Brian Dunn for catching bugs in the
 % temperature units and kcal, leading to changes in v1.0.4.
 %
-% AI (Claude, by Anthropic) was used in the development of v1.3.0. It was
-% used to test the package and find bugs, to check compatibility with v1.2.0,
-% and to suggest and implement fixes. It also merged the new commands into the
-% .dtx file used to generate the package, wrote much of the documentation (the
-% unit descriptions, index entries and change log), and helped research the
-% license of the shear code taken from Stack Exchange. The author reviewed all
-% AI-generated code and text, made the design decisions, and is responsible
-% for the content of the package.
-%
 % \changes{v1.3.0}{2026/11/24}{Added attribution for the shear code.}
 % The shear used for the upright micro sign under pdf\TeX\
 % (\cs{physunits@slantbox}) is adapted from the \cs{slantbox} macro in an
@@ -206,6 +197,18 @@
 % Steven B.~Segletes, whose answer at
 % \url{https://tex.stackexchange.com/a/230220} led to that code. Bruno
 % Le Floch kindly gave permission to distribute this code under the LPPL.
+%
+% AI (Claude, by Anthropic) was used in the development of v1.3.0. It was
+% used to test the package and find bugs, to check compatibility with v1.2.0
+% and with older \LaTeX\ releases (back to 2020-10-01), and to suggest and
+% implement fixes and new features. It restructured the code so that any
+% command can be disabled, converted the option handling to expl3 keys, and
+% merged the new commands into the .dtx file used to generate the package.
+% It also wrote much of the documentation (the unit descriptions, index
+% entries and change log), revised the readme files, changelogs and makefiles,
+% and helped research the license of the shear code taken from Stack
+% Exchange. The author reviewed all AI-generated code and text, made the
+% design decisions, and is responsible for the content of the package.
 %
 % \section{License}\label{sec:license}
 % \changes{v1.3.0}{2026/11/24}{Added license section.}
@@ -872,8 +875,8 @@
 % \cs{statvolt}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline statvolt, $\statvolt[][][]$. Synonym: \cs{statV}.
 % \item \SpecialUsageIndex{\statohm}\SpecialUsageIndex{\statOhm}\index{Electricity and magnetism>statohm=\cs{statohm}|usage}\index{Electricity and magnetism>statOhm=\cs{statOhm}|usage}\ignorespaces
 % \cs{statohm}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline statohm, $\statohm[][][]$. Synonym: \cs{statOhm}.
-% \item \SpecialUsageIndex{\statmho}\index{Electricity and magnetism>statmho=\cs{statmho}|usage}\ignorespaces
-% \cs{statmho}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline statmho, $\statmho[][][]$.
+% \item \SpecialUsageIndex{\statmho}\index{Electricity and magnetism>statmho=\cs{statmho}|usage}\SpecialUsageIndex{\statMho}\index{Electricity and magnetism>statMho=\cs{statMho}|usage}\ignorespaces
+% \cs{statmho}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline statmho, $\statmho[][][]$. Synonym: \cs{statMho}.
 % \item \SpecialUsageIndex{\statsiemens}\SpecialUsageIndex{\statS}\index{Electricity and magnetism>statsiemens=\cs{statsiemens}|usage}\index{Electricity and magnetism>statS=\cs{statS}|usage}\ignorespaces
 % \cs{statsiemens}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline statsiemens, $\statsiemens[][][]$. Synonym: \cs{statS}.
 % \item \SpecialUsageIndex{\stathenry}\SpecialUsageIndex{\statH}\index{Electricity and magnetism>stathenry=\cs{stathenry}|usage}\index{Electricity and magnetism>statH=\cs{statH}|usage}\ignorespaces
@@ -894,8 +897,8 @@
 % \cs{abvolt}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline abvolt, $\abvolt[][][]$. Synonym: \cs{abV}.
 % \item \SpecialUsageIndex{\abohm}\SpecialUsageIndex{\abOhm}\index{Electricity and magnetism>abohm=\cs{abohm}|usage}\index{Electricity and magnetism>abOhm=\cs{abOhm}|usage}\ignorespaces
 % \cs{abohm}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline abohm, $\abohm[][][]$. Synonym: \cs{abOhm}.
-% \item \SpecialUsageIndex{\abmho}\index{Electricity and magnetism>abmho=\cs{abmho}|usage}\ignorespaces
-% \cs{abmho}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline abmho, $\abmho[][][]$.
+% \item \SpecialUsageIndex{\abmho}\index{Electricity and magnetism>abmho=\cs{abmho}|usage}\SpecialUsageIndex{\abMho}\index{Electricity and magnetism>abMho=\cs{abMho}|usage}\ignorespaces
+% \cs{abmho}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline abmho, $\abmho[][][]$. Synonym: \cs{abMho}.
 % \item \SpecialUsageIndex{\abhenry}\SpecialUsageIndex{\abH}\index{Electricity and magnetism>abhenry=\cs{abhenry}|usage}\index{Electricity and magnetism>abH=\cs{abH}|usage}\ignorespaces
 % \cs{abhenry}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline abhenry, $\abhenry[][][]$. Synonym: \cs{abH}.
 % \item \SpecialUsageIndex{\abfarad}\SpecialUsageIndex{\abF}\index{Electricity and magnetism>abfarad=\cs{abfarad}|usage}\index{Electricity and magnetism>abF=\cs{abF}|usage}\ignorespaces
@@ -917,8 +920,8 @@
 % \end{itemize}
 % \subsubsection{Imperial, US customary and historical units}
 % \begin{itemize}
-% \item \SpecialUsageIndex{\mhounit}\index{Electricity and magnetism>mhounit=\cs{mhounit}|usage}\ignorespaces
-% \cs{mhounit}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline mho (reciprocal ohm); named \cs{mhounit} because \cs{mho} is a math symbol, $\mhounit[][][]$.
+% \item \SpecialUsageIndex{\mhounit}\index{Electricity and magnetism>mhounit=\cs{mhounit}|usage}\SpecialUsageIndex{\Mho}\index{Electricity and magnetism>Mho=\cs{Mho}|usage}\ignorespaces
+% \cs{mhounit}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline mho (reciprocal ohm), $\mhounit[][][]$. Synonym: \cs{Mho}. Named \cs{mhounit} because \cs{mho} is a math symbol.
 % \end{itemize}
 % \subsection{Temperature}
 % \subsubsection{SI units}
@@ -3242,10 +3245,12 @@
 \NewDocumentCommand\physunits@u@statOhm{O{}O{}O{\physunits@units@separator}}{\physunits@u@statohm[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
-% \begin{macro}{\statmho}
+% \begin{macro}{\statmho,\statMho}
+% \changes{v1.3.0}{2026/11/24}{Added \cs{statMho}.}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{statmho}.}
 %    \begin{macrocode}
 \NewDocumentCommand\physunits@u@statmho{O{}O{}O{\physunits@units@separator}}{\physunits@unit{stat\physunits@mho}[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@statMho{O{}O{}O{\physunits@units@separator}}{\physunits@u@statmho[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\statsiemens,\statS}
@@ -3318,10 +3323,12 @@
 \NewDocumentCommand\physunits@u@abOhm{O{}O{}O{\physunits@units@separator}}{\physunits@u@abohm[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
-% \begin{macro}{\abmho}
+% \begin{macro}{\abmho,\abMho}
+% \changes{v1.3.0}{2026/11/24}{Added \cs{abMho}.}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{abmho}.}
 %    \begin{macrocode}
 \NewDocumentCommand\physunits@u@abmho{O{}O{}O{\physunits@units@separator}}{\physunits@unit{ab\physunits@mho}[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@abMho{O{}O{}O{\physunits@units@separator}}{\physunits@u@abmho[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\abhenry,\abH}
@@ -3398,10 +3405,12 @@
 %    \end{macrocode}
 % \end{macro}
 % \subsubsection{Imperial, US customary and historical units}
-% \begin{macro}{\mhounit}
+% \begin{macro}{\mhounit,\Mho}
+% \changes{v1.3.0}{2026/11/24}{Added \cs{Mho}.}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{mhounit}.}
 %    \begin{macrocode}
 \NewDocumentCommand\physunits@u@mhounit{O{}O{}O{\physunits@units@separator}}{\physunits@unit{\physunits@mho}[\physunits@mhoprefix{#1}][#2][#3]}
+\NewDocumentCommand\physunits@u@Mho{O{}O{}O{\physunits@units@separator}}{\physunits@u@mhounit[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \subsection{Temperature}
@@ -4187,7 +4196,7 @@
     nucleotideunit, dobsonunit, tonneC, tonneCOtwo, tonneCOtwoeq, nibble,
     nybble, bit, byte, baud, flop, kloc, percent, permille, ppm, ppb, mps,
     mpss, Nm, bps, Bps, Wh, Ah, molar,
-    KLOC, loc, LOC, cupunit, watthour, Watthour, WattHour, amperehour, Amperehour, AmpereHour, masssolar, massjupiter, massearth, massmoon, radiussolar, radiusjupiter, radiusearth, radiusmoon, luminositysolar
+    KLOC, loc, LOC, statMho, abMho, Mho, cupunit, watthour, Watthour, WattHour, amperehour, Amperehour, AmpereHour, masssolar, massjupiter, massearth, massmoon, radiussolar, radiusjupiter, radiusearth, radiusmoon, luminositysolar
   }
   { \__physunits_publish:nn {N} {#1} }
 \clist_map_inline:nn
