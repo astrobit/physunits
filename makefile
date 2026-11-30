@@ -9,9 +9,12 @@ LATEXMKRC = -e '$$makeindex = q/makeindex -s gind.ist %O -o %D %S/' \
 	-e 'sub makeglo { return system(qq/makeindex -s gglo.ist -o "$$_[0].gls" "$$_[0].glo"/) }' \
 	-e 'push @generated_exts, qw(glo gls hd)'
 
-.PHONY: all clean localinstall localuninstall localinstallcheck distinstall distuninstall distinstallcheck dist installcheck
+.PHONY: all test clean localinstall localuninstall localinstallcheck distinstall distuninstall distinstallcheck dist installcheck
 
 all: $(pkgname).pdf
+
+# Test document: every unit with every prefix, exponent and separator.
+test: $(pkgname)-test.pdf
 
 .PRECIOUS: %.sty %.dtx %.pdf
 .DELETE_ON_ERROR:
@@ -33,6 +36,18 @@ else
 	makeindex -s gind.ist -o $(pkgname).ind $(pkgname).idx
 	makeindex -s gglo.ist -o $(pkgname).gls $(pkgname).glo
 	xelatex $(LATEXFLAGS) $(pkgname).dtx
+endif
+
+# The test document uses the same engine as the documentation. It has a table
+# of contents, so the direct rule runs XeLaTeX three times.
+$(pkgname)-test.pdf: $(pkgname)-test.tex $(pkgname).sty
+ifneq (,$(LATEXMK))
+	$(LATEXMK) -xelatex $(LATEXFLAGS) $(pkgname)-test.tex
+	touch $@
+else
+	xelatex $(LATEXFLAGS) $(pkgname)-test.tex
+	xelatex $(LATEXFLAGS) $(pkgname)-test.tex
+	xelatex $(LATEXFLAGS) $(pkgname)-test.tex
 endif
 
 clean:

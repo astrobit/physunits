@@ -1,0 +1,359 @@
+% physunits-test.tex
+%
+% Test document for the physunits package: typesets every unit with every
+% combination of the optional prefix, exponent and separator arguments,
+%
+%   <value><unit>[<prefix>][<exponent>][<separator>]
+%
+% The list of units is taken from the package itself (every command it
+% publishes), and the arguments each unit takes are read from its definition,
+% so new units are tested without changing this file. Build it with
+%
+%   make test
+%
+% A unit that gives an error stops the build. Results wider than a table cell
+% are drawn in red and listed in the summary at the end, which also lists any
+% command whose arguments this file does not recognize.
+%
+% Copyright (C) 2026 Brian W. Mulligan
+% This file may be distributed and/or modified under the conditions of the
+% LaTeX Project Public License, either version 1.3c of this license or (at
+% your option) any later version.
+\documentclass[10pt]{article}
+\usepackage[letterpaper,landscape,margin=1.2cm,top=1.4cm,bottom=1.6cm]{geometry}
+\usepackage{xcolor}
+\usepackage{multicol}
+% \GetDocumentCommandArgSpec is in the LaTeX kernel only from 2024; with older
+% kernels it comes from xparse.
+\usepackage{xparse}
+\usepackage{physunits}
+\usepackage[hidelinks,bookmarksdepth=2]{hyperref}
+
+% ---------------------------------------------------------------------------
+% Test values. Each list is a sequence of braced items; {} is a blank argument.
+% They are defined before \ExplSyntaxOn so that ~ is the usual tie.
+% ---------------------------------------------------------------------------
+\newcommand\TestValue{123}
+% All prefix commands of the package, plus a user-specified prefix (k).
+\newcommand\TestPrefixes{%
+  {}{k}%
+  {\quetta}{\ronna}{\yotta}{\zetta}{\exa}{\peta}{\tera}{\giga}%
+  {\hebdo}{\Hebdo}{\mega}{\myria}{\kilo}{\hecto}{\deka}{\deca}%
+  {\deci}{\centi}{\milli}{\micro}{\nano}{\pico}{\femto}{\atto}%
+  {\zepto}{\yocto}{\ronto}{\quecto}}
+\newcommand\TestExponents{{}{2}{-1}}
+% Separators given as an argument. The default (no separator argument) is
+% always tested as well, in the first column.
+\newcommand\TestSeparators{%
+  {}{\pThinSpace}{\pMediumSpace}{\pThickSpace}{\pFullSpace}{~}{\nobreakspace}}
+% The mandatory argument used for commands that take one (\punit and similar).
+\newcommand\TestMandatory{Pl}
+
+\ExplSyntaxOn
+\dim_new:N \l_putest_cell_dim
+\dim_new:N \l_putest_labela_dim
+\dim_new:N \l_putest_labelb_dim
+\dim_set:Nn \l_putest_cell_dim { 2.75cm }
+\dim_set:Nn \l_putest_labela_dim { 2.0cm }
+\dim_set:Nn \l_putest_labelb_dim { 1.2cm }
+\int_new:N \g_putest_cases_int
+\int_new:N \g_putest_units_int
+\int_new:N \g_putest_overflow_int
+\seq_new:N \g_putest_overflow_seq
+\dim_new:N \g_putest_max_dim
+\tl_new:N \g_putest_max_tl
+\clist_new:N \l_putest_skip_clist
+\seq_new:N \g_putest_other_seq
+\seq_new:N \g_putest_ooo_seq
+\seq_new:N \g_putest_oo_seq
+\seq_new:N \g_putest_o_seq
+\seq_new:N \g_putest_mooo_seq
+\str_new:N \l_putest_spec_str
+\box_new:N \l_putest_box
+\tl_new:N \l_putest_call_tl
+
+% --- Printing code as text --------------------------------------------------
+% \putest_code:n {tokens} prints the tokens as typed, e.g. \kilo, ~ or [].
+\cs_new:Npn \putest_str:n #1
+  { \tl_if_blank:nTF {#1} { } { \tl_to_str:n {#1} } }
+\cs_new_protected:Npn \putest_code:n #1
+  { \texttt { \putest_str:n {#1} } }
+
+% --- One table cell ---------------------------------------------------------
+% #1 the code to typeset, #2 its description for the summary.
+\cs_new_protected:Npn \putest_cell:nn #1#2
+  {
+    \hbox_set:Nn \l_putest_box {#1}
+    \int_gincr:N \g_putest_cases_int
+    \dim_compare:nNnT { \box_wd:N \l_putest_box } > { \g_putest_max_dim }
+      {
+        \dim_gset:Nn \g_putest_max_dim { \box_wd:N \l_putest_box }
+        \tl_gset:Nx \g_putest_max_tl {#2}
+      }
+    \dim_compare:nNnTF { \box_wd:N \l_putest_box } > { \l_putest_cell_dim }
+      {
+        \int_gincr:N \g_putest_overflow_int
+        \seq_gput_right:Nx \g_putest_overflow_seq {#2}
+        \hbox_to_wd:nn { \l_putest_cell_dim } { \color{red} #1 \hss }
+      }
+      { \hbox_to_wd:nn { \l_putest_cell_dim } { \box_use:N \l_putest_box \hss } }
+  }
+
+% --- Row labels and column headings -----------------------------------------
+\cs_new_protected:Npn \putest_labels:nn #1#2
+  {
+    \noindent
+    \hbox_to_wd:nn { \l_putest_labela_dim } { #1 \hss }
+    \hbox_to_wd:nn { \l_putest_labelb_dim } { #2 \hss }
+  }
+% #1 #2: headings of the two label columns.
+\cs_new_protected:Npn \putest_header:nn #1#2
+  {
+    \par \addvspace { 0.5ex }
+    \group_begin:
+    \footnotesize \bfseries
+    \putest_labels:nn {#1} {#2}
+    \hbox_to_wd:nn { \l_putest_cell_dim } { (none) \hss }
+    \tl_map_inline:Nn \TestSeparators
+      {
+        \hbox_to_wd:nn { \l_putest_cell_dim }
+          { \tl_if_blank:nTF {##1} { \texttt{[]} } { \putest_code:n {##1} } \hss }
+      }
+    \par
+    \group_end:
+    \nopagebreak
+  }
+\cs_new_protected:Npn \putest_heading:nn #1#2
+  {
+    \int_gincr:N \g_putest_units_int
+    \subsection* { \texttt { \textbackslash #1 } \quad
+      \normalfont\small #2 }
+    \addcontentsline { toc } { subsection } { \texttt { \textbackslash #1 } }
+    \nopagebreak
+  }
+
+% --- Cells for one row ------------------------------------------------------
+% #1 call (the unit, with any mandatory argument), #2 its name as text,
+% #3 prefix, #4 exponent. The row has the default separator, then each one
+% in \TestSeparators. With a blank prefix and exponent the default-separator
+% cell uses the unit with no optional arguments at all.
+\cs_new_protected:Npn \putest_cells_ooo:nnnn #1#2#3#4
+  {
+    \bool_lazy_and:nnTF { \tl_if_blank_p:n {#3} } { \tl_if_blank_p:n {#4} }
+      { \putest_cell:nn { \TestValue #1 } { #2 } }
+      {
+        \putest_cell:nn { \TestValue #1 [#3] [#4] }
+          { #2 [ \putest_str:n {#3} ] [ \putest_str:n {#4} ] }
+      }
+    \tl_map_inline:Nn \TestSeparators
+      {
+        \putest_cell:nn { \TestValue #1 [#3] [#4] [##1] }
+          { #2 [ \putest_str:n {#3} ] [ \putest_str:n {#4} ] [ \putest_str:n {##1} ] }
+      }
+    \par
+  }
+\cs_new_protected:Npn \putest_cells_oo:nnn #1#2#3
+  {
+    \tl_if_blank:nTF {#3}
+      { \putest_cell:nn { \TestValue #1 } { #2 } }
+      { \putest_cell:nn { \TestValue #1 [#3] } { #2 [ \putest_str:n {#3} ] } }
+    \tl_map_inline:Nn \TestSeparators
+      {
+        \putest_cell:nn { \TestValue #1 [#3] [##1] }
+          { #2 [ \putest_str:n {#3} ] [ \putest_str:n {##1} ] }
+      }
+    \par
+  }
+\cs_new_protected:Npn \putest_cells_o:nn #1#2
+  {
+    \putest_cell:nn { \TestValue #1 } { #2 }
+    \tl_map_inline:Nn \TestSeparators
+      {
+        \putest_cell:nn { \TestValue #1 [##1] }
+          { #2 [ \putest_str:n {##1} ] }
+      }
+    \par
+  }
+
+% --- Units with [prefix][exponent][separator] -------------------------------
+% #1 call, #2 name as text, #3 name for the heading.
+\cs_new_protected:Npn \putest_unit_ooo:nnn #1#2#3
+  {
+    \putest_heading:nn {#3} { [prefix] [exponent] [separator] }
+    \tl_map_inline:Nn \TestExponents
+      {
+        \putest_header:nn { prefix }
+          { exp~ \tl_if_blank:nTF {##1} { [] } { ##1 } }
+        \tl_map_inline:Nn \TestPrefixes
+          {
+            \putest_labels:nn
+              { \tl_if_blank:nTF {####1} { \texttt{[]} } { \putest_code:n {####1} } }
+              { \tl_if_blank:nTF {##1} { \texttt{[]} } { ##1 } }
+            \putest_cells_ooo:nnnn {#1} {#2} {####1} {##1}
+          }
+      }
+  }
+\cs_new_protected:Npn \putest_unit_ooo:n #1
+  {
+    \exp_args:Nc \putest_unit_ooo:nnn {#1}
+      { \c_backslash_str #1 } {#1}
+  }
+
+% --- Units with [exponent][separator] and with [separator] ------------------
+\cs_new_protected:Npn \putest_unit_oo:n #1
+  {
+    \tl_map_inline:Nn \TestExponents
+      {
+        \putest_labels:nn
+          { \texttt { \c_backslash_str #1 } }
+          { \tl_if_blank:nTF {##1} { \texttt{[]} } { ##1 } }
+        \exp_args:Nc \putest_cells_oo:nnn {#1} { \c_backslash_str #1 } {##1}
+      }
+  }
+\cs_new_protected:Npn \putest_unit_o:n #1
+  {
+    \putest_labels:nn { \texttt { \c_backslash_str #1 } } { }
+    \exp_args:Nc \putest_cells_o:nn {#1} { \c_backslash_str #1 }
+  }
+
+% --- Sorting the published commands by their arguments ----------------------
+% Prefix and space commands are skipped: they are the test values.
+\cs_new_protected:Npn \putest_skip_items:N #1
+  {
+    \tl_map_inline:Nn #1
+      {
+        \tl_if_single_token:nT {##1}
+          { \token_if_cs:NT ##1 { \clist_put_right:Nx \l_putest_skip_clist { \cs_to_str:N ##1 } } }
+      }
+  }
+\cs_new_protected:Npn \putest_classify:
+  {
+    \putest_skip_items:N \TestPrefixes
+    \putest_skip_items:N \TestSeparators
+    \clist_map_inline:Nn \g__physunits_published_clist
+      {
+        \exp_args:NNx \clist_if_in:NnF \l_putest_skip_clist { \tl_to_str:n {##1} }
+          {
+            \exp_args:Nc \GetDocumentCommandArgSpec { physunits@u@##1 }
+            \str_set:Nx \l_putest_spec_str { \tl_to_str:N \ArgumentSpecification }
+            \regex_replace_all:nnN { \{ [^\}]* \} } { } \l_putest_spec_str
+            \exp_args:NV \str_case:nnF \l_putest_spec_str
+              {
+                { OOO } { \seq_gput_right:Nn \g_putest_ooo_seq {##1} }
+                { OO }  { \seq_gput_right:Nn \g_putest_oo_seq {##1} }
+                { O }   { \seq_gput_right:Nn \g_putest_o_seq {##1} }
+                { mOOO } { \seq_gput_right:Nn \g_putest_mooo_seq {##1} }
+              }
+              { \seq_gput_right:Nx \g_putest_other_seq { ##1 ~ ( \l_putest_spec_str ) } }
+          }
+      }
+  }
+
+% --- The parts of the document ----------------------------------------------
+\NewDocumentCommand \TestClassify { } { \putest_classify: }
+\NewDocumentCommand \TestCount { m }
+  { \seq_count:c { g_putest_#1_seq } }
+\NewDocumentCommand \TestOOO { }
+  { \seq_map_function:NN \g_putest_ooo_seq \putest_unit_ooo:n }
+\NewDocumentCommand \TestMandatoryUnits { }
+  { \seq_map_function:NN \g_putest_mooo_seq \putest_unit_mooo:n }
+\cs_new_protected:Npn \putest_unit_mooo:n #1
+  { \exp_args:Nco \putest_unit_mooo:Nn {#1} \TestMandatory }
+\cs_new_protected:Npn \putest_unit_mooo:Nn #1#2
+  {
+    \putest_unit_ooo:nnn { #1 {#2} }
+      { \c_backslash_str \cs_to_str:N #1 \c_left_brace_str #2 \c_right_brace_str }
+      { \cs_to_str:N #1 \{ #2 \} }
+  }
+\NewDocumentCommand \TestOO { }
+  {
+    \putest_header:nn { unit } { exp }
+    \seq_map_function:NN \g_putest_oo_seq \putest_unit_oo:n
+  }
+\NewDocumentCommand \TestO { }
+  {
+    \putest_header:nn { unit } { }
+    \seq_map_function:NN \g_putest_o_seq \putest_unit_o:n
+  }
+\NewDocumentCommand \TestSummary { }
+  {
+    \typeout { }
+    \typeout { physunits~ test:~ \int_use:N \g_putest_units_int \c_space_tl
+      units/blocks,~ \int_use:N \g_putest_cases_int \c_space_tl cases,~
+      \int_use:N \g_putest_overflow_int \c_space_tl wider~ than~ a~ cell,~
+      \int_eval:n { \seq_count:N \g_putest_other_seq } \c_space_tl not~ tested. }
+    \typeout { }
+    \begin{description}
+      \item[Cases~ typeset] \int_use:N \g_putest_cases_int
+      \item[Widest~ result] \dim_to_decimal_in_unit:nn { \g_putest_max_dim } { 1cm } \,cm,~
+        \texttt { \tl_use:N \g_putest_max_tl }~ (cell~ width~
+        \dim_to_decimal_in_unit:nn { \l_putest_cell_dim } { 1cm } \,cm)
+      \item[Wider~ than~ a~ cell] \int_use:N \g_putest_overflow_int
+        \seq_if_empty:NF \g_putest_overflow_seq
+          { :~ \texttt { \seq_use:Nn \g_putest_overflow_seq { ,~ } } }
+      \item[Commands~ not~ tested] \seq_if_empty:NTF \g_putest_other_seq
+          { none }
+          { \texttt { \seq_use:Nn \g_putest_other_seq { ,~ } } }
+    \end{description}
+  }
+\ExplSyntaxOff
+
+\setcounter{tocdepth}{2}
+\makeatletter
+\renewcommand\@pnumwidth{2em}% room for three-digit page numbers
+\makeatother
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\begin{document}
+\TestClassify
+
+\begin{center}
+  {\Large\bfseries physunits test document}\\[1ex]
+  physunits \csname ver@physunits.sty\endcsname
+\end{center}
+
+This document typesets every unit of the physunits package with every
+combination of the optional arguments:
+\begin{center}
+\verb|<value><unit>[<prefix>][<exponent>][<separator>]|
+\end{center}
+The list of units
+comes from the package, and the arguments of each unit are read from its
+definition. The value is \TestValue.
+\begin{itemize}
+  \item Prefixes: blank, a user prefix (\texttt{k}), and every prefix command.
+  \item Exponents: blank, 2 and $-1$.
+  \item Separators: none given (the default), blank (\texttt{[]}),
+    \verb|\pThinSpace|, \verb|\pMediumSpace|, \verb|\pThickSpace|,
+    \verb|\pFullSpace|, \verb|~| and \verb|\nobreakspace|. With a blank prefix
+    and exponent, the first column uses the unit with no optional arguments.
+\end{itemize}
+Units that take a prefix: \TestCount{ooo}; commands with a mandatory
+argument (tested with \texttt{\{\TestMandatory\}}): \TestCount{mooo}; units
+without a prefix: \TestCount{oo}; units with only a separator argument:
+\TestCount{o}.
+Results wider than a cell are drawn in red and listed in the summary
+(page~\pageref{summary}).
+
+\begin{multicols}{4}
+\footnotesize
+\tableofcontents
+\end{multicols}
+
+\clearpage
+\small
+\section{Units with prefix, exponent and separator}
+\TestOOO
+
+\section{Commands with a mandatory argument}
+\TestMandatoryUnits
+
+\section{Units with exponent and separator}
+\TestOO
+
+\section{Units with a separator only}
+\TestO
+
+\section{Summary}\label{summary}
+\TestSummary
+\end{document}

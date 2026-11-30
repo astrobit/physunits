@@ -42,6 +42,7 @@ version 2006/05/20 or later.
     CHANGELOG.dist.md       A list of changes suitable for distribution.
     physunits.ins           The installer file
     physunits.dtx           The package code and documentation
+    physunits-test.tex      Test document (not part of the distribution)
     makefile                GNU makefile to create and install the package
     makefile.dist           A makefile suitable for distribution.
 ```
@@ -75,6 +76,29 @@ Instructions that may help on Windows can be found at [this post on StackExchang
 1. Run `makeindex -s gind.ist -o physunits.ind physunits.idx`
 1. Run `makeindex -s gglo.ist -o physunits.gls physunits.glo`
 1. Run `pdflatex` or `xelatex` on `physunits.dtx` to add the index and change log
+
+## Testing
+`physunits-test.tex` typesets every unit with every combination of the
+optional arguments, `<value><unit>[<prefix>][<exponent>][<separator>]`:
+every prefix command plus a user prefix (`k`) and a blank prefix; a blank
+exponent, 2 and -1; and the default separator, a blank one, `\pThinSpace`,
+`\pMediumSpace`, `\pThickSpace`, `\pFullSpace`, `~` and `\nobreakspace`. The
+units and their arguments are read from the package, so new units are included
+automatically. The result is about 500 landscape pages (over 180,000 cases).
+
+### Linux / Mac
+1. `make test` builds `physunits.sty` if needed, then `physunits-test.pdf`
+with XeLaTeX (using `latexmk` if it is installed). A full build takes a few
+minutes.
+
+### Windows or if make doesn't work
+1. Run `latex` on `physunits.ins`
+1. Run `xelatex` on `physunits-test.tex` three times (for the table of contents)
+
+An error in any unit stops the build. The summary at the end gives the number
+of cases, the widest result, any result wider than its table cell (also drawn
+in red), and any command that was not tested; the same counts are written to
+the log file.
 
 ## Creating distributions
 
