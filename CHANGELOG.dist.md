@@ -150,6 +150,10 @@ square and cubic units) take a prefix, for industry prefixes given as text
 \grain, \hundredweight, \pennyweight, \troyounce, \troypound, \shortton,
 \longton, \poundal and \poundforce, with their synonyms) take a prefix in the
 same way (e.g. \lb[MM])
+- \foot (\feet, \ft) and \inch take a prefix, for forms such as kft, Mft and
+the microinch (\inch[\micro])
+- Added \boardfoot (with synonym \boardfeet) and the boardfoot option (BF or
+FBM; default BF); it takes a prefix, e.g. \boardfoot[M] gives MBF
 - Added \lbs as a synonym for \poundmass, and the poundmass option (lb or lbs;
 default lb), which sets the symbol of \poundmass, \lb and \lbs
 - The square and cubic units (\sqin to \cumi) also take an exponent; in the

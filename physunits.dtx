@@ -85,7 +85,7 @@
 %</driver>
 % \fi
 %
-% \CheckSum{2946}
+% \CheckSum{2960}
 %
 % \CharacterTable
 %  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
@@ -301,8 +301,8 @@
 % \meta{unit macro}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline These are the
 % SI units and the units that are used with SI prefixes, such as the liter,
 % the electronvolt and the bit. The non-SI area, volume, mass and force
-% units (such as \cs{acre}, \cs{gallon}, \cs{barrel}, \cs{cuft}, \cs{lb} and
-% \cs{lbf}) also take a prefix, for the letter prefixes used with them in
+% units (such as \cs{acre}, \cs{gallon}, \cs{barrel}, \cs{cuft},
+% \cs{boardfoot}, \cs{lb} and \cs{lbf}), and the foot and the inch, also take a prefix, for the letter prefixes used with them in
 % industry (such as M, MM, B and T), which are given as text:
 % \verb|\barrel[MM]| gives $\barrel[MM]$ and \verb|\lb[M]| gives $\lb[M]$.
 % The prefix is attached directly to the symbol. With a symbol of more than
@@ -479,6 +479,7 @@
 % \item[\texttt{cubic-meter-symbol}] Values: \texttt{m3} ($\mathrm{Sm}^{3}$, $\mathrm{Am}^{3}$, $\mathrm{Nm}^{3}$), \texttt{CM} ($\mathrm{SCM}$, $\mathrm{ACM}$, $\mathrm{NCM}$). Default \texttt{m3}; bare key \texttt{m3}. Affects \cs{standardcubicmeter}, \cs{actualcubicmeter} and \cs{normalcubicmeter}.
 % \item[\texttt{hoppus}] Values: \texttt{hft} ($\mathrm{h\nobreakspace ft}$), \texttt{cube} ($\mathrm{hoppus\nobreakspace cube}$), \texttt{hcuft} ($\mathrm{h\nobreakspace cu\nobreakspace ft}$). Default \texttt{hft}; bare key \texttt{hft}. Affects \cs{hoppus}.
 % \item[\texttt{tmcft}] Values: \texttt{tmcft} ($\mathrm{tmc\nobreakspace ft}$), \texttt{TMC} ($\mathrm{TMC}$), \texttt{tmc} ($\mathrm{tmc}$). Default \texttt{tmcft}; bare key \texttt{tmcft}. Affects \cs{tmcft}.
+% \item[\texttt{boardfoot}] Values: \texttt{BF} ($\mathrm{BF}$), \texttt{FBM} ($\mathrm{FBM}$, foot board measure). Default \texttt{BF}; bare key \texttt{BF}. Affects \cs{boardfoot}.
 % \item[\texttt{teu}] Values: \texttt{teu} ($\mathrm{teu}$), \texttt{TEU} ($\mathrm{TEU}$). Default \texttt{teu}; bare key \texttt{teu}. Affects \cs{teu}.
 % \item[\texttt{feu}] Values: \texttt{feu} ($\mathrm{feu}$), \texttt{FEU} ($\mathrm{FEU}$). Default \texttt{feu}; bare key \texttt{feu}. Affects \cs{feu}.
 % \end{description}
@@ -673,7 +674,7 @@
 % \cs{bohr}\oarg{exponent}\oarg{separator}\newline Bohr radius, $\bohr[][]$. Synonym: \cs{Bohr}.
 % \end{itemize}
 % \subsubsection{Imperial, US customary and historical units}
-% \cs{nm} is the nanometer (Section~\ref{sec:length-si}); use \cs{nauticalmile} or \cs{nmile} for the nautical mile.
+% \cs{nm} is the nanometer (Section~\ref{sec:length-si}); use \cs{nauticalmile} or \cs{nmile} for the nautical mile. The board foot, \cs{boardfoot}, is a unit of volume and is listed under Volume.
 % \begin{itemize}
 % \item \SpecialUsageIndex{\romanmile}\index{Length>romanmile=\cs{romanmile}|usage}\ignorespaces
 % \cs{romanmile}\oarg{exponent}\oarg{separator}\newline Roman mile, $\romanmile[][]$.
@@ -682,9 +683,9 @@
 % \item \SpecialUsageIndex{\yard}\SpecialUsageIndex{\yd}\index{Length>yard=\cs{yard}|usage}\index{Length>yd=\cs{yd}|usage}\ignorespaces
 % \cs{yard}\oarg{exponent}\oarg{separator}\newline yard, $\yard[][]$. Synonym: \cs{yd}.
 % \item \SpecialUsageIndex{\foot}\SpecialUsageIndex{\feet}\SpecialUsageIndex{\ft}\index{Length>foot=\cs{foot}|usage}\index{Length>feet=\cs{feet}|usage}\index{Length>ft=\cs{ft}|usage}\ignorespaces
-% \cs{foot}\oarg{exponent}\oarg{separator}\newline foot, $\foot[][]$. Synonyms: \cs{feet}, \cs{ft}.
+% \cs{foot}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline foot, $\foot[][][]$. Synonyms: \cs{feet}, \cs{ft}. Takes a prefix for forms such as kft (thousand feet, used for cable lengths) and Mft.
 % \item \SpecialUsageIndex{\inch}\index{Length>inch=\cs{inch}|usage}\ignorespaces
-% \cs{inch}\oarg{exponent}\oarg{separator}\newline inch, $\inch[][]$. There is no \cs{in}, which is the set-membership symbol.
+% \cs{inch}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline inch, $\inch[][][]$. There is no \cs{in}, which is the set-membership symbol. Takes a prefix for forms such as the microinch, \verb|\inch[\micro]| ($\inch[\micro]$), used for surface roughness.
 % \item \SpecialUsageIndex{\twip}\index{Length>twip=\cs{twip}|usage}\ignorespaces
 % \cs{twip}\oarg{exponent}\oarg{separator}\newline twip, $\twip[][]$.
 % \item \SpecialUsageIndex{\thou}\index{Length>thou=\cs{thou}|usage}\ignorespaces
@@ -795,6 +796,8 @@
 % \cs{hoppuston}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline hoppus ton, $\hoppuston[][][]$. Synonym: \cs{htn}.
 % \item \SpecialUsageIndex{\tmcft}\index{Volume>tmcft=\cs{tmcft}|usage}\ignorespaces
 % \cs{tmcft}\oarg{exponent}\oarg{separator}\newline thousand million cubic feet, $\tmcft[][]$. Its symbol is set by the \texttt{tmcft} option.
+% \item \SpecialUsageIndex{\boardfoot}\SpecialUsageIndex{\boardfeet}\index{Volume>boardfoot=\cs{boardfoot}|usage}\index{Volume>boardfeet=\cs{boardfeet}|usage}\ignorespaces
+% \cs{boardfoot}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline board foot (a volume of lumber, 1\,ft $\times$ 1\,ft $\times$ 1\,in, or 144 cubic inches), $\boardfoot[][][]$. Synonym: \cs{boardfeet}. Its symbol is set by the \texttt{boardfoot} option. The industry prefixes M (thousand) and MM (million) are given as text: \verb|\boardfoot[M]| gives $\boardfoot[M]$ and \verb|\boardfoot[MM]| gives $\boardfoot[MM]$.
 % \item \SpecialUsageIndex{\hogshead}\index{Volume>hogshead=\cs{hogshead}|usage}\SpecialUsageIndex{\hhd}\index{Volume>hhd=\cs{hhd}|usage}\ignorespaces
 % \cs{hogshead}\oarg{prefix}\oarg{exponent}\oarg{separator}\newline hogshead, $\hogshead[][][]$. Synonym: \cs{hhd}.
 % \item \SpecialUsageIndex{\stuck}\index{Volume>stuck=\cs{stuck}|usage}\ignorespaces
@@ -2012,6 +2015,18 @@
     tmcft .initial:n = {tmcft},
 %    \end{macrocode}
 % \end{macro}
+% \begin{macro}{\boardfoot@unit}
+% \changes{v1.3.0}{2026/11/24}{Added the \texttt{boardfoot} option.}
+% Key \texttt{boardfoot}.
+%    \begin{macrocode}
+    boardfoot .choice: ,
+    boardfoot / BF .code:n = {\DeclareRobustCommand{\boardfoot@unit}{BF}} ,
+    boardfoot / FBM .code:n = {\DeclareRobustCommand{\boardfoot@unit}{FBM}} ,
+    boardfoot / unknown .code:n = { \__physunits_bad_value:nn {boardfoot} {BF~or~FBM} } ,
+    boardfoot .default:n = {BF},
+    boardfoot .initial:n = {BF},
+%    \end{macrocode}
+% \end{macro}
 % \begin{macro}{\physunits@degree@separator}
 % \changes{v1.3.0}{2026/11/24}{Added the \texttt{degree-space} option.}
 % Key \texttt{degree-space}.
@@ -2798,17 +2813,17 @@
 % \end{macro}
 % \begin{macro}{\foot,\feet,\ft}
 % \changes{v1.3.0}{2026/11/24}{Added \cs{foot}, \cs{feet}.}
-% \changes{v1.3.0}{2026/11/24}{\cs{ft}: reimplemented with \cs{NewDocumentCommand}; added exponent and separator arguments.}
+% \changes{v1.3.0}{2026/11/24}{\cs{ft}: reimplemented with \cs{NewDocumentCommand}; added prefix, exponent and separator arguments.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@foot{O{}O{\physunits@units@separator}}{\physunits@unit{ft}[][#1][#2]}
-\NewDocumentCommand\physunits@u@feet{O{}O{\physunits@units@separator}}{\physunits@u@foot[#1][#2]}
-\NewDocumentCommand\physunits@u@ft{O{}O{\physunits@units@separator}}{\physunits@u@foot[#1][#2]}
+\NewDocumentCommand\physunits@u@foot{O{}O{}O{\physunits@units@separator}}{\physunits@unit{ft}[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@feet{O{}O{}O{\physunits@units@separator}}{\physunits@u@foot[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@ft{O{}O{}O{\physunits@units@separator}}{\physunits@u@foot[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\inch}
-% \changes{v1.3.0}{2026/11/24}{\cs{inch}: reimplemented with \cs{NewDocumentCommand}; added exponent and separator arguments.}
+% \changes{v1.3.0}{2026/11/24}{\cs{inch}: reimplemented with \cs{NewDocumentCommand}; added prefix, exponent and separator arguments.}
 %    \begin{macrocode}
-\NewDocumentCommand\physunits@u@inch{O{}O{\physunits@units@separator}}{\physunits@unit{in}[][#1][#2]}
+\NewDocumentCommand\physunits@u@inch{O{}O{}O{\physunits@units@separator}}{\physunits@unit{in}[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\twip}
@@ -3086,6 +3101,13 @@
 % \changes{v1.3.0}{2026/11/24}{Added \cs{tmcft}.}
 %    \begin{macrocode}
 \NewDocumentCommand\physunits@u@tmcft{O{}O{\physunits@units@separator}}{\physunits@unit{\tmcft@unit}[][#1][#2]}
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\boardfoot,\boardfeet}
+% \changes{v1.3.0}{2026/11/24}{Added \cs{boardfoot}, \cs{boardfeet}.}
+%    \begin{macrocode}
+\NewDocumentCommand\physunits@u@boardfoot{O{}O{}O{\physunits@units@separator}}{\physunits@unit{\boardfoot@unit}[#1][#2][#3]}
+\NewDocumentCommand\physunits@u@boardfeet{O{}O{}O{\physunits@units@separator}}{\physunits@u@boardfoot[#1][#2][#3]}
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\hogshead,\hhd}
@@ -4397,9 +4419,9 @@
 %    \begin{macrocode}
 \NewDocumentCommand\physunits@u@ftps{O{\physunits@units@separator}}{%
   \if@combineSlash
-    \physunits@u@foot[][#1]/\physunits@unit{s}[][][]%
+    \physunits@u@foot[][][#1]/\physunits@unit{s}[][][]%
   \else
-    \physunits@u@foot[][#1]\physunits@u@second[][-1]%
+    \physunits@u@foot[][][#1]\physunits@u@second[][-1]%
   \fi
 }
 %    \end{macrocode}
@@ -4409,9 +4431,9 @@
 %    \begin{macrocode}
 \NewDocumentCommand\physunits@u@ftpss{O{\physunits@units@separator}}{%
   \if@combineSlash
-    \physunits@u@foot[][#1]/\physunits@unit{s}[][2][]%
+    \physunits@u@foot[][][#1]/\physunits@unit{s}[][2][]%
   \else
-    \physunits@u@foot[][#1]\physunits@u@second[][-2]%
+    \physunits@u@foot[][][#1]\physunits@u@second[][-2]%
   \fi
 }
 %    \end{macrocode}
@@ -4466,10 +4488,10 @@
 % Pound-force foot and pound-force inch.
 %    \begin{macrocode}
 \NewDocumentCommand\physunits@u@lbft{O{\physunits@units@separator}}{%
-    \ensuremath{\physunits@u@poundforce[][][#1]\cdot\physunits@u@foot[][]}%
+    \ensuremath{\physunits@u@poundforce[][][#1]\cdot\physunits@u@foot[][][]}%
 }
 \NewDocumentCommand\physunits@u@lbin{O{\physunits@units@separator}}{%
-    \ensuremath{\physunits@u@poundforce[][][#1]\cdot\physunits@u@inch[][]}%
+    \ensuremath{\physunits@u@poundforce[][][#1]\cdot\physunits@u@inch[][][]}%
 }
 %    \end{macrocode}
 % \end{macro}
@@ -4580,7 +4602,7 @@
     actualcubicmeter, actualcubicmetre, normalcubicmeter, normalcubicmetre,
     gallon, gal, imperialgallon, impgal, USgallon, usgal,
     quart, pint, fluidounce, floz, tablespoon, tbsp, teaspoon, tsp, teu,
-    feu, hoppus, hft, hoppuston, htn, tmcft, hogshead, hhd, stuck, barrel,
+    feu, hoppus, hft, hoppuston, htn, tmcft, boardfoot, boardfeet, hogshead, hhd, stuck, barrel,
     bbl, rundlet, tierces, tun, knots, Knots, kts, Gal, gacc, eotvos,
     Eotvos, gram, Gram, gm, kg, dalton, Dalton, Da, da, amu, tonne, Tonne,
     solarmass, jupitermass, earthmass, moonmass, carat, ct, hyl, slug, TME,
